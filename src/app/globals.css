@@ -1530,8 +1530,8 @@ h3 {
 }
 .portrait-backdrop {
   position: absolute;
-  top: 0;
-  right: -12vw; /* hair ends ~75% across the photo, so this shift never crops it */
+  top: max(-2vw, -36px); /* hair starts ~6% down the photo; leaves room for the float animation */
+  right: max(-18vw, -360px); /* hair ends ~75% across the photo; the cap stops ultra-wide screens cropping it */
   z-index: 0;
   width: min(100%, 1800px);
   aspect-ratio: 16 / 9;
@@ -1721,6 +1721,7 @@ h3 {
     grid-template-columns: minmax(0, 1fr);
   }
   .portrait-backdrop {
+    top: 0;
     right: 0;
     aspect-ratio: auto;
     height: 420px;
