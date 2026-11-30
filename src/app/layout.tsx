@@ -50,6 +50,8 @@ export const metadata: Metadata = {
   creator: NAME,
   category: "technology",
   publisher: NAME,
+  // Google Search Console ownership; removing it un-verifies the property.
+  verification: { google: "h4q3cQpUEHjatHKZUjsgP6zX8b_LNjy125lrosaZ8QU" },
   alternates: { canonical: "/" },
   openGraph: {
     title: "Sujoy Karmakar — Full-stack Developer & Designer",

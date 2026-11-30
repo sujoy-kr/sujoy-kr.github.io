@@ -1,9 +1,10 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { snap } from "@/lib/snap";
 
 const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
-const WORDS: Record<string, string> = { hire: "hire", disco: "disco", sujoy: "sujoy" };
+const WORDS: Record<string, string> = { hire: "hire", disco: "disco", sujoy: "sujoy", thanos: "thanos" };
 const COLORS = ["#3d6a5c", "#8dbaa9", "#e0b84c", "#d96b5a", "#6a8fd8", "#b07cc6"];
 
 type Piece = { x: number; y: number; vx: number; vy: number; r: number; s: number; c: string; spin: number };
@@ -80,6 +81,30 @@ export function EasterEggs() {
     [say],
   );
 
+  const unsnap = useRef<(() => void) | null>(null);
+  const [snapped, setSnapped] = useState(false);
+
+  const reverse = useCallback(() => {
+    unsnap.current?.();
+    unsnap.current = null;
+    setSnapped(false);
+  }, []);
+
+  const thanos = useCallback(() => {
+    if (unsnap.current) {
+      reverse();
+      say("⏳ Time Stone engaged. Everything is back.");
+      return;
+    }
+    unsnap.current = snap(reduced());
+    setSnapped(true);
+    say("🫰 Snap. Perfectly balanced, as all things should be.");
+  }, [reverse, say]);
+
+  // The footer outlives page changes, so undo the snap when leaving a page.
+  const pathname = usePathname();
+  useEffect(() => reverse, [pathname, reverse]);
+
   useEffect(() => {
     let konami = 0;
     let typed = "";
@@ -105,6 +130,9 @@ export function EasterEggs() {
       } else if (typed.endsWith(WORDS.sujoy)) {
         typed = "";
         say("👋 That’s me. Nice to meet you.");
+      } else if (typed.endsWith(WORDS.thanos)) {
+        typed = "";
+        thanos();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -164,11 +192,16 @@ export function EasterEggs() {
       clearTimeout(tapTimer);
       cancelAnimationFrame(raf.current);
     };
-  }, [confetti, disco, router, say]);
+  }, [confetti, disco, router, say, thanos]);
 
   return (
     <>
       <canvas ref={canvas} className="egg-canvas" aria-hidden="true" />
+      {snapped && (
+        <button type="button" className="snap-undo" onClick={thanos}>
+          ⏳ Undo the snap
+        </button>
+      )}
       {toast && (
         <div key={toast.id} className="egg-toast" role="status">
           {toast.text}
