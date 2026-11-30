@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { snap } from "@/lib/snap";
+import { Tx } from "./Tx";
 
 const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
 const WORDS: Record<string, string> = { hire: "hire", disco: "disco", sujoy: "sujoy", thanos: "thanos" };
@@ -20,7 +21,11 @@ export function EasterEggs() {
   const raf = useRef(0);
   const [toast, setToast] = useState<{ id: number; text: string } | null>(null);
 
-  const say = useCallback((text: string) => setToast({ id: Date.now(), text }), []);
+  const say = useCallback(
+    (en: string, bn: string) =>
+      setToast({ id: Date.now(), text: document.documentElement.lang === "bn" ? bn : en }),
+    [],
+  );
   useEffect(() => {
     if (!toast) return;
     const t = setTimeout(() => setToast(null), 3400);
@@ -76,7 +81,8 @@ export function EasterEggs() {
       const next = on ?? !d.hasAttribute("data-disco");
       if (next) d.setAttribute("data-disco", "");
       else d.removeAttribute("data-disco");
-      say(next ? "🪩 Disco mode on. Type “disco” again to stop." : "Disco mode off.");
+      if (next) say("🪩 Disco mode on. Type “disco” again to stop.", "🪩 ডিস্কো মোড চালু। থামাতে আবার “disco” লিখুন।");
+      else say("Disco mode off.", "ডিস্কো মোড বন্ধ।");
     },
     [say],
   );
@@ -93,12 +99,12 @@ export function EasterEggs() {
   const thanos = useCallback(() => {
     if (unsnap.current) {
       reverse();
-      say("⏳ Time Stone engaged. Everything is back.");
+      say("⏳ Time Stone engaged. Everything is back.", "⏳ টাইম স্টোন কাজে লেগেছে। সব আগের মতো।");
       return;
     }
     unsnap.current = snap(reduced());
     setSnapped(true);
-    say("🫰 Snap. Perfectly balanced, as all things should be.");
+    say("🫰 Snap. Perfectly balanced, as all things should be.", "🫰 তুড়ি! একদম নিখুঁত ভারসাম্য, যেমনটা হওয়া উচিত।");
   }, [reverse, say]);
 
   // The footer outlives page changes, so undo the snap when leaving a page.
@@ -115,21 +121,21 @@ export function EasterEggs() {
       if (konami === KONAMI.length) {
         konami = 0;
         confetti(240);
-        say("↑↑↓↓←→←→BA — you found the secret. Thanks for looking closely.");
+        say("↑↑↓↓←→←→BA — you found the secret. Thanks for looking closely.", "↑↑↓↓←→←→BA — গোপন জিনিসটা ধরে ফেলেছেন! এত খুঁটিয়ে দেখার জন্য ধন্যবাদ।");
       }
       if (e.key.length !== 1) return;
       typed = (typed + k).slice(-8);
       if (typed.endsWith(WORDS.hire)) {
         typed = "";
         confetti(120);
-        say("Great taste. Taking you to the contact page…");
+        say("Great taste. Taking you to the contact page…", "দারুণ পছন্দ! যোগাযোগের পেজে নিয়ে যাচ্ছি…");
         setTimeout(() => router.push("/contact/"), 1400);
       } else if (typed.endsWith(WORDS.disco)) {
         typed = "";
         disco();
       } else if (typed.endsWith(WORDS.sujoy)) {
         typed = "";
-        say("👋 That’s me. Nice to meet you.");
+        say("👋 That’s me. Nice to meet you.", "👋 আমিই সুজয়। পরিচিত হয়ে ভালো লাগল।");
       } else if (typed.endsWith(WORDS.thanos)) {
         typed = "";
         thanos();
@@ -152,7 +158,7 @@ export function EasterEggs() {
           mark.setAttribute("data-wiggle", "");
           setTimeout(() => mark.removeAttribute("data-wiggle"), 600);
           confetti(80);
-          say("Easy there — that’s a lot of clicking for one name. 😄");
+          say("Easy there — that’s a lot of clicking for one name. 😄", "আস্তে! একটা নামের ওপর এত ক্লিক? 😄");
         }
       }
     };
@@ -165,7 +171,7 @@ export function EasterEggs() {
       while (toggles.length && now - toggles[0] > 2500) toggles.shift();
       if (toggles.length >= 6) {
         toggles.length = 0;
-        say("Can’t decide between light and dark? Same. 🌗");
+        say("Can’t decide between light and dark? Same. 🌗", "লাইট না ডার্ক, ঠিক করতে পারছেন না? আমারও একই দশা। 🌗");
       }
     };
     window.addEventListener("portfolio-theme-change", onToggle);
@@ -173,7 +179,7 @@ export function EasterEggs() {
     const onCopy = () => {
       if (String(document.getSelection()).includes("thesujoykr@gmail.com")) {
         confetti(100);
-        say("Copied! Can’t wait to hear from you. ✉️");
+        say("Copied! Can’t wait to hear from you. ✉️", "কপি হয়ে গেছে! আপনার মেইলের অপেক্ষায় রইলাম। ✉️");
       }
     };
     document.addEventListener("copy", onCopy);
@@ -199,7 +205,7 @@ export function EasterEggs() {
       <canvas ref={canvas} className="egg-canvas" aria-hidden="true" />
       {snapped && (
         <button type="button" className="snap-undo" onClick={thanos}>
-          ⏳ Undo the snap
+          ⏳ <Tx en="Undo the snap" bn="আগের মতো করে দিন" />
         </button>
       )}
       {toast && (

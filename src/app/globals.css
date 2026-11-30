@@ -393,6 +393,12 @@ h3 {
   font-size: clamp(2.6rem, 7vw, 5rem);
   margin-bottom: 28px;
 }
+/* Bangla hero lines are wider; shrink on phones so each stays on one line. */
+@media (max-width: 480px) {
+  :root[lang="bn"] .hero h1 {
+    font-size: min(8.6vw, 2.6rem);
+  }
+}
 .hero-lead {
   color: var(--muted);
   font-size: 1.1rem;
@@ -782,12 +788,12 @@ h3 {
   font-size: 1.15rem;
   margin-bottom: 6px;
 }
-.timeline-row h3 span,
+.timeline-row h3 > span:not([data-l]),
 .timeline-row p {
   color: var(--muted);
   font-size: 0.97rem;
 }
-.timeline-row h3 span {
+.timeline-row h3 > span:not([data-l]) {
   font-weight: 400;
 }
 .page > h1 {

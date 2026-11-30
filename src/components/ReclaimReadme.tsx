@@ -25,19 +25,19 @@ const results = [
 const features = [
   {
     en: "Four profile questions route you to the right model, and the question list adapts (last-cigarette time only for former smokers; cigarettes per day and time to first cigarette only for current smokers).",
-    bn: "চারটি প্রোফাইল-প্রশ্ন সঠিক মডেল বেছে নেয় এবং প্রশ্নের তালিকা মানিয়ে নেয় (শেষ সিগারেটের সময় শুধু সাবেক ধূমপায়ীদের জন্য; দিনে কতটি সিগারেট ও প্রথম সিগারেটের সময় শুধু বর্তমান ধূমপায়ীদের জন্য)।",
+    bn: "প্রোফাইলের চারটি প্রশ্ন থেকে ঠিক হয় কোন মডেল চলবে, আর সেই অনুযায়ী বদলায় বাকি প্রশ্ন। শেষ সিগারেট কবে, তা জানতে চাওয়া হয় শুধু সাবেক ধূমপায়ীর কাছে। দিনে কয়টা সিগারেট আর দিনের প্রথমটা কখন, এ দুটো প্রশ্ন শুধু বর্তমান ধূমপায়ীর জন্য।",
   },
   {
     en: "Cumulative probability at every horizon that beat a no-input baseline on validation (12, 18, 24, 36, 48 and 60 months), each with a 95% uncertainty range from 100 bootstrap refits.",
-    bn: "যে প্রতিটি সময়সীমা যাচাইয়ে ইনপুটহীন বেসলাইনকে ছাড়িয়েছে (১২, ১৮, ২৪, ৩৬, ৪৮ ও ৬০ মাস) তার জন্য সমষ্টিগত সম্ভাবনা, সঙ্গে ১০০টি বুটস্ট্র্যাপ রিফিট থেকে ৯৫% অনিশ্চয়তার পরিসর।",
+    bn: "যাচাইয়ে যেসব সময়সীমায় মডেল ইনপুটহীন বেসলাইনের চেয়ে ভালো করেছে (১২, ১৮, ২৪, ৩৬, ৪৮ ও ৬০ মাস), সেগুলোর ক্রমযোজিত সম্ভাবনা। সঙ্গে ১০০টি বুটস্ট্র্যাপ রিফিট থেকে পাওয়া ৯৫% অনিশ্চয়তার পরিসর।",
   },
   {
     en: "A relative level, exact Shapley contributing factors grouped by input, and a held-out evidence panel with ROC-AUC, Brier score and the observed-risk range.",
-    bn: "আপেক্ষিক স্তর, ইনপুট-গ্রুপ অনুযায়ী সঠিক Shapley অবদানকারী কারণ, এবং ROC-AUC, Brier স্কোর ও পর্যবেক্ষিত ঝুঁকির পরিসরসহ হেল্ড-আউট প্রমাণ-প্যানেল।",
+    bn: "তুলনামূলক মাত্রা, ইনপুট গ্রুপ অনুযায়ী কোন কারণের কতটা প্রভাব (exact Shapley), আর ROC-AUC, Brier score ও পর্যবেক্ষিত ঝুঁকির পরিসরসহ held-out প্রমাণের প্যানেল।",
   },
   {
     en: "No result when the respondent is under 18, the profile can't be routed, answers contradict each other, or too few questions are answered. Nothing is forced through the wrong model.",
-    bn: "১৮ বছরের কম বয়স, প্রোফাইল রুট করা না গেলে, পরস্পরবিরোধী উত্তর বা খুব কম উত্তর থাকলে কোনো ফলাফল দেখানো হয় না। ভুল মডেলের মধ্য দিয়ে কিছুই জোর করে চালানো হয় না।",
+    bn: "বয়স ১৮-র কম হলে, কোন মডেল খাটবে তা ঠিক করা না গেলে, উত্তরগুলো পরস্পরবিরোধী হলে বা খুব কম প্রশ্নের উত্তর দিলে কোনো ফল দেখানো হয় না। জোর করে ভুল মডেলে কিছু চালানো হয় না।",
   },
 ];
 
@@ -45,7 +45,7 @@ const repoMap = [
   ["app/, run_app.py", "Streamlit UI and checked launcher", "ইউজার ইন্টারফেস ও যাচাইকৃত লঞ্চার"],
   ["src/path_project/survival.py, study.py", "Survival model, metrics, runtime loader, explanations", "সারভাইভাল মডেল, মেট্রিক, রানটাইম লোডার, ব্যাখ্যা"],
   ["src/path_project/study_training.py", "Cohorts, split, fitting, evaluation (three populations)", "কোহর্ট, বিভাজন, ফিটিং, মূল্যায়ন (তিন জনগোষ্ঠী)"],
-  ["src/path_project/assessment.py, final_inputs.py", "App answer encoding and suppression rules", "উত্তর এনকোডিং ও ফলাফল-দমনের নিয়ম"],
+  ["src/path_project/assessment.py, final_inputs.py", "App answer encoding and suppression rules", "উত্তর এনকোড করা, আর কখন ফল দেখানো হবে না তার নিয়ম"],
   ["configs/longitudinal_v2_4.json", "Study configuration", "গবেষণার কনফিগারেশন"],
   ["artifacts/longitudinal_v2_4/model.json", "Fitted model (plain JSON, no participant rows)", "ফিটেড মডেল (সাধারণ JSON, অংশগ্রহণকারীর ডেটা নেই)"],
   ["reports/longitudinal_v2_4/", "Aggregate results, manifest, verification", "সমষ্টিগত ফলাফল, ম্যানিফেস্ট, যাচাই"],
@@ -74,10 +74,10 @@ export function ReclaimReadme() {
             }
             bn={
               <>
-                CSE366-এর একটি Python/Streamlit গবেষণা-অ্যাপ, যা Population Assessment of Tobacco and Health
-                (PATH) Study-র প্রাপ্তবয়স্ক ফাইল (ওয়েভ ১–৮) ব্যবহার করে যেকোনো প্রাপ্তবয়স্কের পরবর্তী ধূমপান-পরিবর্তনের
-                সম্ভাবনা অনুমান করে। প্রতিটি পরিস্থিতির নিজস্ব মডেল আছে: ১০০টি বুটস্ট্র্যাপ রিফিটসহ ইন্টারভাল-সেন্সরড
-                সারভাইভাল মডেল, যা pickle ছাড়া সাধারণ JSON হিসেবে রাখা।
+                CSE366 কোর্সের জন্য Python/Streamlit-এ বানানো গবেষণা অ্যাপ। Population Assessment of Tobacco and Health
+                (PATH) Study-র প্রাপ্তবয়স্কদের ডেটা (ওয়েভ ১–৮) ধরে এটা অনুমান করে, একজন প্রাপ্তবয়স্কের ধূমপানের অভ্যাসে পরের বদলটা ঘটার
+                সম্ভাবনা কতটা। প্রতিটি পরিস্থিতির আলাদা মডেল: ১০০টি বুটস্ট্র্যাপ রিফিটসহ ইন্টারভাল-সেন্সরড
+                সারভাইভাল মডেল, রাখা আছে সাধারণ JSON-এ, pickle ছাড়া।
               </>
             }
           />
@@ -87,7 +87,7 @@ export function ReclaimReadme() {
             <thead>
               <tr>
                 <th><Tx en="Your situation" bn="আপনার পরিস্থিতি" /></th>
-                <th><Tx en="Chance estimated" bn="যে সম্ভাবনা অনুমান করা হয়" /></th>
+                <th><Tx en="Chance estimated" bn="কীসের সম্ভাবনা দেখানো হয়" /></th>
               </tr>
             </thead>
             <tbody>
@@ -116,7 +116,7 @@ export function ReclaimReadme() {
             <figcaption>
               <Tx
                 en="Real local Streamlit output from the included trained bundle, using the built-in fictional recent-quit example. Probabilities are research estimates, not a known outcome or a clinical assessment."
-                bn="অন্তর্ভুক্ত ট্রেইনড বান্ডল থেকে পাওয়া আসল Streamlit আউটপুট, বিল্ট-ইন কাল্পনিক সদ্য-ছাড়া উদাহরণসহ। সম্ভাবনাগুলো গবেষণাভিত্তিক অনুমান, জানা ফলাফল বা ক্লিনিক্যাল মূল্যায়ন নয়।"
+                bn="সঙ্গে দেওয়া ট্রেইন করা মডেল থেকে পাওয়া আসল Streamlit আউটপুট। উদাহরণটা বিল্ট-ইন ও কাল্পনিক: সদ্য ধূমপান ছেড়েছেন এমন একজন। সম্ভাবনাগুলো গবেষণার অনুমান, জানা ফলাফল বা ডাক্তারি মূল্যায়ন নয়।"
               />
             </figcaption>
           </figure>
@@ -129,7 +129,7 @@ export function ReclaimReadme() {
               sizes="(min-width: 720px) 280px, 70vw"
             />
             <figcaption>
-              <Tx en="The same assessment at a 390-pixel width." bn="একই মূল্যায়ন ৩৯০ পিক্সেল প্রস্থে।" />
+              <Tx en="The same assessment at a 390-pixel width." bn="৩৯০ পিক্সেল চওড়া স্ক্রিনে একই ফলাফল।" />
             </figcaption>
           </figure>
         </div>
@@ -155,7 +155,7 @@ export function ReclaimReadme() {
               sizes="(min-width: 1180px) 450px, 100vw"
             />
             <figcaption>
-              <Tx en="Contributing factors by input group" bn="ইনপুট-গ্রুপ অনুযায়ী অবদানকারী কারণ" />
+              <Tx en="Contributing factors by input group" bn="ইনপুট গ্রুপ অনুযায়ী কোন কারণের কত প্রভাব" />
             </figcaption>
           </figure>
         </div>
@@ -172,7 +172,7 @@ export function ReclaimReadme() {
         </ul>
 
         <h3>
-          <Tx en="Headline results (held-out, 36 months)" bn="প্রধান ফলাফল (হেল্ড-আউট, ৩৬ মাস)" />
+          <Tx en="Headline results (held-out, 36 months)" bn="মূল ফলাফল (held-out, ৩৬ মাস)" />
         </h3>
         <div className="readme-table">
           <table>
@@ -198,17 +198,17 @@ export function ReclaimReadme() {
         <p>
           <Tx
             en="For former and current smokers the mean estimate at 36+ months sits above the simple observed-risk range, so absolute percentages for those groups may be somewhat high (rankings are more reliable) and the app says so. Personal confidence, exact timing and clinical use are not validated. Months are approximate (wave midpoints)."
-            bn="সাবেক ও বর্তমান ধূমপায়ীদের ক্ষেত্রে ৩৬+ মাসের গড় অনুমান সাধারণ পর্যবেক্ষিত ঝুঁকির পরিসরের ওপরে থাকে, তাই এই গোষ্ঠীগুলোর পরম শতাংশ কিছুটা বেশি হতে পারে (র‍্যাঙ্কিং বেশি নির্ভরযোগ্য) এবং অ্যাপ সেটা জানায়। ব্যক্তিগত আস্থা, সুনির্দিষ্ট সময় ও ক্লিনিক্যাল ব্যবহার যাচাই করা হয়নি। মাসগুলো আনুমানিক (ওয়েভের মধ্যবিন্দু)।"
+            bn="সাবেক ও বর্তমান ধূমপায়ীদের বেলায় ৩৬ মাস বা তার পরের গড় অনুমান সাদামাটা পর্যবেক্ষিত ঝুঁকির পরিসরের চেয়ে বেশি আসে। তাই এই দুই গোষ্ঠীর শতাংশ কিছুটা বাড়িয়ে দেখাতে পারে (কার ঝুঁকি কার চেয়ে বেশি, সেই তুলনা বেশি ভরসাযোগ্য), আর অ্যাপ নিজেই তা জানিয়ে দেয়। একজন ব্যক্তির বেলায় ফল কতটা ভরসাযোগ্য, বদলটা ঠিক কখন ঘটবে বা চিকিৎসায় ব্যবহার করা যাবে কি না, এর কোনোটাই যাচাই করা হয়নি। মাসের হিসাব আনুমানিক (ওয়েভের মধ্যবিন্দু ধরে)।"
           />
         </p>
 
         <h3>
-          <Tx en="Run" bn="চালানো" />
+          <Tx en="Run" bn="যেভাবে চালাবেন" />
         </h3>
         <p>
           <Tx
             en="Python 3.13 (tested 3.13.5). The launcher first checks the model hashes, numpy/pandas versions and ten fictional regression profiles. No raw data, GPU, API key or scikit-learn is needed. Open http://127.0.0.1:8501 once it starts."
-            bn="Python 3.13 (৩.১৩.৫-এ পরীক্ষিত)। লঞ্চার প্রথমে মডেল হ্যাশ, numpy/pandas সংস্করণ ও দশটি কাল্পনিক রিগ্রেশন প্রোফাইল যাচাই করে। কাঁচা ডেটা, GPU, API কী বা scikit-learn লাগে না। চালু হলে http://127.0.0.1:8501 খুলুন।"
+            bn="Python 3.13 (৩.১৩.৫-এ পরীক্ষিত)। লঞ্চার প্রথমে মডেল হ্যাশ, numpy/pandas সংস্করণ ও দশটি কাল্পনিক রিগ্রেশন প্রোফাইল যাচাই করে। মূল ডেটা, GPU, API কী বা scikit-learn, কিছুই লাগে না। চালু হলে http://127.0.0.1:8501 খুলুন।"
           />
         </p>
         <pre className="readme-code">
@@ -222,12 +222,12 @@ python -m pytest -q -p no:cacheprovider`}</code>
         </pre>
 
         <h3>
-          <Tx en="Reproduce the study" bn="গবেষণা পুনরুৎপাদন" />
+          <Tx en="Reproduce the study" bn="গবেষণাটা আবার চালাতে" />
         </h3>
         <p>
           <Tx
             en="Needs the PATH files, which are not in Git. Retraining reproduces model.json byte-for-byte, and a changed protocol needs a new version name; the script refuses to overwrite an existing run."
-            bn="PATH ফাইল দরকার, যা Git-এ নেই। পুনরায় ট্রেনিং করলে model.json বাইট-বাই-বাইট একই হয়, আর প্রোটোকল বদলালে নতুন সংস্করণ-নাম লাগে; স্ক্রিপ্ট আগের রান ওভাররাইট করতে অস্বীকার করে।"
+            bn="PATH-এর ফাইল লাগবে, যা Git-এ রাখা নেই। আবার ট্রেনিং দিলে বাইটে বাইটে একই model.json পাওয়া যায়। প্রোটোকল বদলালে নতুন ভার্সনের নাম দিতে হয়, কারণ স্ক্রিপ্ট আগের কোনো রান মুছে লেখে না।"
           />
         </p>
         <pre className="readme-code">
@@ -246,14 +246,14 @@ python -m pytest -q -p no:cacheprovider`}</code>
         </p>
 
         <h3>
-          <Tx en="Repository map" bn="রিপোজিটরির মানচিত্র" />
+          <Tx en="Repository map" bn="রিপোজিটরিতে কোথায় কী" />
         </h3>
         <div className="readme-table">
           <table>
             <thead>
               <tr>
                 <th><Tx en="Path" bn="পাথ" /></th>
-                <th><Tx en="Purpose" bn="উদ্দেশ্য" /></th>
+                <th><Tx en="Purpose" bn="কাজ" /></th>
               </tr>
             </thead>
             <tbody>

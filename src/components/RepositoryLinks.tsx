@@ -29,7 +29,7 @@ export function RepositoryLinks({ project }: { project: Project }) {
         <p className="private-note">
           <Tx
             en="The GitHub repository is private due to a contract."
-            bn="চুক্তির কারণে এই GitHub রিপোজিটরিটি প্রাইভেট।"
+            bn="চুক্তির কারণে এই GitHub রিপোজিটরিটা প্রাইভেট।"
           />
         </p>
       )}

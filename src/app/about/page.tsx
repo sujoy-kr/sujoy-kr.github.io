@@ -5,7 +5,7 @@ import { Arrow } from "@/components/Icons";
 import { BrandBadge } from "@/components/BrandBadge";
 import { DirectionalCard } from "@/components/DirectionalCard";
 import { Tx } from "@/components/Tx";
-import { education, experience, stack } from "@/data/profile";
+import { education, experience, orgBn, stack } from "@/data/profile";
 import { JsonLd } from "@/components/JsonLd";
 import { NAME, SITE_URL, abs, breadcrumbs, pageMetadata } from "@/lib/seo";
 
@@ -42,29 +42,29 @@ export default function About() {
           <h1>
             <Tx
               en={<>Hi, I’m Sujoy.<br /><em>I build things that make sense.</em></>}
-              bn={<>নমস্কার, আমি সুজয়।<br /><em>আমি এমন জিনিস বানাই, যার মানে আছে।</em></>}
+              bn={<>নমস্কার, আমি সুজয়।<br /><em>যা বানাই, ভেবেচিন্তে বানাই।</em></>}
             />
           </h1>
           <p className="lead">
             <Tx
               en="A full-stack developer based in Bangladesh, working across websites, applications, and the systems that support them."
-              bn="বাংলাদেশভিত্তিক একজন ফুল-স্ট্যাক ডেভেলপার; ওয়েবসাইট, অ্যাপ্লিকেশন ও সেগুলোর পেছনের সিস্টেম নিয়ে কাজ করি।"
+              bn="থাকি বাংলাদেশে, পেশায় ফুল-স্ট্যাক ডেভেলপার। ওয়েবসাইট, অ্যাপ আর সেগুলোর পেছনের সিস্টেম নিয়েই আমার কাজ।"
             />
           </p>
           <p>
             <Tx
               en="My work ranges from business catalogues and ordering tools to Android applications and research interfaces. I enjoy connecting a clear interface with the logic, data and decisions underneath it."
-              bn="ব্যবসার ক্যাটালগ ও অর্ডার টুল থেকে শুরু করে অ্যান্ড্রয়েড অ্যাপ ও গবেষণার ইন্টারফেস পর্যন্ত আমার কাজের পরিধি। একটি পরিষ্কার ইন্টারফেসকে তার নিচের যুক্তি, ডেটা ও সিদ্ধান্তের সঙ্গে জুড়ে দিতে আমার ভালো লাগে।"
+              bn="ব্যবসার ক্যাটালগ বা অর্ডার নেওয়ার টুল যেমন বানিয়েছি, তেমনি বানিয়েছি অ্যান্ড্রয়েড অ্যাপ আর গবেষণার ইন্টারফেস। সামনে একটা সহজ স্ক্রিন, আর তার সঙ্গে পেছনের লজিক, ডেটা ও সিদ্ধান্তগুলো ঠিকমতো জুড়ে দেওয়া, কাজটা আমার বেশ লাগে।"
             />
           </p>
           <p>
             <Tx
               en="I’m open to freelance collaborations and engineering roles: opportunities to understand a problem, work with a team, and turn an idea into useful software."
-              bn="ফ্রিল্যান্স কাজ ও ইঞ্জিনিয়ারিং ভূমিকা, দুটোতেই আমি আগ্রহী; যেখানে সমস্যাটা বুঝে, দলের সঙ্গে কাজ করে একটি ভাবনাকে কাজের সফটওয়্যারে রূপ দেওয়া যায়।"
+              bn="ফ্রিল্যান্স কাজ আর ইঞ্জিনিয়ারিংয়ের চাকরি, দুটোতেই আমি আগ্রহী। চাই এমন কাজ, যেখানে আগে সমস্যাটা ভালো করে বোঝা যায়, তারপর টিমের সঙ্গে মিলে একটা আইডিয়াকে কাজের সফটওয়্যার বানানো যায়।"
             />
           </p>
           <Link className="button primary" href="/contact/">
-            <Tx en="Start a conversation" bn="কথা শুরু করি" />
+            <Tx en="Start a conversation" bn="চলুন, কথা বলি" />
             <Arrow />
           </Link>
         </div>
@@ -97,7 +97,7 @@ export default function About() {
             </p>
             <div>
               <h3>
-                {e.org} <span>· <Tx en={e.role.en} bn={e.role.bn} /></span>
+                <Tx en={e.org} bn={orgBn[e.org] ?? e.org} /> <span>· <Tx en={e.role.en} bn={e.role.bn} /></span>
               </h3>
               <p>
                 <Tx en={e.note.en} bn={e.note.bn} />
@@ -108,7 +108,7 @@ export default function About() {
       </section>
       <section className="timeline">
         <h2>
-          <Tx en="Education" bn="শিক্ষা" />
+          <Tx en="Education" bn="পড়াশোনা" />
         </h2>
         {education.map((e) => (
           <div className="timeline-row" key={e.org.en}>

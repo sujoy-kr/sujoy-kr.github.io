@@ -42,12 +42,12 @@ export default function Projects() {
       />
       <header className="page-head">
         <h1>
-          <Tx en={<>Things I’ve <em>built.</em></>} bn={<>আমার <em>তৈরি করা কাজ।</em></>} />
+          <Tx en={<>Things I’ve <em>built.</em></>} bn={<>যা যা <em>বানিয়েছি।</em></>} />
         </h1>
         <p className="lead">
           <Tx
             en="Business workflows, mobile companions, and ideas explored in code."
-            bn="ব্যবসার ওয়ার্কফ্লো, মোবাইল সঙ্গী, আর কোডে যাচাই করা নানা ভাবনা।"
+            bn="ব্যবসার কাজ সামলানোর সিস্টেম, মোবাইল অ্যাপ, আর কোড লিখে পরখ করা নানা আইডিয়া।"
           />
         </p>
       </header>

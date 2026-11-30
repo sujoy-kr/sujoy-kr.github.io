@@ -9,7 +9,7 @@ import { ThemeToggle } from "./ThemeToggle";
 const links = [
   { href: "/projects/", en: "Work", bn: "কাজ" },
   { href: "/design/", en: "Design", bn: "ডিজাইন" },
-  { href: "/about/", en: "About", bn: "পরিচিতি" },
+  { href: "/about/", en: "About", bn: "আমার কথা" },
   { href: "/contact/", en: "Contact", bn: "যোগাযোগ" },
 ];
 

@@ -210,7 +210,7 @@ export function Gallery({
       >
         <div className="lightbox-toolbar">
           <a href={current.src} target="_blank" rel="noopener noreferrer">
-            <Tx en="Open original ↗" bn="মূল ছবি ↗" />
+            <Tx en="Open original ↗" bn="আসল ছবি ↗" />
           </a>
           <button
             autoFocus
@@ -218,7 +218,7 @@ export function Gallery({
             onClick={() => dialog.current?.close()}
             aria-label="Close enlarged image"
           >
-            <Tx en="Close ×" bn="বন্ধ ×" />
+            <Tx en="Close ×" bn="বন্ধ করুন ×" />
           </button>
         </div>
         <div

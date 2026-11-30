@@ -21,7 +21,7 @@ import { LocalTime } from "@/components/LocalTime";
 import { RoleRotator } from "@/components/RoleRotator";
 import { Tx } from "@/components/Tx";
 import { JsonLd } from "@/components/JsonLd";
-import { groupLabels } from "@/data/labels";
+import { bnNum, groupLabels } from "@/data/labels";
 import { NAME, PROFILES, SITE_URL, abs } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -35,15 +35,15 @@ export const metadata: Metadata = {
 const services = [
   {
     en: ["Websites that communicate", "Clear, responsive sites for businesses, services and campaigns."],
-    bn: ["যে ওয়েবসাইট কথা বলে", "ব্যবসা, সেবা ও ক্যাম্পেইনের জন্য পরিষ্কার ও রেসপন্সিভ সাইট।"],
+    bn: ["যে ওয়েবসাইট সহজে বোঝায়", "ব্যবসা, সার্ভিস বা ক্যাম্পেইনের জন্য ছিমছাম সাইট, ফোন থেকে বড় স্ক্রিন সবখানে ঠিকঠাক।"],
   },
   {
     en: ["Applications that organise", "Catalogues, admin tools and workflows that bring information together."],
-    bn: ["যে অ্যাপ্লিকেশন গুছিয়ে দেয়", "ক্যাটালগ, অ্যাডমিন টুল ও ওয়ার্কফ্লো, যা তথ্যকে এক জায়গায় আনে।"],
+    bn: ["যে অ্যাপ কাজ গুছিয়ে দেয়", "ক্যাটালগ, অ্যাডমিন টুল আর প্রতিদিনের কাজের সিস্টেম। ছড়িয়ে থাকা তথ্য চলে আসে এক জায়গায়।"],
   },
   {
     en: ["Engineering with intention", "Readable code, explicit system boundaries, and practical verification."],
-    bn: ["ভেবেচিন্তে করা ইঞ্জিনিয়ারিং", "পাঠযোগ্য কোড, স্পষ্ট সিস্টেম-সীমানা এবং বাস্তবসম্মত যাচাই।"],
+    bn: ["ভেবেচিন্তে ইঞ্জিনিয়ারিং", "পড়ে বোঝা যায় এমন কোড, কোন অংশের কী কাজ তা পরিষ্কার, আর হাতেকলমে যাচাই।"],
   },
 ];
 
@@ -71,20 +71,20 @@ export default function Home() {
         <div className="hero-copy">
           <p className="availability">
             <i />
-            <Tx en="Open to projects & opportunities" bn="নতুন প্রকল্প ও সুযোগের জন্য প্রস্তুত" />
+            <Tx en="Open to projects & opportunities" bn="নতুন কাজ ও সুযোগের খোঁজে আছি" />
             <LocalTime />
           </p>
           <h1>
             <Tx
               en={<>Good ideas.<br />Thoughtful code.<br /><em>Useful things.</em></>}
-              bn={<>ভালো ভাবনা।<br />যত্নের কোড।<br /><em>কাজের জিনিস।</em></>}
+              bn={<>ভাবি মন দিয়ে।<br />কোড লিখি যত্নে।<br /><em>বানাই কাজের জিনিস।</em></>}
             />
           </h1>
           <RoleRotator />
           <p className="hero-lead">
             <Tx
               en="I’m Sujoy Karmakar, a full-stack developer turning business problems into websites and applications people can actually use."
-              bn="আমি সুজয় কর্মকার (Sujoy Karmakar), একজন ফুল-স্ট্যাক ডেভেলপার। ব্যবসার সমস্যাকে এমন ওয়েবসাইট ও অ্যাপ্লিকেশনে রূপ দিই, যা মানুষ সত্যিই ব্যবহার করতে পারে।"
+              bn="আমি সুজয় কর্মকার (Sujoy Karmakar), ফুল-স্ট্যাক ডেভেলপার। ব্যবসার ঝামেলা মেটাতে এমন ওয়েবসাইট আর অ্যাপ বানাই, যা মানুষ সত্যিই ব্যবহার করতে পারে।"
             />
           </p>
           <div className="actions">
@@ -96,7 +96,7 @@ export default function Home() {
               <Tx en="Email me" bn="ইমেইল করুন" />
             </a>
             <Link className="text-link" href="/about/">
-              <Tx en="About me" bn="আমার কথা" />
+              <Tx en="About me" bn="আমার পরিচয়" />
             </Link>
           </div>
         </div>
@@ -120,10 +120,10 @@ export default function Home() {
       <section className="section wrap reveal">
         <div className="section-head">
           <h2>
-            <Tx en="Selected work" bn="নির্বাচিত কাজ" />
+            <Tx en="Selected work" bn="বাছাই করা কিছু কাজ" />
           </h2>
           <Link className="text-link" href="/projects/">
-            <Tx en={`All ${projects.length} projects`} bn={`সব ${projects.length}টি প্রকল্প`} />
+            <Tx en={`All ${projects.length} projects`} bn={`সব ${bnNum(projects.length)}টি প্রজেক্ট`} />
             <Arrow />
           </Link>
         </div>
@@ -170,7 +170,7 @@ export default function Home() {
       <section className="section wrap">
         <div className="section-head">
           <h2>
-            <Tx en="How I can help" bn="যেভাবে সাহায্য করতে পারি" />
+            <Tx en="How I can help" bn="আপনার জন্য যা করতে পারি" />
           </h2>
         </div>
         <div className="services">
@@ -190,7 +190,7 @@ export default function Home() {
       <section className="section wrap reveal">
         <div className="section-head">
           <h2>
-            <Tx en="Tools I work with" bn="যেসব টুল নিয়ে কাজ করি" />
+            <Tx en="Tools I work with" bn="যা দিয়ে কাজ করি" />
           </h2>
           <Link className="text-link" href="/about/">
             <Tx en="Full stack" bn="পুরো তালিকা" />
@@ -222,20 +222,20 @@ export default function Home() {
             <h2>
               <Tx
                 en={<>A developer who cares about <em>the whole picture.</em></>}
-                bn={<>যে ডেভেলপার <em>পুরো ছবিটা</em> নিয়ে ভাবে।</>}
+                bn={<>শুধু কোড নয়, <em>পুরো ব্যাপারটা</em> নিয়ে ভাবি।</>}
               />
             </h2>
             <p>
               <Tx
                 en="From the interface to the database and the server it runs on, I enjoy connecting the pieces so they work well together. I’m open to freelance projects and engineering roles."
-                bn="ইন্টারফেস থেকে ডেটাবেস আর যে সার্ভারে সেটি চলে, সবকিছু একসঙ্গে ঠিকভাবে কাজ করানোতেই আমার আনন্দ। ফ্রিল্যান্স প্রকল্প ও ইঞ্জিনিয়ারিং ভূমিকায় আমি আগ্রহী।"
+                bn="স্ক্রিনের ইন্টারফেস, পেছনের ডেটাবেস, এমনকি যে সার্ভারে সব চলে, সবগুলো ঠিকঠাক জোড়া লাগাতে আমার ভালো লাগে। ফ্রিল্যান্স প্রজেক্ট হোক বা ইঞ্জিনিয়ারিংয়ের চাকরি, দুটোতেই আগ্রহী।"
               />
             </p>
             <p className="home-edu">
               {education[0].short} · <Tx en={education[0].detail.en} bn={education[0].detail.bn} />
             </p>
             <Link className="text-link" href="/about/">
-              <Tx en="More about me" bn="আমার সম্পর্কে আরও" />
+              <Tx en="More about me" bn="আমার সম্পর্কে আরও জানুন" />
               <Arrow />
             </Link>
           </div>
@@ -262,7 +262,7 @@ export default function Home() {
             <Tx en="Design work" bn="ডিজাইনের কাজ" />
           </h2>
           <Link className="text-link" href="/design/">
-            <Tx en={`All ${designs.length} designs`} bn={`সব ${designs.length}টি ডিজাইন`} />
+            <Tx en={`All ${designs.length} designs`} bn={`সব ${bnNum(designs.length)}টি ডিজাইন`} />
             <Arrow />
           </Link>
         </div>
@@ -277,7 +277,7 @@ export default function Home() {
         <h2>
           <Tx
             en={<>Have a project in mind? <em>Let’s talk.</em></>}
-            bn={<>মাথায় কোনো প্রকল্প আছে? <em>কথা বলি।</em></>}
+            bn={<>মাথায় কোনো আইডিয়া আছে? <em>চলুন, কথা বলি।</em></>}
           />
         </h2>
         <div className="actions">

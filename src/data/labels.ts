@@ -1,6 +1,6 @@
 export const groupLabels: Record<string, string> = {
   "All work": "সব কাজ",
-  Featured: "নির্বাচিত",
+  Featured: "বাছাই করা",
   "Web apps": "ওয়েব অ্যাপ",
   Mobile: "মোবাইল",
   Desktop: "ডেস্কটপ",
@@ -12,7 +12,7 @@ export const groupLabels: Record<string, string> = {
 export const categoryLabels: Record<string, string> = {
   "Landing page": "ল্যান্ডিং পেজ",
   "Product page": "প্রোডাক্ট পেজ",
-  "Marketplace concept": "মার্কেটপ্লেস ধারণা",
+  "Marketplace concept": "মার্কেটপ্লেস কনসেপ্ট",
   "Website UI": "ওয়েবসাইট ইউআই",
   "Mobile app": "মোবাইল অ্যাপ",
   "Error page": "এরর পেজ",
@@ -27,3 +27,5 @@ export const repoLabels: Record<string, string> = {
   "Public website": "পাবলিক ওয়েবসাইট",
   "Admin panel": "অ্যাডমিন প্যানেল",
 };
+
+export const bnNum = (n: number) => n.toLocaleString("bn-BD");

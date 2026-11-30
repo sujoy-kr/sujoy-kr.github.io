@@ -36,13 +36,13 @@ export default function Contact() {
       <h1>
         <Tx
           en={<>Great work starts<br />with <em>a conversation.</em></>}
-          bn={<>ভালো কাজ শুরু হয়<br /><em>একটি কথোপকথনে।</em></>}
+          bn={<>ভালো কাজের শুরু<br /><em>একটু আলাপ থেকে।</em></>}
         />
       </h1>
       <p className="lead">
         <Tx
           en="Have a business workflow to improve, a website to build, or a team I could be part of? I’d like to hear about it."
-          bn="ব্যবসার কোনো ওয়ার্কফ্লো উন্নত করতে চান, ওয়েবসাইট বানাতে চান, কিংবা আপনার দলে আমাকে চান? আমি শুনতে আগ্রহী।"
+          bn="ব্যবসার কোনো কাজ সহজ করতে চান? ওয়েবসাইট বানাবেন? নাকি আপনার টিমে আমাকে নেওয়ার কথা ভাবছেন? জানান, শুনতে চাই।"
         />
       </p>
       <a className="contact-email" href="mailto:thesujoykr@gmail.com">
@@ -51,7 +51,7 @@ export default function Contact() {
       <div className="contact-details">
         <div>
           <h2>
-            <Tx en="Based in" bn="অবস্থান" />
+            <Tx en="Based in" bn="থাকি" />
           </h2>
           <p>
             <Tx en="Bangladesh" bn="বাংলাদেশ" />
@@ -59,7 +59,7 @@ export default function Contact() {
         </div>
         <div>
           <h2>
-            <Tx en="Elsewhere" bn="অন্যত্র" />
+            <Tx en="Elsewhere" bn="আরও যেখানে পাবেন" />
           </h2>
           <ul className="profile-list">
             {PROFILES.map((profile) => (
@@ -79,12 +79,12 @@ export default function Contact() {
         </div>
         <div>
           <h2>
-            <Tx en="A helpful first message" bn="প্রথম বার্তায় যা থাকলে ভালো" />
+            <Tx en="A helpful first message" bn="প্রথম মেসেজে যা লিখলে সুবিধা হয়" />
           </h2>
           <p>
             <Tx
               en="The problem, the people it’s for, and what you’d like to achieve."
-              bn="সমস্যাটি কী, কাদের জন্য, এবং আপনি কী অর্জন করতে চান।"
+              bn="সমস্যাটা কী, কাদের জন্য, আর আপনি কী চাইছেন।"
             />
           </p>
         </div>

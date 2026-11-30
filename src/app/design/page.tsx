@@ -68,12 +68,12 @@ export default function Design() {
       />
       <header className="page-head">
         <h1>
-          <Tx en={<>Interfaces I’ve <em>designed.</em></>} bn={<>আমার <em>ডিজাইন করা ইন্টারফেস।</em></>} />
+          <Tx en={<>Interfaces I’ve <em>designed.</em></>} bn={<>আমার করা <em>ইন্টারফেস ডিজাইন।</em></>} />
         </h1>
         <p className="lead">
           <Tx
             en="Landing pages, product pages, dashboards and app concepts, first shared on Dribbble."
-            bn="ল্যান্ডিং পেজ, প্রোডাক্ট পেজ, ড্যাশবোর্ড ও অ্যাপের ধারণা, যা প্রথমে Dribbble-এ প্রকাশ করেছিলাম।"
+            bn="ল্যান্ডিং পেজ, প্রোডাক্ট পেজ, ড্যাশবোর্ড আর অ্যাপের কনসেপ্ট। সবগুলো প্রথমে Dribbble-এ প্রকাশ করেছিলাম।"
           />
         </p>
       </header>

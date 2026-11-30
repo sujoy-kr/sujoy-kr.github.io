@@ -107,7 +107,7 @@ export default async function ProjectPage({
         )}
       </div>
       <Link className="back-link" href="/projects/">
-        ← <Tx en="All projects" bn="সব প্রকল্প" />
+        ← <Tx en="All projects" bn="সব প্রজেক্ট" />
       </Link>
       <header className={`detail-head ${hasArtwork ? "" : "detail-head-compact"}`}>
         <p className="eyebrow">
@@ -122,10 +122,10 @@ export default async function ProjectPage({
       <section className="story">
         <div>
           <h2>
-            <Tx en="Overview" bn="সারসংক্ষেপ" />
+            <Tx en="Overview" bn="এক নজরে" />
           </h2>
           <p className="muted-note">
-            <Tx en="Designed around " bn="যাদের কথা ভেবে: " />
+            <Tx en="Designed around " bn="কাদের জন্য: " />
             <Tx en={p.audience} bn={p.bn.audience} />
           </p>
         </div>
@@ -148,7 +148,7 @@ export default async function ProjectPage({
             {p.displayTechnologies.length ? (
               <Tx en="Engineering" bn="ইঞ্জিনিয়ারিং" />
             ) : (
-              <Tx en="Approach" bn="ভাবনা" />
+              <Tx en="Approach" bn="যেভাবে বানানো" />
             )}
           </h2>
         </div>
@@ -185,7 +185,7 @@ export default async function ProjectPage({
       )}
       <nav className="next-project" aria-label="Next project">
         <span>
-          <Tx en="Next project" bn="পরের প্রকল্প" />
+          <Tx en="Next project" bn="পরের প্রজেক্ট" />
         </span>
         <Link href={`/projects/${next.slug}/`}>
           {next.title}

@@ -32,7 +32,7 @@ export const experience = [
     role: { en: "Backend developer", bn: "ব্যাকএন্ড ডেভেলপার" },
     note: {
       en: "Built and deployed SvelteKit and PostgreSQL e-commerce sites on a VPS with Nginx, SSL, automated backups, caching, CI/CD and web scraping. SEO work led to about 20,000 pages indexed on Google Search Console.",
-      bn: "VPS-এ Nginx, SSL, স্বয়ংক্রিয় ব্যাকআপ, ক্যাশিং, CI/CD ও ওয়েব স্ক্র্যাপিং সহ SvelteKit ও PostgreSQL ভিত্তিক ই-কমার্স সাইট বানিয়ে ডেপ্লয় করেছি। SEO কাজের ফলে Google Search Console-এ প্রায় ২০,০০০ পেজ ইনডেক্স হয়েছে।",
+      bn: "SvelteKit ও PostgreSQL দিয়ে ই-কমার্স সাইট বানিয়ে VPS-এ ডেপ্লয় করেছি। সঙ্গে ছিল Nginx, SSL, অটোমেটিক ব্যাকআপ, ক্যাশিং, CI/CD আর ওয়েব স্ক্র্যাপিং। SEO-র কাজের ফলে Google Search Console-এ প্রায় ২০,০০০ পেজ ইনডেক্স হয়েছে।",
     },
   },
   {
@@ -41,7 +41,7 @@ export const experience = [
     role: { en: "Full-stack developer", bn: "ফুল-স্ট্যাক ডেভেলপার" },
     note: {
       en: "Built member management systems, article and event platforms and admin panels, with image hosting, payments and secure authentication.",
-      bn: "মেম্বার ম্যানেজমেন্ট সিস্টেম, আর্টিকেল ও ইভেন্ট প্ল্যাটফর্ম এবং অ্যাডমিন প্যানেল বানিয়েছি; সঙ্গে ছিল ইমেজ হোস্টিং, পেমেন্ট ও নিরাপদ অথেনটিকেশন।",
+      bn: "মেম্বার ম্যানেজমেন্ট সিস্টেম, আর্টিকেল ও ইভেন্ট প্ল্যাটফর্ম আর অ্যাডমিন প্যানেল বানিয়েছি। ইমেজ হোস্টিং, পেমেন্ট ও নিরাপদ লগইনের কাজও ছিল।",
     },
   },
   {
@@ -50,7 +50,7 @@ export const experience = [
     role: { en: "Backend developer", bn: "ব্যাকএন্ড ডেভেলপার" },
     note: {
       en: "Built Node.js backends for esports tournaments and news, including a Map Veto app for Valorant, and mentored an intern developer.",
-      bn: "এসপোর্টস টুর্নামেন্ট ও নিউজের জন্য Node.js ব্যাকএন্ড বানিয়েছি, যার মধ্যে Valorant-এর Map Veto অ্যাপ ছিল; একজন ইন্টার্ন ডেভেলপারকে গাইডও করেছি।",
+      bn: "ইস্পোর্টস টুর্নামেন্ট ও নিউজের জন্য Node.js ব্যাকএন্ড বানিয়েছি, Valorant-এর Map Veto অ্যাপও তার একটা। একজন ইন্টার্ন ডেভেলপারকে গাইডও করেছি।",
     },
   },
   {
@@ -59,10 +59,12 @@ export const experience = [
     role: { en: "Full-stack developer", bn: "ফুল-স্ট্যাক ডেভেলপার" },
     note: {
       en: "Worked with clients in the US, Spain, India, Pakistan, Mexico, Portugal and elsewhere to turn their ideas into working web applications.",
-      bn: "যুক্তরাষ্ট্র, স্পেন, ভারত, পাকিস্তান, মেক্সিকো, পর্তুগাল ও অন্যান্য দেশের ক্লায়েন্টদের ভাবনাকে কাজের ওয়েব অ্যাপ্লিকেশনে রূপ দিয়েছি।",
+      bn: "যুক্তরাষ্ট্র, স্পেন, ভারত, পাকিস্তান, মেক্সিকো, পর্তুগালসহ নানা দেশের ক্লায়েন্টদের আইডিয়াকে চালু ওয়েব অ্যাপে রূপ দিয়েছি।",
     },
   },
 ];
+
+export const orgBn: Record<string, string> = { "Self-employed": "নিজস্ব উদ্যোগে" };
 
 export const education = [
   {

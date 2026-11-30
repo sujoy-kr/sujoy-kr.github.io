@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { groups, projects } from "@/data/projects";
-import { groupLabels } from "@/data/labels";
+import { bnNum, groupLabels } from "@/data/labels";
 import { useLang } from "@/lib/lang";
 import { ProjectCard } from "./ProjectCard";
 import { Tx } from "./Tx";
@@ -37,17 +37,17 @@ export function ProjectExplorer() {
         <input
           type="search"
           className="search"
-          aria-label={lang === "bn" ? "প্রকল্প খুঁজুন" : "Search projects"}
+          aria-label={lang === "bn" ? "প্রজেক্ট খুঁজুন" : "Search projects"}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={
-            lang === "bn" ? "প্রকল্প বা প্রযুক্তি খুঁজুন…" : "Search projects or technologies…"
+            lang === "bn" ? "প্রজেক্ট বা টেকনোলজি খুঁজুন…" : "Search projects or technologies…"
           }
         />
       </div>
       <p className="results-meta" role="status" key={shown.length}>
         {lang === "bn"
-          ? `${shown.length}টি প্রকল্প`
+          ? `${bnNum(shown.length)}টি প্রজেক্ট`
           : `${shown.length} project${shown.length === 1 ? "" : "s"}`}
       </p>
       {shown.length ? (
@@ -59,7 +59,7 @@ export function ProjectExplorer() {
       ) : (
         <div className="empty">
           <h2>
-            <Tx en="No projects found." bn="কোনো প্রকল্প পাওয়া যায়নি।" />
+            <Tx en="No projects found." bn="এমন কোনো প্রজেক্ট পাওয়া গেল না।" />
           </h2>
           <button
             className="button"
@@ -69,7 +69,7 @@ export function ProjectExplorer() {
               setSwaps((n) => n + 1);
             }}
           >
-            <Tx en="Reset filters" bn="ফিল্টার রিসেট করুন" />
+            <Tx en="Reset filters" bn="ফিল্টার মুছে দিন" />
           </button>
         </div>
       )}

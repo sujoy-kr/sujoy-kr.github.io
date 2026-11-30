@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Hind_Siliguri, Inter, Newsreader } from "next/font/google";
+import { Inter, Newsreader, Noto_Sans_Bengali } from "next/font/google";
 import Link from "next/link";
 import { Alive } from "@/components/Alive";
 import { EasterEggs } from "@/components/EasterEggs";
@@ -17,9 +17,8 @@ const serif = Newsreader({
   display: "swap",
   style: ["normal", "italic"],
 });
-const bangla = Hind_Siliguri({
+const bangla = Noto_Sans_Bengali({
   subsets: ["bengali", "latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-bangla",
   display: "swap",
   preload: false,
@@ -124,7 +123,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="wrap footer-inner">
             <div className="footer-cta">
               <Link href="/contact/" className="footer-title">
-                <Tx en="Let’s make it work." bn="চলুন কাজটা দাঁড় করাই।" />
+                <Tx en="Let’s make it work." bn="চলুন, কাজটা করে ফেলি।" />
                 <Arrow diagonal />
               </Link>
               <a className="footer-mail" href="mailto:thesujoykr@gmail.com">
