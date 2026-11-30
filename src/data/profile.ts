@@ -27,7 +27,7 @@ export const stack = [
 
 export const experience = [
   {
-    when: { en: "Oct 2024 – Present", bn: "অক্টোবর ২০২৪ – বর্তমান" },
+    when: { en: "Oct 2024 – May 2026", bn: "অক্টোবর ২০২৪ – মে ২০২৬" },
     org: "MediKart BD",
     role: { en: "Backend developer", bn: "ব্যাকএন্ড ডেভেলপার" },
     note: {

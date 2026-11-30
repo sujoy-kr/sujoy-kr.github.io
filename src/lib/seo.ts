@@ -104,7 +104,6 @@ export const person = {
   ],
   nationality: { "@type": "Country", name: "Bangladesh" },
   knowsLanguage: ["en", "bn"],
-  worksFor: { "@type": "Organization", name: "MediKart BD" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "East West University" },
   sameAs: SAME_AS,
 };
