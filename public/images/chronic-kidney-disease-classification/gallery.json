@@ -1,0 +1,18 @@
+{
+  "thumbnail": {
+    "source": "Chronic-Kidney-Disease-Classification/assets/explorer-preview.png",
+    "caption": "CKD Results Explorer with workflow and threshold controls",
+    "kind": "local",
+    "width": 1100,
+    "height": 610
+  },
+  "images": {
+    "image1.png": {
+      "source": "Chronic-Kidney-Disease-Classification/assets/confusion-matrices.png",
+      "caption": "Side-by-side confusion matrices for the minimal and full workflows on 60 held-out records",
+      "kind": "local",
+      "width": 1600,
+      "height": 768
+    }
+  }
+}

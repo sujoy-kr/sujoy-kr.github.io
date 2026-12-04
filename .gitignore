@@ -35,6 +35,9 @@ Thumbs.db
 /scripts/*
 !/scripts/sync-images.mjs
 !/scripts/content.test.mjs
+!/scripts/fixtures/
+/scripts/fixtures/*
+!/scripts/fixtures/repolist.txt
 /public/asset-sources.json
 
 # AI-agent working notes (kept locally, not published)

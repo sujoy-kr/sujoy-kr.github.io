@@ -1497,6 +1497,23 @@
       }
     ]
   },
+  "chronic-kidney-disease-classification": {
+    "thumbnail": "/images/chronic-kidney-disease-classification/thumbnail.png",
+    "thumbnailWidth": 1100,
+    "thumbnailHeight": 610,
+    "thumbnailOverlayBaked": false,
+    "thumbnailSource": "Chronic-Kidney-Disease-Classification/assets/explorer-preview.png",
+    "images": [
+      {
+        "src": "/images/chronic-kidney-disease-classification/image1.png",
+        "caption": "Side-by-side confusion matrices for the minimal and full workflows on 60 held-out records",
+        "kind": "local",
+        "width": 1600,
+        "height": 768,
+        "source": "Chronic-Kidney-Disease-Classification/assets/confusion-matrices.png"
+      }
+    ]
+  },
   "hood-up-cse489": {
     "thumbnail": "/images/hood-up-cse489/thumbnail.webp",
     "thumbnailWidth": 1536,
