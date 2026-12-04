@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#e9e8e1"/><path d="M0 200H1200M0 400H1200M0 600H1200M300 0V800M600 0V800M900 0V800" stroke="#dcdcd3"/><circle cx="960" cy="170" r="270" fill="#c6d9e7"/><rect x="100" y="110" width="1000" height="580" rx="18" fill="#203c35"/><g fill="none" stroke="#c6d9e7" stroke-width="3"><rect x="850" y="370" width="120" height="95" rx="14"/><rect x="880" y="505" width="120" height="95" rx="14"/><path d="M910 465v40M850 417H780v135h100"/></g><g font-family="Arial,sans-serif"><text x="160" y="185" fill="#c6d9e7" font-size="19" letter-spacing="4">SYSTEMS &amp; APIS</text><text x="160" y="350" fill="#f8f8ed" font-size="48">Photo Editor Backend</text><text x="160" y="425" fill="#f8f8ed" font-size="45"></text><text x="160" y="610" fill="#c6d9e7" font-size="19">SOURCE EXPLORATION / PROJECT ARTWORK</text></g><rect width="100%" height="100%" fill="#000" fill-opacity="0.3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#e9c6ae"/>
+  <g font-family="Arial, sans-serif">
+    <text x="74" y="161" fill="#653f38" font-size="69" font-weight="700">Photo Editor Backend</text>
+    <rect x="74" y="230" width="1052" height="490" rx="16" fill="#352a35" stroke="none" stroke-width="2"/>
+    <text x="118" y="292" fill="#f5c0a0" font-size="22" font-weight="700" font-family="Consolas, monospace">SHARED CANVAS</text>
+    <rect x="118" y="325" width="707" height="350" rx="8" fill="#f3cba9" stroke="none" stroke-width="2"/>
+    <circle cx="618" cy="417" r="54" fill="#fcecc6"/>
+    <path d="M118 590L343 398 565 610 713 464 825 575V667Q825 675 817 675H126Q118 675 118 667Z" fill="#995c61"/>
+    <path d="M118 649L330 538 497 635 650 535 825 619V667Q825 675 817 675H126Q118 675 118 667Z" fill="#5d465a"/>
+    <path d="M263 371H739V613H263Z" fill="none" stroke="#fff2d9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8"/>
+    <path d="M503 454l11 54 11-21 23-5z" fill="#fbefce" stroke="#352a35" stroke-width="2"/>
+    <rect x="855" y="325" width="226" height="350" rx="16" fill="#493a48" stroke="none" stroke-width="2"/>
+    <text x="879" y="382" fill="#f5c0a0" font-size="22" font-weight="700" font-family="Consolas, monospace">SESSION</text>
+    <circle cx="886" cy="452" r="8" fill="#f3cba9"/>
+    <text x="905" y="460" fill="#fff" font-size="25" font-weight="500">Editor A</text>
+    <circle cx="886" cy="515" r="8" fill="#c9b5f4"/>
+    <text x="905" y="523" fill="#fff" font-size="25" font-weight="500">Editor B</text>
+    <text x="880" y="610" fill="#e6c6d9" font-size="25" font-weight="500">Live edits</text>
+  </g>
+</svg>

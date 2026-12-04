@@ -1,1 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#e9e8e1"/><path d="M0 200H1200M0 400H1200M0 600H1200M300 0V800M600 0V800M900 0V800" stroke="#dcdcd3"/><circle cx="960" cy="170" r="270" fill="#c8c7ee"/><rect x="100" y="110" width="1000" height="580" rx="18" fill="#203c35"/><g fill="none" stroke="#c8c7ee" stroke-width="3"><rect x="850" y="370" width="120" height="95" rx="14"/><rect x="880" y="505" width="120" height="95" rx="14"/><path d="M910 465v40M850 417H780v135h100"/></g><g font-family="Arial,sans-serif"><text x="160" y="185" fill="#c8c7ee" font-size="19" letter-spacing="4">DATA &amp; AI</text><text x="160" y="350" fill="#f8f8ed" font-size="48">BDJobs Scraper</text><text x="160" y="425" fill="#f8f8ed" font-size="45"></text><text x="160" y="610" fill="#c8c7ee" font-size="19">SOURCE EXPLORATION / PROJECT ARTWORK</text></g><rect width="100%" height="100%" fill="#000" fill-opacity="0.3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#efc9b9"/>
+  <g font-family="Arial, sans-serif">
+    <text x="74" y="161" fill="#713b34" font-size="69" font-weight="700">BDJobs Scraper</text>
+    <rect x="74" y="230" width="1052" height="490" rx="16" fill="#fff7f0" stroke="none" stroke-width="2"/>
+    <text x="121" y="303" fill="#894640" font-size="22" font-weight="700" font-family="Consolas, monospace">JOB LISTINGS</text>
+    <text x="641" y="303" fill="#894640" font-size="22" font-weight="700" font-family="Consolas, monospace">SAMPLE SALARY REPORT</text>
+    <rect x="121" y="347" width="450" height="62" rx="16" fill="#f1dfd2" stroke="none" stroke-width="2"/>
+    <text x="146" y="387" fill="#623b36" font-size="28" font-weight="500">Job title</text>
+    <rect x="121" y="424" width="450" height="62" rx="16" fill="#f1dfd2" stroke="none" stroke-width="2"/>
+    <text x="146" y="464" fill="#623b36" font-size="28" font-weight="500">Company</text>
+    <rect x="121" y="501" width="450" height="62" rx="16" fill="#f1dfd2" stroke="none" stroke-width="2"/>
+    <text x="146" y="541" fill="#623b36" font-size="28" font-weight="500">Primary stack</text>
+    <rect x="121" y="578" width="450" height="62" rx="16" fill="#f1dfd2" stroke="none" stroke-width="2"/>
+    <text x="146" y="618" fill="#623b36" font-size="28" font-weight="500">Salary range</text>
+    <path d="M644 641H1070" fill="none" stroke="#d2ada3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="665" y="464" width="63" height="177" rx="7" fill="#a85950" stroke="none" stroke-width="2"/>
+    <text x="662" y="673" fill="#623b36" font-size="24" font-weight="500">JS</text>
+    <rect x="765" y="518" width="63" height="123" rx="7" fill="#a85950" stroke="none" stroke-width="2"/>
+    <text x="762" y="673" fill="#623b36" font-size="24" font-weight="500">Java</text>
+    <rect x="865" y="420" width="63" height="221" rx="7" fill="#a85950" stroke="none" stroke-width="2"/>
+    <text x="862" y="673" fill="#623b36" font-size="24" font-weight="500">.NET</text>
+    <rect x="965" y="490" width="63" height="151" rx="7" fill="#a85950" stroke="none" stroke-width="2"/>
+    <text x="962" y="673" fill="#623b36" font-size="24" font-weight="500">Python</text>
+  </g>
+</svg>

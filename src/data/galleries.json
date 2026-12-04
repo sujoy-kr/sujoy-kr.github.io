@@ -1713,8 +1713,8 @@
     "thumbnail": "/images/microservice-ecommerce/thumbnail.svg",
     "thumbnailWidth": 1200,
     "thumbnailHeight": 800,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "Original code-native portfolio illustration",
+    "thumbnailOverlayBaked": false,
+    "thumbnailSource": "Original portfolio illustration based on the documented project",
     "images": []
   },
   "p2p-file-stream": {
@@ -1805,8 +1805,8 @@
     "thumbnail": "/images/bdjobs-scraper/thumbnail.svg",
     "thumbnailWidth": 1200,
     "thumbnailHeight": 800,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "Original code-native portfolio illustration",
+    "thumbnailOverlayBaked": false,
+    "thumbnailSource": "Original portfolio illustration based on the documented project",
     "images": []
   },
   "regro-media": {
@@ -2024,40 +2024,40 @@
     "thumbnail": "/images/fileshare/thumbnail.svg",
     "thumbnailWidth": 1200,
     "thumbnailHeight": 800,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "Original code-native portfolio illustration",
+    "thumbnailOverlayBaked": false,
+    "thumbnailSource": "Original portfolio illustration based on the documented project",
     "images": []
   },
   "photo-editor-backend": {
     "thumbnail": "/images/photo-editor-backend/thumbnail.svg",
     "thumbnailWidth": 1200,
     "thumbnailHeight": 800,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "Original code-native portfolio illustration",
+    "thumbnailOverlayBaked": false,
+    "thumbnailSource": "Original portfolio illustration based on the documented project",
     "images": []
   },
   "finshark-backend": {
     "thumbnail": "/images/finshark-backend/thumbnail.svg",
     "thumbnailWidth": 1200,
     "thumbnailHeight": 800,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "Original code-native portfolio illustration",
+    "thumbnailOverlayBaked": false,
+    "thumbnailSource": "Original portfolio illustration based on the documented project",
     "images": []
   },
   "bd-walks": {
     "thumbnail": "/images/bd-walks/thumbnail.svg",
     "thumbnailWidth": 1200,
     "thumbnailHeight": 800,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "Original code-native portfolio illustration",
+    "thumbnailOverlayBaked": false,
+    "thumbnailSource": "Original portfolio illustration based on the documented project",
     "images": []
   },
   "medicine-data-scraper-with-proxy-rotation": {
     "thumbnail": "/images/medicine-data-scraper-with-proxy-rotation/thumbnail.svg",
     "thumbnailWidth": 1200,
     "thumbnailHeight": 800,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "Original code-native portfolio illustration",
+    "thumbnailOverlayBaked": false,
+    "thumbnailSource": "Original portfolio illustration based on the documented project",
     "images": []
   },
   "eappair": {
@@ -2875,8 +2875,8 @@
     "thumbnail": "/images/monkeytype-automator/thumbnail.svg",
     "thumbnailWidth": 1200,
     "thumbnailHeight": 800,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "Original code-native portfolio illustration",
+    "thumbnailOverlayBaked": false,
+    "thumbnailSource": "Original portfolio illustration based on the documented project",
     "images": []
   }
 }

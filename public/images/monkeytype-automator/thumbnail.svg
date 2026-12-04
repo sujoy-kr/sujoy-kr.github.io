@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#e9e8e1"/><path d="M0 200H1200M0 400H1200M0 600H1200M300 0V800M600 0V800M900 0V800" stroke="#dcdcd3"/><circle cx="960" cy="170" r="270" fill="#bed5c5"/><rect x="100" y="110" width="1000" height="580" rx="18" fill="#203c35"/><g fill="none" stroke="#bed5c5" stroke-width="3"><rect x="850" y="370" width="120" height="95" rx="14"/><rect x="880" y="505" width="120" height="95" rx="14"/><path d="M910 465v40M850 417H780v135h100"/></g><g font-family="Arial,sans-serif"><text x="160" y="185" fill="#bed5c5" font-size="19" letter-spacing="4">DATA &amp; AI</text><text x="160" y="350" fill="#f8f8ed" font-size="48">Monkeytype Automator</text><text x="160" y="425" fill="#f8f8ed" font-size="45"></text><text x="160" y="610" fill="#bed5c5" font-size="19">SOURCE EXPLORATION / PROJECT ARTWORK</text></g><rect width="100%" height="100%" fill="#000" fill-opacity="0.3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#edce66"/>
+  <g font-family="Arial, sans-serif">
+    <text x="74" y="161" fill="#3c311b" font-size="69" font-weight="700">Monkeytype Automator</text>
+    <rect x="74" y="230" width="1052" height="490" rx="16" fill="#242522" stroke="none" stroke-width="2"/>
+    <text x="131" y="304" fill="#eac85a" font-size="22" font-weight="700" font-family="Consolas, monospace">TYPING SESSION</text>
+    <text x="130" y="425" fill="#f5d367" font-size="105" font-weight="700" font-family="Consolas, monospace">100</text>
+    <text x="338" y="425" fill="#f5d367" font-size="27" font-weight="600" font-family="Consolas, monospace">WPM TARGET</text>
+    <path d="M130 473H1070" fill="none" stroke="#52534b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="132" y="552" fill="#fbf4df" font-size="44" font-weight="500" font-family="Consolas, monospace">practice makes</text>
+    <rect x="534" y="511" width="3" height="52" rx="0" fill="#f5d367" stroke="none" stroke-width="2"/>
+    <text x="555" y="552" fill="#a8a99e" font-size="44" font-weight="500" font-family="Consolas, monospace">progress</text>
+    <text x="132" y="626" fill="#a8a99e" font-size="38" font-weight="500" font-family="Consolas, monospace">read the next word</text>
+  </g>
+</svg>

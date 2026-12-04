@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#e9e8e1"/><path d="M0 200H1200M0 400H1200M0 600H1200M300 0V800M600 0V800M900 0V800" stroke="#dcdcd3"/><circle cx="960" cy="170" r="270" fill="#c6d9e7"/><rect x="100" y="110" width="1000" height="580" rx="18" fill="#203c35"/><g fill="none" stroke="#c6d9e7" stroke-width="3"><rect x="850" y="370" width="120" height="95" rx="14"/><rect x="880" y="505" width="120" height="95" rx="14"/><path d="M910 465v40M850 417H780v135h100"/></g><g font-family="Arial,sans-serif"><text x="160" y="185" fill="#c6d9e7" font-size="19" letter-spacing="4">SYSTEMS &amp; APIS</text><text x="160" y="350" fill="#f8f8ed" font-size="48">BD Walks API</text><text x="160" y="425" fill="#f8f8ed" font-size="45"></text><text x="160" y="610" fill="#c6d9e7" font-size="19">SOURCE EXPLORATION / PROJECT ARTWORK</text></g><rect width="100%" height="100%" fill="#000" fill-opacity="0.3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#cee0b6"/>
+  <g font-family="Arial, sans-serif">
+    <text x="74" y="161" fill="#304828" font-size="69" font-weight="700">BD Walks API</text>
+    <rect x="74" y="230" width="1052" height="490" rx="16" fill="#eef0d9" stroke="none" stroke-width="2"/>
+    <path d="M116 368Q215 245 332 326T552 355T676 283M105 584Q213 654 302 570T516 591T696 580M128 414Q231 290 333 368T549 399T680 330M119 617Q215 689 323 608T520 633T691 617" fill="none" stroke="#ced7b2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M103 495C208 422 246 454 335 470S489 448 532 534 616 559 682 489" fill="none" stroke="#a8cbd0" stroke-width="25" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M162 575L239 524 297 551 410 474 453 376 557 345 633 394" fill="none" stroke="#386648" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 14"/>
+    <circle cx="162" cy="575" r="14" fill="#386648"/>
+    <circle cx="633" cy="394" r="19" fill="#386648"/>
+    <circle cx="633" cy="394" r="7" fill="#fff"/>
+    <rect x="734" y="288" width="342" height="370" rx="16" fill="#fbfcf3" stroke="#d1d8bb" stroke-width="2"/>
+    <text x="771" y="351" fill="#386648" font-size="22" font-weight="700" font-family="Consolas, monospace">WALK RECORD</text>
+    <text x="771" y="426" fill="#25432e" font-size="31" font-weight="500">Region</text>
+    <path d="M772 448H1038" fill="none" stroke="#d1d8bb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="771" y="504" fill="#25432e" font-size="31" font-weight="500">Distance</text>
+    <path d="M772 526H1038" fill="none" stroke="#d1d8bb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="771" y="582" fill="#25432e" font-size="31" font-weight="500">Difficulty</text>
+    <path d="M772 604H1038" fill="none" stroke="#d1d8bb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

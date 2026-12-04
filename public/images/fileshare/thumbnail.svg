@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#e9e8e1"/><path d="M0 200H1200M0 400H1200M0 600H1200M300 0V800M600 0V800M900 0V800" stroke="#dcdcd3"/><circle cx="960" cy="170" r="270" fill="#bed5c5"/><rect x="100" y="110" width="1000" height="580" rx="18" fill="#203c35"/><g fill="none" stroke="#bed5c5" stroke-width="3"><rect x="850" y="370" width="120" height="95" rx="14"/><rect x="880" y="505" width="120" height="95" rx="14"/><path d="M910 465v40M850 417H780v135h100"/></g><g font-family="Arial,sans-serif"><text x="160" y="185" fill="#bed5c5" font-size="19" letter-spacing="4">SYSTEMS &amp; APIS</text><text x="160" y="350" fill="#f8f8ed" font-size="48">FileShare API</text><text x="160" y="425" fill="#f8f8ed" font-size="45"></text><text x="160" y="610" fill="#bed5c5" font-size="19">SOURCE EXPLORATION / PROJECT ARTWORK</text></g><rect width="100%" height="100%" fill="#000" fill-opacity="0.3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#c4d9e9"/>
+  <g font-family="Arial, sans-serif">
+    <text x="74" y="161" fill="#294455" font-size="69" font-weight="700">FileShare API</text>
+    <rect x="117" y="272" width="770" height="410" rx="16" fill="#8faec4" stroke="none" stroke-width="2"/>
+    <rect x="91" y="244" width="770" height="410" rx="16" fill="#eff6fb" stroke="#9ab8cc" stroke-width="2"/>
+    <text x="145" y="311" fill="#315970" font-size="22" font-weight="700" font-family="Consolas, monospace">UPLOADED FILE</text>
+    <path d="M150 365H220L258 402V502H150ZM220 365V402H258M174 433H229M174 460H213" fill="none" stroke="#315970" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="297" y="426" fill="#233c4d" font-size="39" font-weight="700">project-notes.pdf</text>
+    <text x="298" y="476" fill="#42677d" font-size="26" font-weight="500">Upload complete</text>
+    <rect x="322" y="530" width="788" height="162" rx="16" fill="#233c4d" stroke="none" stroke-width="2"/>
+    <path d="M402 600l19-19a16 16 0 0 1 23 23l-19 19m-11-11-19 19a16 16 0 0 1-23-23l19-19" fill="none" stroke="#aee0f3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="476" y="604" fill="#fff" font-size="37" font-weight="700">Signed share link</text>
+    <text x="477" y="647" fill="#b3d6e8" font-size="25" font-weight="500">Access expires</text>
+  </g>
+</svg>

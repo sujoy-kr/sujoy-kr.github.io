@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#e9e8e1"/><path d="M0 200H1200M0 400H1200M0 600H1200M300 0V800M600 0V800M900 0V800" stroke="#dcdcd3"/><circle cx="960" cy="170" r="270" fill="#c8c7ee"/><rect x="100" y="110" width="1000" height="580" rx="18" fill="#203c35"/><g fill="none" stroke="#c8c7ee" stroke-width="3"><rect x="850" y="370" width="120" height="95" rx="14"/><rect x="880" y="505" width="120" height="95" rx="14"/><path d="M910 465v40M850 417H780v135h100"/></g><g font-family="Arial,sans-serif"><text x="160" y="185" fill="#c8c7ee" font-size="19" letter-spacing="4">DATA &amp; AI</text><text x="160" y="350" fill="#f8f8ed" font-size="48">Medicine Data Scraper</text><text x="160" y="425" fill="#f8f8ed" font-size="45">with Proxy Rotation</text><text x="160" y="610" fill="#c8c7ee" font-size="19">SOURCE EXPLORATION / PROJECT ARTWORK</text></g><rect width="100%" height="100%" fill="#000" fill-opacity="0.3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#bfe0d8"/>
+  <g font-family="Arial, sans-serif">
+    <text x="74" y="161" fill="#28534d" font-size="69" font-weight="700">Medicine Data Scraper</text>
+    <rect x="74" y="230" width="1052" height="490" rx="16" fill="#f2faf5" stroke="none" stroke-width="2"/>
+    <text x="121" y="303" fill="#266257" font-size="22" font-weight="700" font-family="Consolas, monospace">MEDICINE RECORD</text>
+    <text x="122" y="394" fill="#234b42" font-size="29" font-weight="500">Generic name</text>
+    <path d="M122 416H590" fill="none" stroke="#c0ddd2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="122" y="466" fill="#234b42" font-size="29" font-weight="500">Strength</text>
+    <path d="M122 488H590" fill="none" stroke="#c0ddd2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="122" y="538" fill="#234b42" font-size="29" font-weight="500">Brand</text>
+    <path d="M122 560H590" fill="none" stroke="#c0ddd2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="122" y="610" fill="#234b42" font-size="29" font-weight="500">Price</text>
+    <path d="M122 632H590" fill="none" stroke="#c0ddd2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="650" y="343" width="427" height="310" rx="16" fill="#23524c" stroke="none" stroke-width="2"/>
+    <path d="M806 445h103m-18-17 18 17-18 17M909 495H806m18-17-18 17 18 17" fill="none" stroke="#b6ead7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="778" y="580" fill="#fff" font-size="37" font-weight="700">API sync</text>
+  </g>
+</svg>

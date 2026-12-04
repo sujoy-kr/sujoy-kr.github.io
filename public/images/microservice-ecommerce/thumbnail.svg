@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#e9e8e1"/><path d="M0 200H1200M0 400H1200M0 600H1200M300 0V800M600 0V800M900 0V800" stroke="#dcdcd3"/><circle cx="960" cy="170" r="270" fill="#ecc8af"/><rect x="100" y="110" width="1000" height="580" rx="18" fill="#203c35"/><g fill="none" stroke="#ecc8af" stroke-width="3"><rect x="850" y="370" width="120" height="95" rx="14"/><rect x="880" y="505" width="120" height="95" rx="14"/><path d="M910 465v40M850 417H780v135h100"/></g><g font-family="Arial,sans-serif"><text x="160" y="185" fill="#ecc8af" font-size="19" letter-spacing="4">SYSTEMS &amp; APIS</text><text x="160" y="350" fill="#f8f8ed" font-size="48">Microservice Ecommerce</text><text x="160" y="425" fill="#f8f8ed" font-size="45"></text><text x="160" y="610" fill="#ecc8af" font-size="19">SOURCE EXPLORATION / PROJECT ARTWORK</text></g><rect width="100%" height="100%" fill="#000" fill-opacity="0.3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#d1d9c4"/>
+  <g font-family="Arial, sans-serif">
+    <text x="74" y="161" fill="#354634" font-size="69" font-weight="700">Microservice Ecommerce</text>
+    <rect x="74" y="230" width="1052" height="490" rx="16" fill="#24362f" stroke="none" stroke-width="2"/>
+    <text x="127" y="305" fill="#cee6ad" font-size="22" font-weight="700" font-family="Consolas, monospace">ORDER EVENT</text>
+    <path d="M367 462H456m-14-13 14 13-14 13M733 462H823m-14-13 14 13-14 13" fill="none" stroke="#cce4ab" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="126" y="398" width="241" height="128" rx="16" fill="#354b40" stroke="#7c9c80" stroke-width="2"/>
+    <text x="156" y="475" fill="#fff" font-size="35" font-weight="700">Orders</text>
+    <rect x="456" y="398" width="277" height="128" rx="16" fill="#cee6ad" stroke="#7c9c80" stroke-width="2"/>
+    <text x="486" y="475" fill="#24362f" font-size="35" font-weight="700">RabbitMQ</text>
+    <rect x="823" y="398" width="251" height="128" rx="16" fill="#354b40" stroke="#7c9c80" stroke-width="2"/>
+    <text x="853" y="475" fill="#fff" font-size="35" font-weight="700">Email</text>
+    <rect x="127" y="590" width="189" height="65" rx="16" fill="#354b40" stroke="none" stroke-width="2"/>
+    <text x="150" y="632" fill="#d4e8ce" font-size="25" font-weight="500">Users</text>
+    <rect x="340" y="590" width="189" height="65" rx="16" fill="#354b40" stroke="none" stroke-width="2"/>
+    <text x="363" y="632" fill="#d4e8ce" font-size="25" font-weight="500">Catalogue</text>
+    <rect x="553" y="590" width="189" height="65" rx="16" fill="#354b40" stroke="none" stroke-width="2"/>
+    <text x="576" y="632" fill="#d4e8ce" font-size="25" font-weight="500">Cart</text>
+  </g>
+</svg>
