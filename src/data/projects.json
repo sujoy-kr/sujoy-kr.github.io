@@ -159,7 +159,7 @@
     "slug": "talentrack-ai-powered-recruitment-platform",
     "repo": "TalenTrack---AI-Powered-Recruitment-Platform",
     "title": "TalenTrack",
-    "group": "Data & AI",
+    "group": "AI",
     "pitch": "Full-stack recruitment platform with a RAG copilot: React, Express, FastAPI, PostgreSQL + pgvector and local Ollama models.",
     "technologies": [
       "React",
@@ -301,7 +301,7 @@
     "slug": "reclaim",
     "repo": "PATH-smoking-resumption-prediction-for-CSE366",
     "title": "PATH Smoking Resumption Prediction",
-    "group": "Data & AI",
+    "group": "Web apps",
     "pitch": "Survival-analysis web app on PATH Study waves 1–8: interval-censored models, bootstrap uncertainty, exact Shapley explanations.",
     "technologies": [
       "Python",
@@ -339,7 +339,7 @@
     "slug": "notepad-ai",
     "repo": "Notepad-AI",
     "title": "Notepad AI",
-    "group": "Data & AI",
+    "group": "AI",
     "pitch": "Offline notepad with Tab-to-accept inline autocomplete and a document chat: Next.js, FastAPI, SQLite and local Ollama.",
     "technologies": [
       "Next.js",
@@ -383,7 +383,7 @@
     "slug": "chronic-kidney-disease-classification",
     "repo": "Chronic-Kidney-Disease-Classification",
     "title": "Chronic Kidney Disease Classification",
-    "group": "Data & AI",
+    "group": "AI",
     "pitch": "Reproducible comparison of six classifiers for chronic kidney disease, with an offline explorer for precision, recall, and missed cases.",
     "technologies": [
       "Python",
@@ -635,7 +635,7 @@
     "slug": "bdjobs-scraper",
     "repo": "bdjobs-scraper",
     "title": "BDJobs Scraper",
-    "group": "Data & AI",
+    "group": "Scripting",
     "pitch": "Concurrent Puppeteer-cluster scraper that classifies job listings by tech stack and buckets salaries into JSON and report output.",
     "technologies": [
       "Node.js",
@@ -953,7 +953,7 @@
     "slug": "medicine-data-scraper-with-proxy-rotation",
     "repo": "medicine-data-scraper-with-proxy-rotation",
     "title": "Medicine Data Scraper with Proxy Rotation",
-    "group": "Data & AI",
+    "group": "Scripting",
     "pitch": "Anti-detection Puppeteer scraper with per-session proxy, viewport and user-agent rotation, auto-restart and API sync.",
     "technologies": [
       "Node.js",
@@ -1520,7 +1520,7 @@
     "slug": "monkeytype-automator",
     "repo": "Monkeytype-Automator",
     "title": "Monkeytype Automator",
-    "group": "Data & AI",
+    "group": "Scripting",
     "pitch": "Puppeteer script that reads the live DOM and types with randomised key delays, tuned to about 100 WPM.",
     "technologies": [
       "Node.js",

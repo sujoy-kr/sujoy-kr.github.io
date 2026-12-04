@@ -4,7 +4,8 @@ export const groupLabels: Record<string, string> = {
   "Web apps": "ওয়েব অ্যাপ",
   Mobile: "মোবাইল",
   Desktop: "ডেস্কটপ",
-  "Data & AI": "ডেটা ও এআই",
+  AI: "এআই",
+  Scripting: "স্ক্রিপ্টিং",
   "Systems & APIs": "সিস্টেম ও এপিআই",
   "Client work": "ক্লায়েন্টের কাজ",
 };

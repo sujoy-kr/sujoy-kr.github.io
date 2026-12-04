@@ -64,7 +64,8 @@ export const groups = [
   "Web apps",
   "Mobile",
   "Desktop",
-  "Data & AI",
+  "AI",
+  "Scripting",
   "Systems & APIs",
   "Client work",
 ] as const;
