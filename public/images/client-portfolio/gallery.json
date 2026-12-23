@@ -1,0 +1,54 @@
+{
+  "thumbnail": {
+    "source": "portfolio-nextjs/scripts/build-client-portfolio-images.mjs",
+    "caption": "Client Portfolio · page slices (Studio Website style)",
+    "width": 2400,
+    "height": 1800,
+    "overlayBaked": true,
+    "overlay": 0.3
+  },
+  "images": {
+    "image1.webp": {
+      "caption": "Homepage with introduction, selected projects and papers",
+      "source": "User-provided ratulsaha.dev full-page capture · home",
+      "kind": "user",
+      "width": 1920,
+      "height": 4893
+    },
+    "image2.webp": {
+      "caption": "Projects page with category filter",
+      "source": "User-provided ratulsaha.dev full-page capture · projects",
+      "kind": "user",
+      "width": 1920,
+      "height": 5778
+    },
+    "image3.webp": {
+      "caption": "Case study for the email generation and LLM evaluation project",
+      "source": "User-provided ratulsaha.dev full-page capture · projects-email-evaluation",
+      "kind": "user",
+      "width": 1920,
+      "height": 6069
+    },
+    "image4.webp": {
+      "caption": "Research page with interests, IEEE papers and thesis",
+      "source": "User-provided ratulsaha.dev full-page capture · research",
+      "kind": "user",
+      "width": 1920,
+      "height": 3864
+    },
+    "image5.webp": {
+      "caption": "About page with experience, education and skills",
+      "source": "User-provided ratulsaha.dev full-page capture · about",
+      "kind": "user",
+      "width": 1920,
+      "height": 5231
+    },
+    "image6.webp": {
+      "caption": "Contact page",
+      "source": "User-provided ratulsaha.dev full-page capture · contact",
+      "kind": "user",
+      "width": 1920,
+      "height": 1809
+    }
+  }
+}

@@ -19,7 +19,7 @@ const galleries = JSON.parse(
   readFileSync(path.join(root, "src/data/galleries.json"), "utf8"),
 );
 const projects = data.map((p) => ({ ...p, ...galleries[p.slug] }));
-test("curated collection includes 43 projects and 15 client works", () => {
+test("curated collection includes 44 projects and 16 client works", () => {
   const excluded = new Set(["lab-article-html", "sujoykr", "medikart-android", "DermaCare-android"]);
   const repos = readFileSync(path.join(root, "scripts/fixtures/repolist.txt"), "utf8")
     .trim()
@@ -29,7 +29,7 @@ test("curated collection includes 43 projects and 15 client works", () => {
   const repositoryProjects = projects.filter(
     (project) => !["sujoykr", "studio-website"].includes(project.repo),
   );
-  assert.equal(projects.length, 43);
+  assert.equal(projects.length, 44);
   assert.equal(
     repositoryProjects.flatMap((project) => project.sourceRepos).length,
     repos.length,
@@ -38,8 +38,8 @@ test("curated collection includes 43 projects and 15 client works", () => {
     new Set(repositoryProjects.flatMap((project) => project.sourceRepos)),
     new Set(repos),
   );
-  assert.equal(projects.filter((project) => project.client).length, 15);
-  for (const slug of ["kyra", "eappair", "regro-media", "gsg"]) {
+  assert.equal(projects.filter((project) => project.client).length, 16);
+  for (const slug of ["kyra", "eappair", "regro-media", "gsg", "client-portfolio"]) {
     const project = projects.find((project) => project.slug === slug);
     assert.equal(project.group, "Client work");
     assert.equal(project.client, true);
@@ -70,7 +70,7 @@ test("unique routes have substantive overview and implementation sections", () =
 });
 test("only private-repo and studio projects omit public source buttons", () => {
   for (const p of projects) {
-    if (["GSG-PHP", "studio-website", "LAB-Main-Svelte", "Safoyana-Digital-Print", "mapveto", "regro-media", "medikartFrontend", "cosmeticsEcom-frontend", "sujoykr"].includes(p.repo))
+    if (["GSG-PHP", "studio-website", "LAB-Main-Svelte", "Safoyana-Digital-Print", "mapveto", "regro-media", "medikartFrontend", "cosmeticsEcom-frontend", "sujoykr", "portfolio-site-ratulsaha.dev"].includes(p.repo))
       assert.equal(p.github, null);
     else assert.equal(p.github, `https://github.com/sujoy-kr/${p.repo}`);
   }

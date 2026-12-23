@@ -1309,6 +1309,63 @@
       }
     ]
   },
+  "client-portfolio": {
+    "thumbnail": "/images/client-portfolio/thumbnail.webp",
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1800,
+    "thumbnailOverlayBaked": true,
+    "thumbnailSource": "portfolio-nextjs/scripts/build-client-portfolio-images.mjs",
+    "images": [
+      {
+        "src": "/images/client-portfolio/image1.webp",
+        "caption": "Homepage with introduction, selected projects and papers",
+        "kind": "user",
+        "width": 1920,
+        "height": 4893,
+        "source": "User-provided ratulsaha.dev full-page capture · home"
+      },
+      {
+        "src": "/images/client-portfolio/image2.webp",
+        "caption": "Projects page with category filter",
+        "kind": "user",
+        "width": 1920,
+        "height": 5778,
+        "source": "User-provided ratulsaha.dev full-page capture · projects"
+      },
+      {
+        "src": "/images/client-portfolio/image3.webp",
+        "caption": "Case study for the email generation and LLM evaluation project",
+        "kind": "user",
+        "width": 1920,
+        "height": 6069,
+        "source": "User-provided ratulsaha.dev full-page capture · projects-email-evaluation"
+      },
+      {
+        "src": "/images/client-portfolio/image4.webp",
+        "caption": "Research page with interests, IEEE papers and thesis",
+        "kind": "user",
+        "width": 1920,
+        "height": 3864,
+        "source": "User-provided ratulsaha.dev full-page capture · research"
+      },
+      {
+        "src": "/images/client-portfolio/image5.webp",
+        "caption": "About page with experience, education and skills",
+        "kind": "user",
+        "width": 1920,
+        "height": 5231,
+        "source": "User-provided ratulsaha.dev full-page capture · about"
+      },
+      {
+        "src": "/images/client-portfolio/image6.webp",
+        "caption": "Contact page",
+        "kind": "user",
+        "width": 1920,
+        "height": 1809,
+        "source": "User-provided ratulsaha.dev full-page capture · contact"
+      }
+    ]
+  },
   "reclaim": {
     "thumbnail": "/images/reclaim/thumbnail.webp",
     "thumbnailWidth": 3200,
