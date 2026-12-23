@@ -63,10 +63,15 @@ export default function About() {
               bn="ফ্রিল্যান্স কাজ আর ইঞ্জিনিয়ারিংয়ের চাকরি, দুটোতেই আমি আগ্রহী। চাই এমন কাজ, যেখানে আগে সমস্যাটা ভালো করে বোঝা যায়, তারপর টিমের সঙ্গে মিলে একটা আইডিয়াকে কাজের সফটওয়্যার বানানো যায়।"
             />
           </p>
-          <Link className="button primary" href="/contact/">
-            <Tx en="Start a conversation" bn="চলুন, কথা বলি" />
-            <Arrow />
-          </Link>
+          <div className="about-actions">
+            <Link className="button primary" href="/contact/">
+              <Tx en="Start a conversation" bn="চলুন, কথা বলি" />
+              <Arrow />
+            </Link>
+            <Link className="button" href="/cv/">
+              <Tx en="Request CV" bn="সিভি দেখুন" />
+            </Link>
+          </div>
         </div>
       </div>
       <section className="stack">

@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(image ? { images: [`${SITE_URL}${image}`] } : {}),
   });
   return [
-    ...["/", "/about/", "/projects/", "/design/", "/contact/"].map((path) => entry(path)),
+    ...["/", "/about/", "/cv/", "/projects/", "/design/", "/contact/"].map((path) => entry(path)),
     ...projects.map((p) => entry(`/projects/${p.slug}/`, p.thumbnail)),
     ...designs.map((d) => entry(`/design/${d.slug}/`, d.thumbnail.src)),
   ];
