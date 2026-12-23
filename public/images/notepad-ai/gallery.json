@@ -10,21 +10,21 @@
   },
   "images": {
     "image1.webp": {
-      "caption": "Saved notes desktop · fictional demo data",
+      "caption": "Saved notes desktop",
       "source": "Notepad-AI/docs/screenshots/saved-notes-desktop.png",
       "kind": "local",
       "width": 1440,
       "height": 1000
     },
     "image2.webp": {
-      "caption": "Release checklist desktop · fictional demo data",
+      "caption": "Release checklist desktop",
       "source": "Notepad-AI/docs/screenshots/release-checklist-desktop.png",
       "kind": "local",
       "width": 1440,
       "height": 1000
     },
     "image3.webp": {
-      "caption": "App screenshot · existing repository capture",
+      "caption": "Note editor with the document assistant summarising the text",
       "source": "Notepad-AI/docs/app-screenshot.png",
       "kind": "existing",
       "width": 1920,

@@ -9,35 +9,35 @@
   },
   "images": {
     "image2.webp": {
-      "caption": "Archived interface · screen 1",
+      "caption": "Homepage hero with DeFi introduction",
       "source": "sujoykr/assets/img/single-portfolio/kyra/1.png",
       "kind": "archive",
       "width": 1900,
       "height": 1079
     },
     "image3.webp": {
-      "caption": "Archived interface · screen 2",
+      "caption": "DeFi overview section",
       "source": "sujoykr/assets/img/single-portfolio/kyra/2.png",
       "kind": "archive",
       "width": 1895,
       "height": 1077
     },
     "image4.webp": {
-      "caption": "Archived interface · screen 3",
+      "caption": "Dapp preview with staking, swap and wallet features",
       "source": "sujoykr/assets/img/single-portfolio/kyra/3.png",
       "kind": "archive",
       "width": 1894,
       "height": 1078
     },
     "image5.webp": {
-      "caption": "Archived interface · screen 4",
+      "caption": "Tokenomics chart and footer",
       "source": "sujoykr/assets/img/single-portfolio/kyra/4.png",
       "kind": "archive",
       "width": 1900,
       "height": 1078
     },
     "image6.webp": {
-      "caption": "Archived interface · complete page",
+      "caption": "Full homepage",
       "source": "sujoykr/assets/img/single-portfolio/kyra/full.png",
       "kind": "archive",
       "width": 1920,

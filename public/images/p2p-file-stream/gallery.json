@@ -11,28 +11,28 @@
   },
   "images": {
     "image1.webp": {
-      "caption": "App screenshot 0 · existing repository capture",
+      "caption": "Start screen with receive and send buttons",
       "source": "p2p-file-stream/docs/app-screenshot-0.png",
       "kind": "existing",
       "width": 1920,
       "height": 890
     },
     "image2.webp": {
-      "caption": "App screenshot 1 · existing repository capture",
+      "caption": "Sending a file to a device on the local network",
       "source": "p2p-file-stream/docs/app-screenshot-1.png",
       "kind": "existing",
       "width": 1920,
       "height": 890
     },
     "image3.webp": {
-      "caption": "App screenshot 2 · existing repository capture",
+      "caption": "Incoming file request with accept and reject buttons",
       "source": "p2p-file-stream/docs/app-screenshot-2.png",
       "kind": "existing",
       "width": 1920,
       "height": 890
     },
     "image4.webp": {
-      "caption": "App screenshot 3 · existing repository capture",
+      "caption": "File received and listening for more",
       "source": "p2p-file-stream/docs/app-screenshot-3.png",
       "kind": "existing",
       "width": 1920,

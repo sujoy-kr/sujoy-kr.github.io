@@ -20,7 +20,7 @@ export function ProjectCard({ project: p }: { project: Project }) {
               p.thumbnailOverlayBaked ? undefined : "thumbnail-overlay"
             }
             src={p.thumbnail}
-            alt={`${p.title} — ${p.imageKind}`}
+            alt={`${p.title} — ${p.imageAlt}`}
             width={p.thumbnailWidth}
             height={p.thumbnailHeight}
             sizes="(min-width: 960px) 360px, (min-width: 600px) 50vw, 100vw"

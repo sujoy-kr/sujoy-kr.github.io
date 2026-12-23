@@ -8,21 +8,21 @@
   },
   "images": {
     "image2.webp": {
-      "caption": "Archived interface · screen 1",
+      "caption": "Homepage hero and about section",
       "source": "sujoykr/assets/img/single-portfolio/beatls/1.png",
       "kind": "archive",
       "width": 1899,
       "height": 1080
     },
     "image3.webp": {
-      "caption": "Archived interface · screen 2",
+      "caption": "Services and portfolio grid",
       "source": "sujoykr/assets/img/single-portfolio/beatls/2.png",
       "kind": "archive",
       "width": 1905,
       "height": 1080
     },
     "image4.webp": {
-      "caption": "Archived interface · complete page",
+      "caption": "Full homepage",
       "source": "sujoykr/assets/img/single-portfolio/beatls/full.png",
       "kind": "archive",
       "width": 1920,

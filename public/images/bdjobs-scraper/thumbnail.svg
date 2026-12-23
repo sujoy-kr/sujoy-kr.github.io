@@ -4,23 +4,23 @@
     <text x="74" y="161" fill="#713b34" font-size="69" font-weight="700">BDJobs Scraper</text>
     <rect x="74" y="230" width="1052" height="490" rx="16" fill="#fff7f0" stroke="none" stroke-width="2"/>
     <text x="121" y="303" fill="#894640" font-size="22" font-weight="700" font-family="Consolas, monospace">JOB LISTINGS</text>
-    <text x="641" y="303" fill="#894640" font-size="22" font-weight="700" font-family="Consolas, monospace">SAMPLE SALARY REPORT</text>
+    <text x="641" y="303" fill="#894640" font-size="22" font-weight="700" font-family="Consolas, monospace">JOBS BY MAIN STACK</text>
     <rect x="121" y="347" width="450" height="62" rx="16" fill="#f1dfd2" stroke="none" stroke-width="2"/>
     <text x="146" y="387" fill="#623b36" font-size="28" font-weight="500">Job title</text>
     <rect x="121" y="424" width="450" height="62" rx="16" fill="#f1dfd2" stroke="none" stroke-width="2"/>
     <text x="146" y="464" fill="#623b36" font-size="28" font-weight="500">Company</text>
     <rect x="121" y="501" width="450" height="62" rx="16" fill="#f1dfd2" stroke="none" stroke-width="2"/>
-    <text x="146" y="541" fill="#623b36" font-size="28" font-weight="500">Primary stack</text>
+    <text x="146" y="541" fill="#623b36" font-size="28" font-weight="500">Main stack</text>
     <rect x="121" y="578" width="450" height="62" rx="16" fill="#f1dfd2" stroke="none" stroke-width="2"/>
-    <text x="146" y="618" fill="#623b36" font-size="28" font-weight="500">Salary range</text>
+    <text x="146" y="618" fill="#623b36" font-size="28" font-weight="500">Experience</text>
     <path d="M644 641H1070" fill="none" stroke="#d2ada3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-    <rect x="665" y="464" width="63" height="177" rx="7" fill="#a85950" stroke="none" stroke-width="2"/>
-    <text x="662" y="673" fill="#623b36" font-size="24" font-weight="500">JS</text>
-    <rect x="765" y="518" width="63" height="123" rx="7" fill="#a85950" stroke="none" stroke-width="2"/>
-    <text x="762" y="673" fill="#623b36" font-size="24" font-weight="500">Java</text>
-    <rect x="865" y="420" width="63" height="221" rx="7" fill="#a85950" stroke="none" stroke-width="2"/>
-    <text x="862" y="673" fill="#623b36" font-size="24" font-weight="500">.NET</text>
-    <rect x="965" y="490" width="63" height="151" rx="7" fill="#a85950" stroke="none" stroke-width="2"/>
-    <text x="962" y="673" fill="#623b36" font-size="24" font-weight="500">Python</text>
+    <rect x="665" y="433" width="63" height="208" rx="7" fill="#a85950" stroke="none" stroke-width="2"/>
+    <text x="662" y="673" fill="#623b36" font-size="24" font-weight="500">.NET</text>
+    <rect x="765" y="472" width="63" height="169" rx="7" fill="#a85950" stroke="none" stroke-width="2"/>
+    <text x="762" y="673" fill="#623b36" font-size="24" font-weight="500">PHP</text>
+    <rect x="865" y="524" width="63" height="117" rx="7" fill="#a85950" stroke="none" stroke-width="2"/>
+    <text x="862" y="673" fill="#623b36" font-size="24" font-weight="500">Python</text>
+    <rect x="965" y="576" width="63" height="65" rx="7" fill="#a85950" stroke="none" stroke-width="2"/>
+    <text x="962" y="673" fill="#623b36" font-size="24" font-weight="500">Java</text>
   </g>
 </svg>

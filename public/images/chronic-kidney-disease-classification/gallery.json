@@ -7,7 +7,7 @@
     "height": 610
   },
   "images": {
-    "image1.png": {
+    "image1.webp": {
       "source": "Chronic-Kidney-Disease-Classification/assets/confusion-matrices.png",
       "caption": "Side-by-side confusion matrices for the minimal and full workflows on 60 held-out records",
       "kind": "local",

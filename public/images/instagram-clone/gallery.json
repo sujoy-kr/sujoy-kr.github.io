@@ -8,133 +8,133 @@
   },
   "images": {
     "image2.webp": {
-      "caption": "Archived interface · screen 1",
+      "caption": "Login form and empty field error",
       "source": "sujoykr/assets/img/single-portfolio/instagram-clone/1.png",
       "kind": "archive",
       "width": 1454,
       "height": 1064
     },
     "image3.webp": {
-      "caption": "Archived interface · screen 2",
+      "caption": "Login errors for unknown username and wrong password",
       "source": "sujoykr/assets/img/single-portfolio/instagram-clone/2.png",
       "kind": "archive",
       "width": 1454,
       "height": 1064
     },
     "image4.webp": {
-      "caption": "Archived interface · screen 3",
+      "caption": "Sign-up form and password length error",
       "source": "sujoykr/assets/img/single-portfolio/instagram-clone/3.png",
       "kind": "archive",
       "width": 1454,
       "height": 1064
     },
     "image5.webp": {
-      "caption": "Archived interface · screen 4",
+      "caption": "Sign-up errors for username and email already in use",
       "source": "sujoykr/assets/img/single-portfolio/instagram-clone/4.png",
       "kind": "archive",
       "width": 1454,
       "height": 1064
     },
     "image6.webp": {
-      "caption": "Archived interface · screen 5",
+      "caption": "Home feed with suggested users and a photo post",
       "source": "sujoykr/assets/img/single-portfolio/instagram-clone/5.png",
       "kind": "archive",
       "width": 1454,
       "height": 1064
     },
     "image7.webp": {
-      "caption": "Archived interface · screen 6",
+      "caption": "Photo upload form and missing image error",
       "source": "sujoykr/assets/img/single-portfolio/instagram-clone/6.png",
       "kind": "archive",
       "width": 1454,
       "height": 1064
     },
     "image8.webp": {
-      "caption": "Archived interface · screen 7",
+      "caption": "Message inbox and a new conversation",
       "source": "sujoykr/assets/img/single-portfolio/instagram-clone/7.png",
       "kind": "archive",
       "width": 1454,
       "height": 1064
     },
     "image9.webp": {
-      "caption": "Archived interface · screen 8",
+      "caption": "Direct message conversation from both sides",
       "source": "sujoykr/assets/img/single-portfolio/instagram-clone/8.png",
       "kind": "archive",
       "width": 1454,
       "height": 1064
     },
     "image10.webp": {
-      "caption": "Archived interface · screen 9",
+      "caption": "Another user's profile before and after following",
       "source": "sujoykr/assets/img/single-portfolio/instagram-clone/9.png",
       "kind": "archive",
       "width": 1454,
       "height": 1064
     },
     "image11.webp": {
-      "caption": "Archived interface · screen 10",
+      "caption": "Own profile with photo grid and edit profile form",
       "source": "sujoykr/assets/img/single-portfolio/instagram-clone/10.png",
       "kind": "archive",
       "width": 1454,
       "height": 1064
     },
     "image12.webp": {
-      "caption": "Archived interface · screen 11",
+      "caption": "Followers and following lists",
       "source": "sujoykr/assets/img/single-portfolio/instagram-clone/11.png",
       "kind": "archive",
       "width": 1454,
       "height": 1064
     },
     "image13.webp": {
-      "caption": "Archived interface · screen 12",
+      "caption": "Posts with likes and comments",
       "source": "sujoykr/assets/img/single-portfolio/instagram-clone/12.png",
       "kind": "archive",
       "width": 1454,
       "height": 1064
     },
     "image14.webp": {
-      "caption": "Archived interface · screen 13",
+      "caption": "User search with results and no results",
       "source": "sujoykr/assets/img/single-portfolio/instagram-clone/13.png",
       "kind": "archive",
       "width": 1454,
       "height": 1064
     },
     "image15.webp": {
-      "caption": "Archived interface · screen 14",
+      "caption": "Notifications list and 404 page",
       "source": "sujoykr/assets/img/single-portfolio/instagram-clone/14.png",
       "kind": "archive",
       "width": 1454,
       "height": 1064
     },
     "image16.webp": {
-      "caption": "Archived interface · screen 15",
+      "caption": "API routes and JSON responses in an API client",
       "source": "sujoykr/assets/img/single-portfolio/instagram-clone/15.png",
       "kind": "archive",
       "width": 1988,
       "height": 1064
     },
     "image17.webp": {
-      "caption": "Archived interface · screen 16",
+      "caption": "Profile page on desktop",
       "source": "sujoykr/assets/img/single-portfolio/instagram-clone/16.png",
       "kind": "archive",
       "width": 1024,
       "height": 971
     },
     "image18.webp": {
-      "caption": "Archived interface · screen 17",
+      "caption": "Notifications on desktop",
       "source": "sujoykr/assets/img/single-portfolio/instagram-clone/17.png",
       "kind": "archive",
       "width": 1024,
       "height": 600
     },
     "image19.webp": {
-      "caption": "Archived interface · screen 18",
+      "caption": "Direct messages on desktop",
       "source": "sujoykr/assets/img/single-portfolio/instagram-clone/18.png",
       "kind": "archive",
       "width": 1024,
       "height": 600
     },
     "image20.webp": {
-      "caption": "Archived interface · screen 19",
+      "caption": "404 page on desktop",
       "source": "sujoykr/assets/img/single-portfolio/instagram-clone/19.png",
       "kind": "archive",
       "width": 1024,

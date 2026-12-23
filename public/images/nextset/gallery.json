@@ -10,77 +10,77 @@
   },
   "images": {
     "image1.webp": {
-      "caption": "Home · existing repository capture",
+      "caption": "Home",
       "source": "NextSet/docs/images/home.png",
       "kind": "existing",
       "width": 720,
       "height": 1280
     },
     "image2.webp": {
-      "caption": "Duration settings · existing repository capture",
+      "caption": "Duration settings",
       "source": "NextSet/docs/images/duration-settings.png",
       "kind": "existing",
       "width": 720,
       "height": 1280
     },
     "image3.webp": {
-      "caption": "Exercise · existing repository capture",
+      "caption": "Exercise",
       "source": "NextSet/docs/images/exercise.png",
       "kind": "existing",
       "width": 720,
       "height": 1280
     },
     "image4.webp": {
-      "caption": "Rest complete · existing repository capture",
+      "caption": "Rest complete",
       "source": "NextSet/docs/images/rest-complete.png",
       "kind": "existing",
       "width": 720,
       "height": 1280
     },
     "image5.webp": {
-      "caption": "Sequence preview · existing repository capture",
+      "caption": "Sequence preview",
       "source": "NextSet/docs/images/sequence-preview.png",
       "kind": "existing",
       "width": 720,
       "height": 1280
     },
     "image6.webp": {
-      "caption": "Sequence · existing repository capture",
+      "caption": "Sequence",
       "source": "NextSet/docs/images/sequence.png",
       "kind": "existing",
       "width": 720,
       "height": 1280
     },
     "image7.webp": {
-      "caption": "Settings dark · existing repository capture",
+      "caption": "Settings dark",
       "source": "NextSet/docs/images/settings-dark.png",
       "kind": "existing",
       "width": 720,
       "height": 1280
     },
     "image8.webp": {
-      "caption": "Sound settings · existing repository capture",
+      "caption": "Sound settings",
       "source": "NextSet/docs/images/sound-settings.png",
       "kind": "existing",
       "width": 720,
       "height": 1280
     },
     "image9.webp": {
-      "caption": "Week · existing repository capture",
+      "caption": "Week",
       "source": "NextSet/docs/images/week.png",
       "kind": "existing",
       "width": 720,
       "height": 1280
     },
     "image10.webp": {
-      "caption": "Weekly analysis · existing repository capture",
+      "caption": "Weekly analysis",
       "source": "NextSet/docs/images/weekly-analysis.png",
       "kind": "existing",
       "width": 720,
       "height": 1280
     },
     "image11.webp": {
-      "caption": "Workouts · existing repository capture",
+      "caption": "Workouts",
       "source": "NextSet/docs/images/workouts.png",
       "kind": "existing",
       "width": 720,

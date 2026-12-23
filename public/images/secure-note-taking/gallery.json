@@ -11,28 +11,28 @@
   },
   "images": {
     "image1.webp": {
-      "caption": "App screenshot 1 · existing repository capture",
+      "caption": "Private notes dashboard with create note form",
       "source": "Secure-Note-Taking/docs/app-screenshot-1.png",
       "kind": "existing",
       "width": 1920,
       "height": 1204
     },
     "image2.webp": {
-      "caption": "App screenshot 2 · existing repository capture",
+      "caption": "Community feed with shared posts",
       "source": "Secure-Note-Taking/docs/app-screenshot-2.png",
       "kind": "existing",
       "width": 1920,
       "height": 945
     },
     "image3.webp": {
-      "caption": "App screenshot 3 · existing repository capture",
+      "caption": "Admin user management",
       "source": "Secure-Note-Taking/docs/app-screenshot-3.png",
       "kind": "existing",
       "width": 1920,
       "height": 1106
     },
     "image4.webp": {
-      "caption": "App screenshot 4 · existing repository capture",
+      "caption": "User profile page",
       "source": "Secure-Note-Taking/docs/app-screenshot-4.png",
       "kind": "existing",
       "width": 1920,

@@ -91,7 +91,7 @@
     "images": [
       {
         "src": "/images/medikart/image1.webp",
-        "caption": "Storefront · Home · seeded demo data",
+        "caption": "Storefront · Home",
         "kind": "local",
         "width": 960,
         "height": 1867,
@@ -99,7 +99,7 @@
       },
       {
         "src": "/images/medikart/image2.webp",
-        "caption": "Storefront · All Products · seeded demo data",
+        "caption": "Storefront · All Products",
         "kind": "local",
         "width": 960,
         "height": 1867,
@@ -107,7 +107,7 @@
       },
       {
         "src": "/images/medikart/image3.webp",
-        "caption": "Storefront · Category · seeded demo data",
+        "caption": "Storefront · Category",
         "kind": "local",
         "width": 960,
         "height": 663,
@@ -115,7 +115,7 @@
       },
       {
         "src": "/images/medikart/image4.webp",
-        "caption": "Storefront · Product Detail · seeded demo data",
+        "caption": "Storefront · Product Detail",
         "kind": "local",
         "width": 960,
         "height": 1118,
@@ -123,7 +123,7 @@
       },
       {
         "src": "/images/medikart/image5.webp",
-        "caption": "Storefront · Alternate Brands · seeded demo data",
+        "caption": "Storefront · Alternate Brands",
         "kind": "local",
         "width": 960,
         "height": 600,
@@ -131,7 +131,7 @@
       },
       {
         "src": "/images/medikart/image6.webp",
-        "caption": "Storefront · Search · seeded demo data",
+        "caption": "Storefront · Search",
         "kind": "local",
         "width": 960,
         "height": 600,
@@ -139,7 +139,7 @@
       },
       {
         "src": "/images/medikart/image7.webp",
-        "caption": "Storefront · Cart · seeded demo data",
+        "caption": "Storefront · Cart",
         "kind": "local",
         "width": 960,
         "height": 1107,
@@ -147,7 +147,7 @@
       },
       {
         "src": "/images/medikart/image8.webp",
-        "caption": "Storefront · About · seeded demo data",
+        "caption": "Storefront · About",
         "kind": "local",
         "width": 960,
         "height": 841,
@@ -155,7 +155,7 @@
       },
       {
         "src": "/images/medikart/image9.webp",
-        "caption": "Storefront · Privacy Policy · seeded demo data",
+        "caption": "Storefront · Privacy Policy",
         "kind": "local",
         "width": 960,
         "height": 920,
@@ -163,7 +163,7 @@
       },
       {
         "src": "/images/medikart/image10.webp",
-        "caption": "Storefront · Login · seeded demo data",
+        "caption": "Storefront · Login",
         "kind": "local",
         "width": 960,
         "height": 653,
@@ -171,7 +171,7 @@
       },
       {
         "src": "/images/medikart/image11.webp",
-        "caption": "Storefront · Register · seeded demo data",
+        "caption": "Storefront · Register",
         "kind": "local",
         "width": 960,
         "height": 600,
@@ -179,7 +179,7 @@
       },
       {
         "src": "/images/medikart/image12.webp",
-        "caption": "Customer account · Account · seeded demo data",
+        "caption": "Customer account · Account",
         "kind": "local",
         "width": 960,
         "height": 600,
@@ -187,7 +187,7 @@
       },
       {
         "src": "/images/medikart/image13.webp",
-        "caption": "Customer account · Orders · seeded demo data",
+        "caption": "Customer account · Orders",
         "kind": "local",
         "width": 960,
         "height": 683,
@@ -195,7 +195,7 @@
       },
       {
         "src": "/images/medikart/image14.webp",
-        "caption": "Customer account · Wishlist · seeded demo data",
+        "caption": "Customer account · Wishlist",
         "kind": "local",
         "width": 960,
         "height": 600,
@@ -203,7 +203,7 @@
       },
       {
         "src": "/images/medikart/image15.webp",
-        "caption": "Customer account · Prescriptions · seeded demo data",
+        "caption": "Customer account · Prescriptions",
         "kind": "local",
         "width": 960,
         "height": 600,
@@ -211,7 +211,7 @@
       },
       {
         "src": "/images/medikart/image16.webp",
-        "caption": "Admin panel · Login · seeded demo data",
+        "caption": "Admin panel · Login",
         "kind": "local",
         "width": 960,
         "height": 600,
@@ -219,7 +219,7 @@
       },
       {
         "src": "/images/medikart/image17.webp",
-        "caption": "Admin panel · Dashboard · seeded demo data",
+        "caption": "Admin panel · Dashboard",
         "kind": "local",
         "width": 960,
         "height": 643,
@@ -227,7 +227,7 @@
       },
       {
         "src": "/images/medikart/image18.webp",
-        "caption": "Admin panel · Products · seeded demo data",
+        "caption": "Admin panel · Products",
         "kind": "local",
         "width": 960,
         "height": 1867,
@@ -235,7 +235,7 @@
       },
       {
         "src": "/images/medikart/image19.webp",
-        "caption": "Admin panel · Product Add · seeded demo data",
+        "caption": "Admin panel · Product Add",
         "kind": "local",
         "width": 960,
         "height": 1193,
@@ -243,7 +243,7 @@
       },
       {
         "src": "/images/medikart/image20.webp",
-        "caption": "Admin panel · Product Edit · seeded demo data",
+        "caption": "Admin panel · Product Edit",
         "kind": "local",
         "width": 960,
         "height": 1088,
@@ -251,7 +251,7 @@
       },
       {
         "src": "/images/medikart/image21.webp",
-        "caption": "Admin panel · Search · seeded demo data",
+        "caption": "Admin panel · Search",
         "kind": "local",
         "width": 960,
         "height": 1271,
@@ -259,7 +259,7 @@
       },
       {
         "src": "/images/medikart/image22.webp",
-        "caption": "Admin panel · Categories · seeded demo data",
+        "caption": "Admin panel · Categories",
         "kind": "local",
         "width": 960,
         "height": 913,
@@ -267,7 +267,7 @@
       },
       {
         "src": "/images/medikart/image23.webp",
-        "caption": "Admin panel · Customers · seeded demo data",
+        "caption": "Admin panel · Customers",
         "kind": "local",
         "width": 960,
         "height": 1069,
@@ -275,7 +275,7 @@
       },
       {
         "src": "/images/medikart/image24.webp",
-        "caption": "Admin panel · Customer Detail · seeded demo data",
+        "caption": "Admin panel · Customer Detail",
         "kind": "local",
         "width": 960,
         "height": 600,
@@ -283,7 +283,7 @@
       },
       {
         "src": "/images/medikart/image25.webp",
-        "caption": "Admin panel · Orders · seeded demo data",
+        "caption": "Admin panel · Orders",
         "kind": "local",
         "width": 960,
         "height": 1867,
@@ -291,7 +291,7 @@
       },
       {
         "src": "/images/medikart/image26.webp",
-        "caption": "Admin panel · Order Detail · seeded demo data",
+        "caption": "Admin panel · Order Detail",
         "kind": "local",
         "width": 960,
         "height": 633,
@@ -299,7 +299,7 @@
       },
       {
         "src": "/images/medikart/image27.webp",
-        "caption": "Admin panel · Prescription Order · seeded demo data",
+        "caption": "Admin panel · Prescription Order",
         "kind": "local",
         "width": 960,
         "height": 600,
@@ -307,7 +307,7 @@
       },
       {
         "src": "/images/medikart/image28.webp",
-        "caption": "Admin panel · Images · seeded demo data",
+        "caption": "Admin panel · Images",
         "kind": "local",
         "width": 960,
         "height": 1867,
@@ -315,7 +315,7 @@
       },
       {
         "src": "/images/medikart/image29.webp",
-        "caption": "Admin panel · Trash · seeded demo data",
+        "caption": "Admin panel · Trash",
         "kind": "local",
         "width": 960,
         "height": 600,
@@ -323,7 +323,7 @@
       },
       {
         "src": "/images/medikart/image30.webp",
-        "caption": "Admin POS · Pos · seeded demo data",
+        "caption": "Admin POS · Pos",
         "kind": "local",
         "width": 960,
         "height": 600,
@@ -331,7 +331,7 @@
       },
       {
         "src": "/images/medikart/image31.webp",
-        "caption": "Admin POS · Store · seeded demo data",
+        "caption": "Admin POS · Store",
         "kind": "local",
         "width": 960,
         "height": 600,
@@ -339,7 +339,7 @@
       },
       {
         "src": "/images/medikart/image32.webp",
-        "caption": "Admin POS · Sale · seeded demo data",
+        "caption": "Admin POS · Sale",
         "kind": "local",
         "width": 960,
         "height": 1436,
@@ -347,7 +347,7 @@
       },
       {
         "src": "/images/medikart/image33.webp",
-        "caption": "Admin POS · Inventory · seeded demo data",
+        "caption": "Admin POS · Inventory",
         "kind": "local",
         "width": 960,
         "height": 1867,
@@ -355,7 +355,7 @@
       },
       {
         "src": "/images/medikart/image34.webp",
-        "caption": "Admin POS · Purchases · seeded demo data",
+        "caption": "Admin POS · Purchases",
         "kind": "local",
         "width": 960,
         "height": 1411,
@@ -363,7 +363,7 @@
       },
       {
         "src": "/images/medikart/image35.webp",
-        "caption": "Admin POS · Reports · seeded demo data",
+        "caption": "Admin POS · Reports",
         "kind": "local",
         "width": 960,
         "height": 1867,
@@ -380,7 +380,7 @@
     "images": [
       {
         "src": "/images/nextset/image1.webp",
-        "caption": "Home · existing repository capture",
+        "caption": "Home",
         "kind": "existing",
         "width": 720,
         "height": 1280,
@@ -388,7 +388,7 @@
       },
       {
         "src": "/images/nextset/image2.webp",
-        "caption": "Duration settings · existing repository capture",
+        "caption": "Duration settings",
         "kind": "existing",
         "width": 720,
         "height": 1280,
@@ -396,7 +396,7 @@
       },
       {
         "src": "/images/nextset/image3.webp",
-        "caption": "Exercise · existing repository capture",
+        "caption": "Exercise",
         "kind": "existing",
         "width": 720,
         "height": 1280,
@@ -404,7 +404,7 @@
       },
       {
         "src": "/images/nextset/image4.webp",
-        "caption": "Rest complete · existing repository capture",
+        "caption": "Rest complete",
         "kind": "existing",
         "width": 720,
         "height": 1280,
@@ -412,7 +412,7 @@
       },
       {
         "src": "/images/nextset/image5.webp",
-        "caption": "Sequence preview · existing repository capture",
+        "caption": "Sequence preview",
         "kind": "existing",
         "width": 720,
         "height": 1280,
@@ -420,7 +420,7 @@
       },
       {
         "src": "/images/nextset/image6.webp",
-        "caption": "Sequence · existing repository capture",
+        "caption": "Sequence",
         "kind": "existing",
         "width": 720,
         "height": 1280,
@@ -428,7 +428,7 @@
       },
       {
         "src": "/images/nextset/image7.webp",
-        "caption": "Settings dark · existing repository capture",
+        "caption": "Settings dark",
         "kind": "existing",
         "width": 720,
         "height": 1280,
@@ -436,7 +436,7 @@
       },
       {
         "src": "/images/nextset/image8.webp",
-        "caption": "Sound settings · existing repository capture",
+        "caption": "Sound settings",
         "kind": "existing",
         "width": 720,
         "height": 1280,
@@ -444,7 +444,7 @@
       },
       {
         "src": "/images/nextset/image9.webp",
-        "caption": "Week · existing repository capture",
+        "caption": "Week",
         "kind": "existing",
         "width": 720,
         "height": 1280,
@@ -452,7 +452,7 @@
       },
       {
         "src": "/images/nextset/image10.webp",
-        "caption": "Weekly analysis · existing repository capture",
+        "caption": "Weekly analysis",
         "kind": "existing",
         "width": 720,
         "height": 1280,
@@ -460,7 +460,7 @@
       },
       {
         "src": "/images/nextset/image11.webp",
-        "caption": "Workouts · existing repository capture",
+        "caption": "Workouts",
         "kind": "existing",
         "width": 720,
         "height": 1280,
@@ -478,7 +478,7 @@
     "images": [
       {
         "src": "/images/safoyana/image1.webp",
-        "caption": "Customer product catalogue · fictional demo data",
+        "caption": "Customer product catalogue",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -486,7 +486,7 @@
       },
       {
         "src": "/images/safoyana/image2.webp",
-        "caption": "Admin dashboard with revenue and order status charts · fictional demo data",
+        "caption": "Admin dashboard with revenue and order status charts",
         "kind": "local",
         "width": 1440,
         "height": 1272,
@@ -494,7 +494,7 @@
       },
       {
         "src": "/images/safoyana/image3.webp",
-        "caption": "Admin order queue and status actions · fictional demo data",
+        "caption": "Admin order queue and status actions",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -502,7 +502,7 @@
       },
       {
         "src": "/images/safoyana/image4.webp",
-        "caption": "Customer product catalogue on mobile · fictional demo data",
+        "caption": "Customer product catalogue on mobile",
         "kind": "local",
         "width": 390,
         "height": 844,
@@ -510,7 +510,7 @@
       },
       {
         "src": "/images/safoyana/image5.webp",
-        "caption": "Customer order detail and product specification · fictional demo data",
+        "caption": "Customer order detail and product specification",
         "kind": "local",
         "width": 1440,
         "height": 1068,
@@ -518,7 +518,7 @@
       },
       {
         "src": "/images/safoyana/image6.webp",
-        "caption": "Business card stock, quantity pricing and artwork configuration · fictional demo data",
+        "caption": "Business card stock, quantity pricing and artwork configuration",
         "kind": "local",
         "width": 1440,
         "height": 1383,
@@ -526,7 +526,7 @@
       },
       {
         "src": "/images/safoyana/image7.webp",
-        "caption": "Customer storefront and product categories · fictional demo data",
+        "caption": "Customer storefront and product categories",
         "kind": "local",
         "width": 1440,
         "height": 2252,
@@ -534,7 +534,7 @@
       },
       {
         "src": "/images/safoyana/image8.webp",
-        "caption": "Customer marketing materials category · fictional demo data",
+        "caption": "Customer marketing materials category",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -542,7 +542,7 @@
       },
       {
         "src": "/images/safoyana/image9.webp",
-        "caption": "Admin product catalogue and variants · fictional demo data",
+        "caption": "Admin product catalogue and variants",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -550,7 +550,7 @@
       },
       {
         "src": "/images/safoyana/image10.webp",
-        "caption": "Admin category management · fictional demo data",
+        "caption": "Admin category management",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -558,7 +558,7 @@
       },
       {
         "src": "/images/safoyana/image11.webp",
-        "caption": "Admin customer directory · fictional demo data",
+        "caption": "Admin customer directory",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -566,7 +566,7 @@
       },
       {
         "src": "/images/safoyana/image12.webp",
-        "caption": "Admin order manifest, customer and payment summary · fictional demo data",
+        "caption": "Admin order manifest, customer and payment summary",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -574,7 +574,7 @@
       },
       {
         "src": "/images/safoyana/image13.webp",
-        "caption": "Admin product editor with image, variants and volume pricing · fictional demo data",
+        "caption": "Admin product editor with image, variants and volume pricing",
         "kind": "local",
         "width": 1440,
         "height": 2062,
@@ -582,7 +582,7 @@
       },
       {
         "src": "/images/safoyana/image14.webp",
-        "caption": "Admin customer details and order history · fictional demo data",
+        "caption": "Admin customer details and order history",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -590,7 +590,7 @@
       },
       {
         "src": "/images/safoyana/image15.webp",
-        "caption": "Customer account and order history · fictional demo data",
+        "caption": "Customer account and order history",
         "kind": "local",
         "width": 1440,
         "height": 1544,
@@ -598,7 +598,7 @@
       },
       {
         "src": "/images/safoyana/image16.webp",
-        "caption": "Customer profile details · fictional demo data",
+        "caption": "Customer profile details",
         "kind": "local",
         "width": 1440,
         "height": 1047,
@@ -606,7 +606,7 @@
       },
       {
         "src": "/images/safoyana/image17.webp",
-        "caption": "Customer delivery address · fictional demo data",
+        "caption": "Customer delivery address",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -614,7 +614,7 @@
       },
       {
         "src": "/images/safoyana/image18.webp",
-        "caption": "Customer cart with configured business cards and uploaded artwork · fictional demo data",
+        "caption": "Customer cart with configured business cards and uploaded artwork",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -632,7 +632,7 @@
     "images": [
       {
         "src": "/images/talentrack-ai-powered-recruitment-platform/image1.webp",
-        "caption": "Home page · existing repository capture",
+        "caption": "Home page",
         "kind": "existing",
         "width": 1920,
         "height": 1244,
@@ -640,7 +640,7 @@
       },
       {
         "src": "/images/talentrack-ai-powered-recruitment-platform/image2.webp",
-        "caption": "Admin dashboard page · existing repository capture",
+        "caption": "Admin dashboard page",
         "kind": "existing",
         "width": 1920,
         "height": 1351,
@@ -648,7 +648,7 @@
       },
       {
         "src": "/images/talentrack-ai-powered-recruitment-platform/image3.webp",
-        "caption": "Admin login page · existing repository capture",
+        "caption": "Admin login page",
         "kind": "existing",
         "width": 1920,
         "height": 961,
@@ -656,7 +656,7 @@
       },
       {
         "src": "/images/talentrack-ai-powered-recruitment-platform/image4.webp",
-        "caption": "Ai copilot chat page · existing repository capture",
+        "caption": "Ai copilot chat page",
         "kind": "existing",
         "width": 2000,
         "height": 1125,
@@ -664,7 +664,7 @@
       },
       {
         "src": "/images/talentrack-ai-powered-recruitment-platform/image5.webp",
-        "caption": "Applicant list page · existing repository capture",
+        "caption": "Applicant list page",
         "kind": "existing",
         "width": 1920,
         "height": 961,
@@ -672,7 +672,7 @@
       },
       {
         "src": "/images/talentrack-ai-powered-recruitment-platform/image6.webp",
-        "caption": "Apply for job page · existing repository capture",
+        "caption": "Apply for job page",
         "kind": "existing",
         "width": 1920,
         "height": 961,
@@ -690,7 +690,7 @@
     "images": [
       {
         "src": "/images/dermacare/image1.webp",
-        "caption": "Storefront · Home · seeded demo data",
+        "caption": "Storefront · Home",
         "kind": "local",
         "width": 960,
         "height": 1867,
@@ -698,7 +698,7 @@
       },
       {
         "src": "/images/dermacare/image2.webp",
-        "caption": "Storefront · All Products · seeded demo data",
+        "caption": "Storefront · All Products",
         "kind": "local",
         "width": 960,
         "height": 1867,
@@ -706,7 +706,7 @@
       },
       {
         "src": "/images/dermacare/image3.webp",
-        "caption": "Storefront · Category · seeded demo data",
+        "caption": "Storefront · Category",
         "kind": "local",
         "width": 960,
         "height": 662,
@@ -714,7 +714,7 @@
       },
       {
         "src": "/images/dermacare/image4.webp",
-        "caption": "Storefront · Product Detail · seeded demo data",
+        "caption": "Storefront · Product Detail",
         "kind": "local",
         "width": 960,
         "height": 748,
@@ -722,7 +722,7 @@
       },
       {
         "src": "/images/dermacare/image5.webp",
-        "caption": "Storefront · Search · seeded demo data",
+        "caption": "Storefront · Search",
         "kind": "local",
         "width": 960,
         "height": 1165,
@@ -730,7 +730,7 @@
       },
       {
         "src": "/images/dermacare/image6.webp",
-        "caption": "Storefront · Cart · seeded demo data",
+        "caption": "Storefront · Cart",
         "kind": "local",
         "width": 960,
         "height": 1108,
@@ -738,7 +738,7 @@
       },
       {
         "src": "/images/dermacare/image7.webp",
-        "caption": "Storefront · About · seeded demo data",
+        "caption": "Storefront · About",
         "kind": "local",
         "width": 960,
         "height": 807,
@@ -746,7 +746,7 @@
       },
       {
         "src": "/images/dermacare/image8.webp",
-        "caption": "Storefront · Login · seeded demo data",
+        "caption": "Storefront · Login",
         "kind": "local",
         "width": 960,
         "height": 655,
@@ -754,7 +754,7 @@
       },
       {
         "src": "/images/dermacare/image9.webp",
-        "caption": "Storefront · Register · seeded demo data",
+        "caption": "Storefront · Register",
         "kind": "local",
         "width": 960,
         "height": 600,
@@ -762,7 +762,7 @@
       },
       {
         "src": "/images/dermacare/image10.webp",
-        "caption": "Customer account · Account · seeded demo data",
+        "caption": "Customer account · Account",
         "kind": "local",
         "width": 960,
         "height": 655,
@@ -770,7 +770,7 @@
       },
       {
         "src": "/images/dermacare/image11.webp",
-        "caption": "Customer account · Orders · seeded demo data",
+        "caption": "Customer account · Orders",
         "kind": "local",
         "width": 960,
         "height": 600,
@@ -778,7 +778,7 @@
       },
       {
         "src": "/images/dermacare/image12.webp",
-        "caption": "Customer account · Wishlist · seeded demo data",
+        "caption": "Customer account · Wishlist",
         "kind": "local",
         "width": 960,
         "height": 600,
@@ -786,7 +786,7 @@
       },
       {
         "src": "/images/dermacare/image13.webp",
-        "caption": "Admin panel · Login · seeded demo data",
+        "caption": "Admin panel · Login",
         "kind": "local",
         "width": 960,
         "height": 600,
@@ -794,7 +794,7 @@
       },
       {
         "src": "/images/dermacare/image14.webp",
-        "caption": "Admin panel · Dashboard · seeded demo data",
+        "caption": "Admin panel · Dashboard",
         "kind": "local",
         "width": 960,
         "height": 643,
@@ -802,7 +802,7 @@
       },
       {
         "src": "/images/dermacare/image15.webp",
-        "caption": "Admin panel · Products · seeded demo data",
+        "caption": "Admin panel · Products",
         "kind": "local",
         "width": 960,
         "height": 1867,
@@ -810,7 +810,7 @@
       },
       {
         "src": "/images/dermacare/image16.webp",
-        "caption": "Admin panel · Product Add · seeded demo data",
+        "caption": "Admin panel · Product Add",
         "kind": "local",
         "width": 960,
         "height": 1065,
@@ -818,7 +818,7 @@
       },
       {
         "src": "/images/dermacare/image17.webp",
-        "caption": "Admin panel · Product Edit · seeded demo data",
+        "caption": "Admin panel · Product Edit",
         "kind": "local",
         "width": 960,
         "height": 1061,
@@ -826,7 +826,7 @@
       },
       {
         "src": "/images/dermacare/image18.webp",
-        "caption": "Admin panel · Categories · seeded demo data",
+        "caption": "Admin panel · Categories",
         "kind": "local",
         "width": 960,
         "height": 848,
@@ -834,7 +834,7 @@
       },
       {
         "src": "/images/dermacare/image19.webp",
-        "caption": "Admin panel · Customers · seeded demo data",
+        "caption": "Admin panel · Customers",
         "kind": "local",
         "width": 960,
         "height": 901,
@@ -842,7 +842,7 @@
       },
       {
         "src": "/images/dermacare/image20.webp",
-        "caption": "Admin panel · Customer Detail · seeded demo data",
+        "caption": "Admin panel · Customer Detail",
         "kind": "local",
         "width": 960,
         "height": 600,
@@ -850,7 +850,7 @@
       },
       {
         "src": "/images/dermacare/image21.webp",
-        "caption": "Admin panel · Orders · seeded demo data",
+        "caption": "Admin panel · Orders",
         "kind": "local",
         "width": 960,
         "height": 1867,
@@ -858,7 +858,7 @@
       },
       {
         "src": "/images/dermacare/image22.webp",
-        "caption": "Admin panel · Order Detail · seeded demo data",
+        "caption": "Admin panel · Order Detail",
         "kind": "local",
         "width": 960,
         "height": 675,
@@ -875,7 +875,7 @@
     "images": [
       {
         "src": "/images/clipping/image2.webp",
-        "caption": "Archived interface · screen 1",
+        "caption": "Guided brief form with image preview and price",
         "kind": "archive",
         "width": 1920,
         "height": 999,
@@ -883,7 +883,7 @@
       },
       {
         "src": "/images/clipping/image3.webp",
-        "caption": "Archived interface · screen 2",
+        "caption": "Brief summary with image list and checkout total",
         "kind": "archive",
         "width": 1920,
         "height": 969,
@@ -891,7 +891,7 @@
       },
       {
         "src": "/images/clipping/image4.webp",
-        "caption": "Archived interface · screen 3",
+        "caption": "Custom request form with instructions",
         "kind": "archive",
         "width": 1920,
         "height": 969,
@@ -899,7 +899,7 @@
       },
       {
         "src": "/images/clipping/image5.webp",
-        "caption": "Archived interface · screen 4",
+        "caption": "Custom request brief with price",
         "kind": "archive",
         "width": 1920,
         "height": 969,
@@ -907,7 +907,7 @@
       },
       {
         "src": "/images/clipping/image6.webp",
-        "caption": "Archived interface · screen 5",
+        "caption": "List of saved briefs",
         "kind": "archive",
         "width": 1920,
         "height": 969,
@@ -915,7 +915,7 @@
       },
       {
         "src": "/images/clipping/image7.webp",
-        "caption": "Archived interface · screen 6",
+        "caption": "Payment page with billing and card details",
         "kind": "archive",
         "width": 1920,
         "height": 969,
@@ -923,7 +923,7 @@
       },
       {
         "src": "/images/clipping/image8.webp",
-        "caption": "Archived interface · screen 7",
+        "caption": "Dashboard with steps from brief to approval",
         "kind": "archive",
         "width": 1920,
         "height": 969,
@@ -931,7 +931,7 @@
       },
       {
         "src": "/images/clipping/image9.webp",
-        "caption": "Archived interface · screen 8",
+        "caption": "Sign-up page",
         "kind": "archive",
         "width": 1920,
         "height": 912,
@@ -949,7 +949,7 @@
     "images": [
       {
         "src": "/images/lab/image1.webp",
-        "caption": "Public website · Home · seeded demo data",
+        "caption": "Public website · Home",
         "kind": "local",
         "width": 960,
         "height": 1871,
@@ -957,7 +957,7 @@
       },
       {
         "src": "/images/lab/image2.webp",
-        "caption": "Public website · About Us · seeded demo data",
+        "caption": "Public website · About Us",
         "kind": "local",
         "width": 960,
         "height": 1673,
@@ -965,7 +965,7 @@
       },
       {
         "src": "/images/lab/image3.webp",
-        "caption": "Public website · Membership · seeded demo data",
+        "caption": "Public website · Membership",
         "kind": "local",
         "width": 960,
         "height": 1158,
@@ -973,7 +973,7 @@
       },
       {
         "src": "/images/lab/image4.webp",
-        "caption": "Public website · Announcement · seeded demo data",
+        "caption": "Public website · Announcement",
         "kind": "local",
         "width": 960,
         "height": 790,
@@ -981,7 +981,7 @@
       },
       {
         "src": "/images/lab/image5.webp",
-        "caption": "Public website · Article Categories · seeded demo data",
+        "caption": "Public website · Article Categories",
         "kind": "local",
         "width": 960,
         "height": 1019,
@@ -989,7 +989,7 @@
       },
       {
         "src": "/images/lab/image6.webp",
-        "caption": "Public website · Article List Breeding · seeded demo data",
+        "caption": "Public website · Article List Breeding",
         "kind": "local",
         "width": 960,
         "height": 1068,
@@ -997,7 +997,7 @@
       },
       {
         "src": "/images/lab/image7.webp",
-        "caption": "Public website · Article List Genetics · seeded demo data",
+        "caption": "Public website · Article List Genetics",
         "kind": "local",
         "width": 960,
         "height": 1068,
@@ -1005,7 +1005,7 @@
       },
       {
         "src": "/images/lab/image8.webp",
-        "caption": "Public website · Article Detail · seeded demo data",
+        "caption": "Public website · Article Detail",
         "kind": "local",
         "width": 960,
         "height": 1955,
@@ -1013,7 +1013,7 @@
       },
       {
         "src": "/images/lab/image9.webp",
-        "caption": "Public website · Events · seeded demo data",
+        "caption": "Public website · Events",
         "kind": "local",
         "width": 960,
         "height": 1433,
@@ -1021,7 +1021,7 @@
       },
       {
         "src": "/images/lab/image10.webp",
-        "caption": "Public website · Event Detail · seeded demo data",
+        "caption": "Public website · Event Detail",
         "kind": "local",
         "width": 960,
         "height": 1383,
@@ -1029,7 +1029,7 @@
       },
       {
         "src": "/images/lab/image11.webp",
-        "caption": "Public website · Event Register · seeded demo data",
+        "caption": "Public website · Event Register",
         "kind": "local",
         "width": 960,
         "height": 1467,
@@ -1037,7 +1037,7 @@
       },
       {
         "src": "/images/lab/image12.webp",
-        "caption": "Public website · Event Register Payment · seeded demo data",
+        "caption": "Public website · Event Register Payment",
         "kind": "local",
         "width": 960,
         "height": 1981,
@@ -1045,7 +1045,7 @@
       },
       {
         "src": "/images/lab/image13.webp",
-        "caption": "Public website · Gallery Folders · seeded demo data",
+        "caption": "Public website · Gallery Folders",
         "kind": "local",
         "width": 960,
         "height": 969,
@@ -1053,7 +1053,7 @@
       },
       {
         "src": "/images/lab/image14.webp",
-        "caption": "Public website · Gallery Folder · seeded demo data",
+        "caption": "Public website · Gallery Folder",
         "kind": "local",
         "width": 960,
         "height": 1278,
@@ -1061,7 +1061,7 @@
       },
       {
         "src": "/images/lab/image15.webp",
-        "caption": "Public website · Management · seeded demo data",
+        "caption": "Public website · Management",
         "kind": "local",
         "width": 960,
         "height": 1957,
@@ -1069,7 +1069,7 @@
       },
       {
         "src": "/images/lab/image16.webp",
-        "caption": "Public website · Login · seeded demo data",
+        "caption": "Public website · Login",
         "kind": "local",
         "width": 960,
         "height": 600,
@@ -1077,7 +1077,7 @@
       },
       {
         "src": "/images/lab/image17.webp",
-        "caption": "Public website · Register · seeded demo data",
+        "caption": "Public website · Register",
         "kind": "local",
         "width": 960,
         "height": 1712,
@@ -1085,7 +1085,7 @@
       },
       {
         "src": "/images/lab/image18.webp",
-        "caption": "Public website · Register User Details · seeded demo data",
+        "caption": "Public website · Register User Details",
         "kind": "local",
         "width": 960,
         "height": 1630,
@@ -1093,7 +1093,7 @@
       },
       {
         "src": "/images/lab/image19.webp",
-        "caption": "Public website · Register Payment · seeded demo data",
+        "caption": "Public website · Register Payment",
         "kind": "local",
         "width": 960,
         "height": 1086,
@@ -1101,7 +1101,7 @@
       },
       {
         "src": "/images/lab/image20.webp",
-        "caption": "Public website · Register Payment Renew · seeded demo data",
+        "caption": "Public website · Register Payment Renew",
         "kind": "local",
         "width": 960,
         "height": 1086,
@@ -1109,7 +1109,7 @@
       },
       {
         "src": "/images/lab/image21.webp",
-        "caption": "Public website · Profile · seeded demo data",
+        "caption": "Public website · Profile",
         "kind": "local",
         "width": 960,
         "height": 781,
@@ -1117,7 +1117,7 @@
       },
       {
         "src": "/images/lab/image22.webp",
-        "caption": "Public website · Profile Full · seeded demo data",
+        "caption": "Public website · Profile Full",
         "kind": "local",
         "width": 960,
         "height": 1343,
@@ -1125,7 +1125,7 @@
       },
       {
         "src": "/images/lab/image23.webp",
-        "caption": "Admin panel · Login · seeded demo data",
+        "caption": "Admin panel · Login",
         "kind": "local",
         "width": 960,
         "height": 600,
@@ -1133,7 +1133,7 @@
       },
       {
         "src": "/images/lab/image24.webp",
-        "caption": "Admin panel · Dashboard · seeded demo data",
+        "caption": "Admin panel · Dashboard",
         "kind": "local",
         "width": 960,
         "height": 600,
@@ -1141,7 +1141,7 @@
       },
       {
         "src": "/images/lab/image25.webp",
-        "caption": "Admin panel · Members · seeded demo data",
+        "caption": "Admin panel · Members",
         "kind": "local",
         "width": 960,
         "height": 1303,
@@ -1149,7 +1149,7 @@
       },
       {
         "src": "/images/lab/image26.webp",
-        "caption": "Admin panel · Member Add Details · seeded demo data",
+        "caption": "Admin panel · Member Add Details",
         "kind": "local",
         "width": 960,
         "height": 1210,
@@ -1157,7 +1157,7 @@
       },
       {
         "src": "/images/lab/image27.webp",
-        "caption": "Admin panel · Member Add Payment · seeded demo data",
+        "caption": "Admin panel · Member Add Payment",
         "kind": "local",
         "width": 960,
         "height": 671,
@@ -1165,7 +1165,7 @@
       },
       {
         "src": "/images/lab/image28.webp",
-        "caption": "Admin panel · Member Detail · seeded demo data",
+        "caption": "Admin panel · Member Detail",
         "kind": "local",
         "width": 960,
         "height": 1481,
@@ -1173,7 +1173,7 @@
       },
       {
         "src": "/images/lab/image29.webp",
-        "caption": "Admin panel · Events · seeded demo data",
+        "caption": "Admin panel · Events",
         "kind": "local",
         "width": 960,
         "height": 877,
@@ -1181,7 +1181,7 @@
       },
       {
         "src": "/images/lab/image30.webp",
-        "caption": "Admin panel · Event Add · seeded demo data",
+        "caption": "Admin panel · Event Add",
         "kind": "local",
         "width": 960,
         "height": 1167,
@@ -1189,7 +1189,7 @@
       },
       {
         "src": "/images/lab/image31.webp",
-        "caption": "Admin panel · Event Detail · seeded demo data",
+        "caption": "Admin panel · Event Detail",
         "kind": "local",
         "width": 960,
         "height": 1794,
@@ -1197,7 +1197,7 @@
       },
       {
         "src": "/images/lab/image32.webp",
-        "caption": "Admin panel · Event Edit · seeded demo data",
+        "caption": "Admin panel · Event Edit",
         "kind": "local",
         "width": 960,
         "height": 1637,
@@ -1205,7 +1205,7 @@
       },
       {
         "src": "/images/lab/image33.webp",
-        "caption": "Admin panel · Event Participant · seeded demo data",
+        "caption": "Admin panel · Event Participant",
         "kind": "local",
         "width": 960,
         "height": 1127,
@@ -1213,7 +1213,7 @@
       },
       {
         "src": "/images/lab/image34.webp",
-        "caption": "Admin panel · Articles · seeded demo data",
+        "caption": "Admin panel · Articles",
         "kind": "local",
         "width": 960,
         "height": 1587,
@@ -1221,7 +1221,7 @@
       },
       {
         "src": "/images/lab/image35.webp",
-        "caption": "Admin panel · Article Editor (rich-text page) · seeded demo data",
+        "caption": "Admin panel · Article Editor (rich-text page)",
         "kind": "local",
         "width": 960,
         "height": 505,
@@ -1229,7 +1229,7 @@
       },
       {
         "src": "/images/lab/image36.webp",
-        "caption": "Admin panel · Gallery · seeded demo data",
+        "caption": "Admin panel · Gallery",
         "kind": "local",
         "width": 960,
         "height": 2315,
@@ -1237,7 +1237,7 @@
       },
       {
         "src": "/images/lab/image37.webp",
-        "caption": "Admin panel · Gallery Add · seeded demo data",
+        "caption": "Admin panel · Gallery Add",
         "kind": "local",
         "width": 960,
         "height": 600,
@@ -1245,7 +1245,7 @@
       },
       {
         "src": "/images/lab/image38.webp",
-        "caption": "Admin panel · Announcements · seeded demo data",
+        "caption": "Admin panel · Announcements",
         "kind": "local",
         "width": 960,
         "height": 666,
@@ -1253,7 +1253,7 @@
       },
       {
         "src": "/images/lab/image39.webp",
-        "caption": "Admin panel · Management · seeded demo data",
+        "caption": "Admin panel · Management",
         "kind": "local",
         "width": 960,
         "height": 917,
@@ -1261,7 +1261,7 @@
       },
       {
         "src": "/images/lab/image40.webp",
-        "caption": "Admin panel · Management Add · seeded demo data",
+        "caption": "Admin panel · Management Add",
         "kind": "local",
         "width": 960,
         "height": 650,
@@ -1269,7 +1269,7 @@
       },
       {
         "src": "/images/lab/image41.webp",
-        "caption": "Admin panel · Transactions · seeded demo data",
+        "caption": "Admin panel · Transactions",
         "kind": "local",
         "width": 960,
         "height": 2600,
@@ -1277,7 +1277,7 @@
       },
       {
         "src": "/images/lab/image42.webp",
-        "caption": "Admin panel · Payments · seeded demo data",
+        "caption": "Admin panel · Payments",
         "kind": "local",
         "width": 960,
         "height": 653,
@@ -1285,7 +1285,7 @@
       },
       {
         "src": "/images/lab/image43.webp",
-        "caption": "Admin panel · Terms · seeded demo data",
+        "caption": "Admin panel · Terms",
         "kind": "local",
         "width": 960,
         "height": 693,
@@ -1293,7 +1293,7 @@
       },
       {
         "src": "/images/lab/image44.webp",
-        "caption": "Admin panel · Slides · seeded demo data",
+        "caption": "Admin panel · Slides",
         "kind": "local",
         "width": 960,
         "height": 1281,
@@ -1301,7 +1301,7 @@
       },
       {
         "src": "/images/lab/image45.webp",
-        "caption": "Admin panel · Profile · seeded demo data",
+        "caption": "Admin panel · Profile",
         "kind": "local",
         "width": 960,
         "height": 1087,
@@ -1319,7 +1319,7 @@
     "images": [
       {
         "src": "/images/reclaim/image1.webp",
-        "caption": "Probability timeline desktop · fictional demo data",
+        "caption": "Probability timeline desktop",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -1327,7 +1327,7 @@
       },
       {
         "src": "/images/reclaim/image2.webp",
-        "caption": "Contributing factors desktop · fictional demo data",
+        "caption": "Contributing factors desktop",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -1335,7 +1335,7 @@
       },
       {
         "src": "/images/reclaim/image3.webp",
-        "caption": "Fictional assessment desktop · fictional demo data",
+        "caption": "Fictional assessment desktop",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -1343,7 +1343,7 @@
       },
       {
         "src": "/images/reclaim/image4.webp",
-        "caption": "Outlook desktop · fictional demo data",
+        "caption": "Outlook desktop",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -1351,7 +1351,7 @@
       },
       {
         "src": "/images/reclaim/image5.webp",
-        "caption": "Outlook mobile · fictional demo data",
+        "caption": "Outlook mobile",
         "kind": "local",
         "width": 390,
         "height": 844,
@@ -1473,7 +1473,7 @@
     "images": [
       {
         "src": "/images/notepad-ai/image1.webp",
-        "caption": "Saved notes desktop · fictional demo data",
+        "caption": "Saved notes desktop",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -1481,7 +1481,7 @@
       },
       {
         "src": "/images/notepad-ai/image2.webp",
-        "caption": "Release checklist desktop · fictional demo data",
+        "caption": "Release checklist desktop",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -1489,7 +1489,7 @@
       },
       {
         "src": "/images/notepad-ai/image3.webp",
-        "caption": "App screenshot · existing repository capture",
+        "caption": "Note editor with the document assistant summarising the text",
         "kind": "existing",
         "width": 1920,
         "height": 961,
@@ -1498,14 +1498,14 @@
     ]
   },
   "chronic-kidney-disease-classification": {
-    "thumbnail": "/images/chronic-kidney-disease-classification/thumbnail.png",
+    "thumbnail": "/images/chronic-kidney-disease-classification/thumbnail.webp",
     "thumbnailWidth": 1100,
     "thumbnailHeight": 610,
     "thumbnailOverlayBaked": false,
     "thumbnailSource": "Chronic-Kidney-Disease-Classification/assets/explorer-preview.png",
     "images": [
       {
-        "src": "/images/chronic-kidney-disease-classification/image1.png",
+        "src": "/images/chronic-kidney-disease-classification/image1.webp",
         "caption": "Side-by-side confusion matrices for the minimal and full workflows on 60 held-out records",
         "kind": "local",
         "width": 1600,
@@ -1727,7 +1727,7 @@
     "images": [
       {
         "src": "/images/p2p-file-stream/image1.webp",
-        "caption": "App screenshot 0 · existing repository capture",
+        "caption": "Start screen with receive and send buttons",
         "kind": "existing",
         "width": 1920,
         "height": 890,
@@ -1735,7 +1735,7 @@
       },
       {
         "src": "/images/p2p-file-stream/image2.webp",
-        "caption": "App screenshot 1 · existing repository capture",
+        "caption": "Sending a file to a device on the local network",
         "kind": "existing",
         "width": 1920,
         "height": 890,
@@ -1743,7 +1743,7 @@
       },
       {
         "src": "/images/p2p-file-stream/image3.webp",
-        "caption": "App screenshot 2 · existing repository capture",
+        "caption": "Incoming file request with accept and reject buttons",
         "kind": "existing",
         "width": 1920,
         "height": 890,
@@ -1751,7 +1751,7 @@
       },
       {
         "src": "/images/p2p-file-stream/image4.webp",
-        "caption": "App screenshot 3 · existing repository capture",
+        "caption": "File received and listening for more",
         "kind": "existing",
         "width": 1920,
         "height": 890,
@@ -1769,7 +1769,7 @@
     "images": [
       {
         "src": "/images/secure-note-taking/image1.webp",
-        "caption": "App screenshot 1 · existing repository capture",
+        "caption": "Private notes dashboard with create note form",
         "kind": "existing",
         "width": 1920,
         "height": 1204,
@@ -1777,7 +1777,7 @@
       },
       {
         "src": "/images/secure-note-taking/image2.webp",
-        "caption": "App screenshot 2 · existing repository capture",
+        "caption": "Community feed with shared posts",
         "kind": "existing",
         "width": 1920,
         "height": 945,
@@ -1785,7 +1785,7 @@
       },
       {
         "src": "/images/secure-note-taking/image3.webp",
-        "caption": "App screenshot 3 · existing repository capture",
+        "caption": "Admin user management",
         "kind": "existing",
         "width": 1920,
         "height": 1106,
@@ -1793,7 +1793,7 @@
       },
       {
         "src": "/images/secure-note-taking/image4.webp",
-        "caption": "App screenshot 4 · existing repository capture",
+        "caption": "User profile page",
         "kind": "existing",
         "width": 1920,
         "height": 945,
@@ -1843,7 +1843,7 @@
     "images": [
       {
         "src": "/images/instagram-clone/image2.webp",
-        "caption": "Archived interface · screen 1",
+        "caption": "Login form and empty field error",
         "kind": "archive",
         "width": 1454,
         "height": 1064,
@@ -1851,7 +1851,7 @@
       },
       {
         "src": "/images/instagram-clone/image3.webp",
-        "caption": "Archived interface · screen 2",
+        "caption": "Login errors for unknown username and wrong password",
         "kind": "archive",
         "width": 1454,
         "height": 1064,
@@ -1859,7 +1859,7 @@
       },
       {
         "src": "/images/instagram-clone/image4.webp",
-        "caption": "Archived interface · screen 3",
+        "caption": "Sign-up form and password length error",
         "kind": "archive",
         "width": 1454,
         "height": 1064,
@@ -1867,7 +1867,7 @@
       },
       {
         "src": "/images/instagram-clone/image5.webp",
-        "caption": "Archived interface · screen 4",
+        "caption": "Sign-up errors for username and email already in use",
         "kind": "archive",
         "width": 1454,
         "height": 1064,
@@ -1875,7 +1875,7 @@
       },
       {
         "src": "/images/instagram-clone/image6.webp",
-        "caption": "Archived interface · screen 5",
+        "caption": "Home feed with suggested users and a photo post",
         "kind": "archive",
         "width": 1454,
         "height": 1064,
@@ -1883,7 +1883,7 @@
       },
       {
         "src": "/images/instagram-clone/image7.webp",
-        "caption": "Archived interface · screen 6",
+        "caption": "Photo upload form and missing image error",
         "kind": "archive",
         "width": 1454,
         "height": 1064,
@@ -1891,7 +1891,7 @@
       },
       {
         "src": "/images/instagram-clone/image8.webp",
-        "caption": "Archived interface · screen 7",
+        "caption": "Message inbox and a new conversation",
         "kind": "archive",
         "width": 1454,
         "height": 1064,
@@ -1899,7 +1899,7 @@
       },
       {
         "src": "/images/instagram-clone/image9.webp",
-        "caption": "Archived interface · screen 8",
+        "caption": "Direct message conversation from both sides",
         "kind": "archive",
         "width": 1454,
         "height": 1064,
@@ -1907,7 +1907,7 @@
       },
       {
         "src": "/images/instagram-clone/image10.webp",
-        "caption": "Archived interface · screen 9",
+        "caption": "Another user's profile before and after following",
         "kind": "archive",
         "width": 1454,
         "height": 1064,
@@ -1915,7 +1915,7 @@
       },
       {
         "src": "/images/instagram-clone/image11.webp",
-        "caption": "Archived interface · screen 10",
+        "caption": "Own profile with photo grid and edit profile form",
         "kind": "archive",
         "width": 1454,
         "height": 1064,
@@ -1923,7 +1923,7 @@
       },
       {
         "src": "/images/instagram-clone/image12.webp",
-        "caption": "Archived interface · screen 11",
+        "caption": "Followers and following lists",
         "kind": "archive",
         "width": 1454,
         "height": 1064,
@@ -1931,7 +1931,7 @@
       },
       {
         "src": "/images/instagram-clone/image13.webp",
-        "caption": "Archived interface · screen 12",
+        "caption": "Posts with likes and comments",
         "kind": "archive",
         "width": 1454,
         "height": 1064,
@@ -1939,7 +1939,7 @@
       },
       {
         "src": "/images/instagram-clone/image14.webp",
-        "caption": "Archived interface · screen 13",
+        "caption": "User search with results and no results",
         "kind": "archive",
         "width": 1454,
         "height": 1064,
@@ -1947,7 +1947,7 @@
       },
       {
         "src": "/images/instagram-clone/image15.webp",
-        "caption": "Archived interface · screen 14",
+        "caption": "Notifications list and 404 page",
         "kind": "archive",
         "width": 1454,
         "height": 1064,
@@ -1955,7 +1955,7 @@
       },
       {
         "src": "/images/instagram-clone/image16.webp",
-        "caption": "Archived interface · screen 15",
+        "caption": "API routes and JSON responses in an API client",
         "kind": "archive",
         "width": 1988,
         "height": 1064,
@@ -1963,7 +1963,7 @@
       },
       {
         "src": "/images/instagram-clone/image17.webp",
-        "caption": "Archived interface · screen 16",
+        "caption": "Profile page on desktop",
         "kind": "archive",
         "width": 1024,
         "height": 971,
@@ -1971,7 +1971,7 @@
       },
       {
         "src": "/images/instagram-clone/image18.webp",
-        "caption": "Archived interface · screen 17",
+        "caption": "Notifications on desktop",
         "kind": "archive",
         "width": 1024,
         "height": 600,
@@ -1979,7 +1979,7 @@
       },
       {
         "src": "/images/instagram-clone/image19.webp",
-        "caption": "Archived interface · screen 18",
+        "caption": "Direct messages on desktop",
         "kind": "archive",
         "width": 1024,
         "height": 600,
@@ -1987,7 +1987,7 @@
       },
       {
         "src": "/images/instagram-clone/image20.webp",
-        "caption": "Archived interface · screen 19",
+        "caption": "404 page on desktop",
         "kind": "archive",
         "width": 1024,
         "height": 754,
@@ -2004,7 +2004,7 @@
     "images": [
       {
         "src": "/images/group-chat/image2.webp",
-        "caption": "Archived interface · screen 1",
+        "caption": "Join form with username and group selection",
         "kind": "archive",
         "width": 800,
         "height": 600,
@@ -2012,7 +2012,7 @@
       },
       {
         "src": "/images/group-chat/image3.webp",
-        "caption": "Archived interface · screen 2",
+        "caption": "Study group chat room with active users",
         "kind": "archive",
         "width": 905,
         "height": 680,
@@ -2087,7 +2087,7 @@
     "images": [
       {
         "src": "/images/kyra/image2.webp",
-        "caption": "Archived interface · screen 1",
+        "caption": "Homepage hero with DeFi introduction",
         "kind": "archive",
         "width": 1900,
         "height": 1079,
@@ -2095,7 +2095,7 @@
       },
       {
         "src": "/images/kyra/image3.webp",
-        "caption": "Archived interface · screen 2",
+        "caption": "DeFi overview section",
         "kind": "archive",
         "width": 1895,
         "height": 1077,
@@ -2103,7 +2103,7 @@
       },
       {
         "src": "/images/kyra/image4.webp",
-        "caption": "Archived interface · screen 3",
+        "caption": "Dapp preview with staking, swap and wallet features",
         "kind": "archive",
         "width": 1894,
         "height": 1078,
@@ -2111,7 +2111,7 @@
       },
       {
         "src": "/images/kyra/image5.webp",
-        "caption": "Archived interface · screen 4",
+        "caption": "Tokenomics chart and footer",
         "kind": "archive",
         "width": 1900,
         "height": 1078,
@@ -2119,7 +2119,7 @@
       },
       {
         "src": "/images/kyra/image6.webp",
-        "caption": "Archived interface · complete page",
+        "caption": "Full homepage",
         "kind": "archive",
         "width": 1920,
         "height": 4696,
@@ -2136,7 +2136,7 @@
     "images": [
       {
         "src": "/images/studio-website/image1.webp",
-        "caption": "Full-page design",
+        "caption": "Full landing page design with hero, about and skills sections",
         "kind": "design",
         "width": 1549,
         "height": 6871,
@@ -2153,7 +2153,7 @@
     "images": [
       {
         "src": "/images/plaidea/image2.webp",
-        "caption": "Archived interface · screen 1",
+        "caption": "Homepage hero",
         "kind": "archive",
         "width": 1905,
         "height": 1080,
@@ -2161,7 +2161,7 @@
       },
       {
         "src": "/images/plaidea/image3.webp",
-        "caption": "Archived interface · screen 2",
+        "caption": "About us and vision sections",
         "kind": "archive",
         "width": 1905,
         "height": 1080,
@@ -2169,7 +2169,7 @@
       },
       {
         "src": "/images/plaidea/image4.webp",
-        "caption": "Archived interface · screen 3",
+        "caption": "Services section",
         "kind": "archive",
         "width": 1905,
         "height": 1080,
@@ -2177,7 +2177,7 @@
       },
       {
         "src": "/images/plaidea/image5.webp",
-        "caption": "Archived interface · screen 4",
+        "caption": "Services and client statistics",
         "kind": "archive",
         "width": 1893,
         "height": 1080,
@@ -2185,7 +2185,7 @@
       },
       {
         "src": "/images/plaidea/image6.webp",
-        "caption": "Archived interface · complete page",
+        "caption": "Full homepage",
         "kind": "archive",
         "width": 1920,
         "height": 3737,
@@ -2202,7 +2202,7 @@
     "images": [
       {
         "src": "/images/landify/image2.webp",
-        "caption": "Archived interface · screen 1",
+        "caption": "Homepage hero with call to register",
         "kind": "archive",
         "width": 1895,
         "height": 1078,
@@ -2210,7 +2210,7 @@
       },
       {
         "src": "/images/landify/image3.webp",
-        "caption": "Archived interface · screen 2",
+        "caption": "Course list",
         "kind": "archive",
         "width": 1894,
         "height": 1078,
@@ -2218,7 +2218,7 @@
       },
       {
         "src": "/images/landify/image4.webp",
-        "caption": "Archived interface · screen 3",
+        "caption": "Become an expert section",
         "kind": "archive",
         "width": 1894,
         "height": 1078,
@@ -2226,7 +2226,7 @@
       },
       {
         "src": "/images/landify/image5.webp",
-        "caption": "Archived interface · screen 4",
+        "caption": "Learning and group portfolio sections",
         "kind": "archive",
         "width": 1894,
         "height": 1078,
@@ -2234,7 +2234,7 @@
       },
       {
         "src": "/images/landify/image6.webp",
-        "caption": "Archived interface · screen 5",
+        "caption": "Goals section and create account prompt",
         "kind": "archive",
         "width": 1894,
         "height": 1078,
@@ -2242,7 +2242,7 @@
       },
       {
         "src": "/images/landify/image7.webp",
-        "caption": "Archived interface · complete page",
+        "caption": "Full landing page",
         "kind": "archive",
         "width": 1920,
         "height": 5033,
@@ -2259,7 +2259,7 @@
     "images": [
       {
         "src": "/images/bizzency/image2.webp",
-        "caption": "Archived interface · screen 1",
+        "caption": "Homepage hero and about section",
         "kind": "archive",
         "width": 1900,
         "height": 1080,
@@ -2267,7 +2267,7 @@
       },
       {
         "src": "/images/bizzency/image3.webp",
-        "caption": "Archived interface · screen 2",
+        "caption": "Skills and services sections",
         "kind": "archive",
         "width": 1905,
         "height": 1080,
@@ -2275,7 +2275,7 @@
       },
       {
         "src": "/images/bizzency/image4.webp",
-        "caption": "Archived interface · screen 3",
+        "caption": "Portfolio and testimonials",
         "kind": "archive",
         "width": 1905,
         "height": 1080,
@@ -2283,7 +2283,7 @@
       },
       {
         "src": "/images/bizzency/image5.webp",
-        "caption": "Archived interface · screen 4",
+        "caption": "Blog posts and footer",
         "kind": "archive",
         "width": 1902,
         "height": 1080,
@@ -2291,7 +2291,7 @@
       },
       {
         "src": "/images/bizzency/image6.webp",
-        "caption": "Archived interface · complete page",
+        "caption": "Full homepage",
         "kind": "archive",
         "width": 1920,
         "height": 4847,
@@ -2308,7 +2308,7 @@
     "images": [
       {
         "src": "/images/beatls/image2.webp",
-        "caption": "Archived interface · screen 1",
+        "caption": "Homepage hero and about section",
         "kind": "archive",
         "width": 1899,
         "height": 1080,
@@ -2316,7 +2316,7 @@
       },
       {
         "src": "/images/beatls/image3.webp",
-        "caption": "Archived interface · screen 2",
+        "caption": "Services and portfolio grid",
         "kind": "archive",
         "width": 1905,
         "height": 1080,
@@ -2324,7 +2324,7 @@
       },
       {
         "src": "/images/beatls/image4.webp",
-        "caption": "Archived interface · complete page",
+        "caption": "Full homepage",
         "kind": "archive",
         "width": 1920,
         "height": 2357,
@@ -2341,7 +2341,7 @@
     "images": [
       {
         "src": "/images/estern/image2.webp",
-        "caption": "Archived interface · screen 1",
+        "caption": "Homepage hero",
         "kind": "archive",
         "width": 1900,
         "height": 1080,
@@ -2349,7 +2349,7 @@
       },
       {
         "src": "/images/estern/image3.webp",
-        "caption": "Archived interface · screen 2",
+        "caption": "Services for mobile operators",
         "kind": "archive",
         "width": 1903,
         "height": 1080,
@@ -2357,7 +2357,7 @@
       },
       {
         "src": "/images/estern/image4.webp",
-        "caption": "Archived interface · screen 3",
+        "caption": "Contact form with map",
         "kind": "archive",
         "width": 1901,
         "height": 1080,
@@ -2365,7 +2365,7 @@
       },
       {
         "src": "/images/estern/image5.webp",
-        "caption": "Archived interface · complete page",
+        "caption": "Full homepage",
         "kind": "archive",
         "width": 1920,
         "height": 4329,
@@ -2382,7 +2382,7 @@
     "images": [
       {
         "src": "/images/portability/image2.webp",
-        "caption": "Archived interface · screen 1",
+        "caption": "Homepage with carer search",
         "kind": "archive",
         "width": 1440,
         "height": 1079,
@@ -2390,7 +2390,7 @@
       },
       {
         "src": "/images/portability/image3.webp",
-        "caption": "Archived interface · screen 2",
+        "caption": "Disability support page",
         "kind": "archive",
         "width": 1620,
         "height": 1079,
@@ -2398,7 +2398,7 @@
       },
       {
         "src": "/images/portability/image4.webp",
-        "caption": "Archived interface · screen 3",
+        "caption": "Therapeutic care page",
         "kind": "archive",
         "width": 1620,
         "height": 1079,
@@ -2406,7 +2406,7 @@
       },
       {
         "src": "/images/portability/image5.webp",
-        "caption": "Archived interface · screen 4",
+        "caption": "Safety and security section",
         "kind": "archive",
         "width": 1440,
         "height": 1079,
@@ -2414,7 +2414,7 @@
       },
       {
         "src": "/images/portability/image6.webp",
-        "caption": "Archived interface · screen 5",
+        "caption": "Services, mission and footer",
         "kind": "archive",
         "width": 1440,
         "height": 1079,
@@ -2422,7 +2422,7 @@
       },
       {
         "src": "/images/portability/image7.webp",
-        "caption": "Archived interface · complete page",
+        "caption": "Full homepage",
         "kind": "archive",
         "width": 1920,
         "height": 3435,
@@ -2439,7 +2439,7 @@
     "images": [
       {
         "src": "/images/staylowkey/image2.webp",
-        "caption": "Archived interface · screen 1",
+        "caption": "Homepage with healthcare specialist search",
         "kind": "archive",
         "width": 1440,
         "height": 1079,
@@ -2447,7 +2447,7 @@
       },
       {
         "src": "/images/staylowkey/image3.webp",
-        "caption": "Archived interface · screen 2",
+        "caption": "Patient services and consultation pricing",
         "kind": "archive",
         "width": 1440,
         "height": 1079,
@@ -2455,7 +2455,7 @@
       },
       {
         "src": "/images/staylowkey/image4.webp",
-        "caption": "Archived interface · screen 3",
+        "caption": "Contact form and footer",
         "kind": "archive",
         "width": 1440,
         "height": 1079,
@@ -2463,7 +2463,7 @@
       },
       {
         "src": "/images/staylowkey/image5.webp",
-        "caption": "Archived interface · screen 4",
+        "caption": "Provider registration, basic information",
         "kind": "archive",
         "width": 1193,
         "height": 895,
@@ -2471,7 +2471,7 @@
       },
       {
         "src": "/images/staylowkey/image6.webp",
-        "caption": "Archived interface · screen 5",
+        "caption": "Account registration form",
         "kind": "archive",
         "width": 1126,
         "height": 844,
@@ -2479,7 +2479,7 @@
       },
       {
         "src": "/images/staylowkey/image7.webp",
-        "caption": "Archived interface · screen 6",
+        "caption": "Provider registration, qualifications and licences",
         "kind": "archive",
         "width": 1667,
         "height": 893,
@@ -2487,7 +2487,7 @@
       },
       {
         "src": "/images/staylowkey/image8.webp",
-        "caption": "Archived interface · complete page",
+        "caption": "Full homepage",
         "kind": "archive",
         "width": 1920,
         "height": 4973,
@@ -2504,7 +2504,7 @@
     "images": [
       {
         "src": "/images/kerstfeest/image2.webp",
-        "caption": "Archived interface · screen 1",
+        "caption": "Homepage hero with Christmas sale",
         "kind": "archive",
         "width": 1902,
         "height": 1080,
@@ -2512,7 +2512,7 @@
       },
       {
         "src": "/images/kerstfeest/image3.webp",
-        "caption": "Archived interface · screen 2",
+        "caption": "Gift offers and products",
         "kind": "archive",
         "width": 1905,
         "height": 1080,
@@ -2520,7 +2520,7 @@
       },
       {
         "src": "/images/kerstfeest/image4.webp",
-        "caption": "Archived interface · screen 3",
+        "caption": "Testimonials and Christmas party tickets",
         "kind": "archive",
         "width": 1902,
         "height": 1080,
@@ -2528,7 +2528,7 @@
       },
       {
         "src": "/images/kerstfeest/image5.webp",
-        "caption": "Archived interface · screen 4",
+        "caption": "Countdown and blog posts",
         "kind": "archive",
         "width": 1908,
         "height": 1080,
@@ -2536,7 +2536,7 @@
       },
       {
         "src": "/images/kerstfeest/image6.webp",
-        "caption": "Archived interface · complete page",
+        "caption": "Full homepage",
         "kind": "archive",
         "width": 1920,
         "height": 5115,
@@ -2553,7 +2553,7 @@
     "images": [
       {
         "src": "/images/valentina/image2.webp",
-        "caption": "Archived interface · screen 1",
+        "caption": "Homepage hero with illustrated couple on a scooter",
         "kind": "archive",
         "width": 1905,
         "height": 1080,
@@ -2561,7 +2561,7 @@
       },
       {
         "src": "/images/valentina/image3.webp",
-        "caption": "Archived interface · screen 2",
+        "caption": "History of Valentine and couple tickets",
         "kind": "archive",
         "width": 1899,
         "height": 1080,
@@ -2569,7 +2569,7 @@
       },
       {
         "src": "/images/valentina/image4.webp",
-        "caption": "Archived interface · screen 3",
+        "caption": "Couple photo gallery",
         "kind": "archive",
         "width": 1902,
         "height": 1080,
@@ -2577,7 +2577,7 @@
       },
       {
         "src": "/images/valentina/image5.webp",
-        "caption": "Archived interface · complete page",
+        "caption": "Full homepage",
         "kind": "archive",
         "width": 1920,
         "height": 2898,
@@ -2594,7 +2594,7 @@
     "images": [
       {
         "src": "/images/mapveto/image2.webp",
-        "caption": "Archived interface · screen 1",
+        "caption": "Setup form with teams, best-of format and map selection",
         "kind": "archive",
         "width": 1920,
         "height": 994,
@@ -2602,7 +2602,7 @@
       },
       {
         "src": "/images/mapveto/image3.webp",
-        "caption": "Archived interface · screen 2",
+        "caption": "Finished veto board for a best-of-three match",
         "kind": "archive",
         "width": 1920,
         "height": 969,
@@ -2619,7 +2619,7 @@
     "images": [
       {
         "src": "/images/sketchbox/image2.webp",
-        "caption": "Archived interface · screen 1",
+        "caption": "Empty drawing board with colour palette",
         "kind": "archive",
         "width": 1920,
         "height": 1980,
@@ -2627,7 +2627,7 @@
       },
       {
         "src": "/images/sketchbox/image3.webp",
-        "caption": "Archived interface · screen 2",
+        "caption": "Concentric rainbow squares drawn on the board",
         "kind": "archive",
         "width": 1356,
         "height": 929,
@@ -2635,7 +2635,7 @@
       },
       {
         "src": "/images/sketchbox/image4.webp",
-        "caption": "Archived interface · screen 3",
+        "caption": "Rainbow stripes covering the board",
         "kind": "archive",
         "width": 1186,
         "height": 793,
@@ -2643,7 +2643,7 @@
       },
       {
         "src": "/images/sketchbox/image5.webp",
-        "caption": "Archived interface · screen 4",
+        "caption": "Small diamond pattern in purple, blue and orange",
         "kind": "archive",
         "width": 1215,
         "height": 646,
@@ -2651,7 +2651,7 @@
       },
       {
         "src": "/images/sketchbox/image6.webp",
-        "caption": "Archived interface · screen 5",
+        "caption": "Diamond pattern with a white centre",
         "kind": "archive",
         "width": 1213,
         "height": 678,
@@ -2659,7 +2659,7 @@
       },
       {
         "src": "/images/sketchbox/image7.webp",
-        "caption": "Archived interface · screen 6",
+        "caption": "Diamond pattern with a green border",
         "kind": "archive",
         "width": 1279,
         "height": 734,
@@ -2676,7 +2676,7 @@
     "images": [
       {
         "src": "/images/soundboard/image2.webp",
-        "caption": "Archived interface · screen 1",
+        "caption": "Saved sounds with audio players",
         "kind": "archive",
         "width": 1140,
         "height": 855,
@@ -2684,7 +2684,7 @@
       },
       {
         "src": "/images/soundboard/image3.webp",
-        "caption": "Archived interface · screen 2",
+        "caption": "Add a new sound form",
         "kind": "archive",
         "width": 1140,
         "height": 802,
@@ -2692,7 +2692,7 @@
       },
       {
         "src": "/images/soundboard/image4.webp",
-        "caption": "Archived interface · screen 3",
+        "caption": "Login form",
         "kind": "archive",
         "width": 1140,
         "height": 802,
@@ -2700,7 +2700,7 @@
       },
       {
         "src": "/images/soundboard/image5.webp",
-        "caption": "Archived interface · screen 4",
+        "caption": "Login error for invalid details",
         "kind": "archive",
         "width": 1140,
         "height": 802,
@@ -2708,7 +2708,7 @@
       },
       {
         "src": "/images/soundboard/image6.webp",
-        "caption": "Archived interface · screen 5",
+        "caption": "Register form",
         "kind": "archive",
         "width": 1140,
         "height": 802,
@@ -2716,7 +2716,7 @@
       },
       {
         "src": "/images/soundboard/image7.webp",
-        "caption": "Archived interface · screen 6",
+        "caption": "Register error for a username already in use",
         "kind": "archive",
         "width": 1140,
         "height": 802,
@@ -2733,7 +2733,7 @@
     "images": [
       {
         "src": "/images/studio-ghibli-movies/image2.webp",
-        "caption": "Archived interface · screen 1",
+        "caption": "Princess Mononoke detail page",
         "kind": "archive",
         "width": 1308,
         "height": 904,
@@ -2741,7 +2741,7 @@
       },
       {
         "src": "/images/studio-ghibli-movies/image3.webp",
-        "caption": "Archived interface · screen 2",
+        "caption": "Spirited Away detail page",
         "kind": "archive",
         "width": 1308,
         "height": 904,
@@ -2749,7 +2749,7 @@
       },
       {
         "src": "/images/studio-ghibli-movies/image4.webp",
-        "caption": "Archived interface · complete page",
+        "caption": "Grid of film posters",
         "kind": "archive",
         "width": 1920,
         "height": 2738,
@@ -2767,7 +2767,7 @@
     "images": [
       {
         "src": "/images/cse302-project/image1.webp",
-        "caption": "Student login and registration · fictional demo data",
+        "caption": "Student login and registration",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -2775,7 +2775,7 @@
       },
       {
         "src": "/images/cse302-project/image2.webp",
-        "caption": "Student food menu and feedback · fictional demo data",
+        "caption": "Student food menu and feedback",
         "kind": "local",
         "width": 1440,
         "height": 1370,
@@ -2783,7 +2783,7 @@
       },
       {
         "src": "/images/cse302-project/image3.webp",
-        "caption": "Employee pending and completed orders · fictional demo data",
+        "caption": "Employee pending and completed orders",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -2791,7 +2791,7 @@
       },
       {
         "src": "/images/cse302-project/image4.webp",
-        "caption": "Supplier food deliveries and supplier directory · fictional demo data",
+        "caption": "Supplier food deliveries and supplier directory",
         "kind": "local",
         "width": 1440,
         "height": 1233,
@@ -2799,7 +2799,7 @@
       },
       {
         "src": "/images/cse302-project/image5.webp",
-        "caption": "Authority records: students, employees, supplies, transactions and feedback · fictional demo data",
+        "caption": "Authority records: students, employees, supplies, transactions and feedback",
         "kind": "local",
         "width": 1440,
         "height": 2656,
@@ -2807,7 +2807,7 @@
       },
       {
         "src": "/images/cse302-project/image6.webp",
-        "caption": "Authority report · Top Food · fictional demo data",
+        "caption": "Authority report · Top Food",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -2815,7 +2815,7 @@
       },
       {
         "src": "/images/cse302-project/image7.webp",
-        "caption": "Authority report · Popular Department · fictional demo data",
+        "caption": "Authority report · Popular Department",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -2823,7 +2823,7 @@
       },
       {
         "src": "/images/cse302-project/image8.webp",
-        "caption": "Authority report · Revenue by Category · fictional demo data",
+        "caption": "Authority report · Revenue by Category",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -2831,7 +2831,7 @@
       },
       {
         "src": "/images/cse302-project/image9.webp",
-        "caption": "Authority report · Top Students · fictional demo data",
+        "caption": "Authority report · Top Students",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -2839,7 +2839,7 @@
       },
       {
         "src": "/images/cse302-project/image10.webp",
-        "caption": "Authority report · Top Suppliers · fictional demo data",
+        "caption": "Authority report · Top Suppliers",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -2847,7 +2847,7 @@
       },
       {
         "src": "/images/cse302-project/image11.webp",
-        "caption": "Authority report · Daily Revenue · fictional demo data",
+        "caption": "Authority report · Daily Revenue",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -2855,7 +2855,7 @@
       },
       {
         "src": "/images/cse302-project/image12.webp",
-        "caption": "Authority report · Employee Avg Rating · fictional demo data",
+        "caption": "Authority report · Employee Avg Rating",
         "kind": "local",
         "width": 1440,
         "height": 1000,
@@ -2863,7 +2863,7 @@
       },
       {
         "src": "/images/cse302-project/image13.webp",
-        "caption": "Authority report · Top Food Per Dept · fictional demo data",
+        "caption": "Authority report · Top Food Per Dept",
         "kind": "local",
         "width": 1440,
         "height": 1000,

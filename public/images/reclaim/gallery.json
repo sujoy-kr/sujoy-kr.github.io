@@ -11,35 +11,35 @@
   },
   "images": {
     "image1.webp": {
-      "caption": "Probability timeline desktop · fictional demo data",
+      "caption": "Probability timeline desktop",
       "source": "PATH-smoking-resumption-prediction-for-CSE366/docs/screenshots/probability-timeline-desktop.png",
       "kind": "local",
       "width": 1440,
       "height": 1000
     },
     "image2.webp": {
-      "caption": "Contributing factors desktop · fictional demo data",
+      "caption": "Contributing factors desktop",
       "source": "PATH-smoking-resumption-prediction-for-CSE366/docs/screenshots/contributing-factors-desktop.png",
       "kind": "local",
       "width": 1440,
       "height": 1000
     },
     "image3.webp": {
-      "caption": "Fictional assessment desktop · fictional demo data",
+      "caption": "Fictional assessment desktop",
       "source": "PATH-smoking-resumption-prediction-for-CSE366/docs/screenshots/fictional-assessment-desktop.png",
       "kind": "local",
       "width": 1440,
       "height": 1000
     },
     "image4.webp": {
-      "caption": "Outlook desktop · fictional demo data",
+      "caption": "Outlook desktop",
       "source": "PATH-smoking-resumption-prediction-for-CSE366/docs/screenshots/outlook-desktop.png",
       "kind": "local",
       "width": 1440,
       "height": 1000
     },
     "image5.webp": {
-      "caption": "Outlook mobile · fictional demo data",
+      "caption": "Outlook mobile",
       "source": "PATH-smoking-resumption-prediction-for-CSE366/docs/screenshots/outlook-mobile.png",
       "kind": "local",
       "width": 390,
