@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Tx } from "./Tx";
 
 const roles = [
-  { en: "Full-stack developer", bn: "ফুল-স্ট্যাক ডেভেলপার" },
+  { en: "Web app developer", bn: "ওয়েব অ্যাপ ডেভেলপার" },
   { en: "Android developer", bn: "অ্যান্ড্রয়েড ডেভেলপার" },
   { en: "Backend engineer", bn: "ব্যাকএন্ড ইঞ্জিনিয়ার" },
   { en: "UI designer", bn: "ইউআই ডিজাইনার" },

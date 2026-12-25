@@ -66,8 +66,8 @@ const technologies = new Map(projects.flatMap((p) => p.technologies.map((t) => [
 export const findTechnology = (name: string) => technologies.get(name.trim().toLowerCase());
 export const featured = projects.filter((p) => p.featured);
 export const groups = [
-  "All work",
   "Featured",
+  "All work",
   "Web apps",
   "Mobile",
   "Desktop",

@@ -9,6 +9,8 @@ export const NAME = "Sujoy Karmakar";
 export const NAMES: Record<Lang, string> = { en: NAME, bn: "সুজয় কর্মকার" };
 export const JOB_TITLE = "Full-stack developer";
 export const EMAIL = "thesujoykr@gmail.com";
+/** Opens a WhatsApp chat by username, so the phone number stays private. */
+export const WHATSAPP = "https://wa.me/sujoykr";
 export const PROFILES = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/sujoykarmakar" },
   { label: "GitHub", href: "https://github.com/sujoy-kr" },

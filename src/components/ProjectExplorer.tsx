@@ -6,8 +6,12 @@ import { bnNum, groupLabels } from "@/data/labels";
 import { useGlide } from "@/lib/glide";
 import { useLang } from "@/lib/lang";
 import { EASE, reduced } from "@/lib/motion";
+import Link from "./Link";
 import { ProjectCard } from "./ProjectCard";
 import { Tx } from "./Tx";
+
+/** The page opens on these; the rest are listed below them by name, so every project stays linked. */
+const others = projects.filter((p) => !p.featured);
 
 const cardsOf = (list: HTMLElement | null) => [...(list?.querySelectorAll<HTMLElement>("[data-slug]") ?? [])];
 const near = (box: DOMRect) => box.bottom > -100 && box.top < innerHeight + 100;
@@ -73,13 +77,16 @@ function TechParam({ onChange }: { onChange: (tech: string | null) => void }) {
 
 export function ProjectExplorer() {
   const lang = useLang();
-  const [group, setGroup] = useState<string>("All work");
+  /** The category the visitor picked. Until then: the featured projects, or everything once they search. */
+  const [picked, setGroup] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [tech, setTech] = useState<string | null>(null);
   const filters = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
   // Card positions just before a change; empty on first paint, which has its own entrance.
   const before = useRef<Map<string, { card: HTMLElement; box: DOMRect }> | null>(null);
+  const searching = query.trim() !== "" || tech !== null;
+  const group = picked ?? (searching ? "All work" : "Featured");
   const shown = projects.filter(
     (p) =>
       (group === "All work" ||
@@ -114,7 +121,7 @@ export function ProjectExplorer() {
             <button key={g} aria-pressed={group === g} onClick={() => {
                 if (g === group) return;
                 remember();
-                setGroup(g);
+                setGroup(g === "Featured" && !searching ? null : g);
               }}>
               <Tx en={g} bn={groupLabels[g]} />
             </button>
@@ -150,8 +157,8 @@ export function ProjectExplorer() {
       )}
       <p className="results-meta" role="status" key={shown.length}>
         {lang === "bn"
-          ? `${bnNum(shown.length)}টি প্রজেক্ট`
-          : `${shown.length} project${shown.length === 1 ? "" : "s"}`}
+          ? `${bnNum(shown.length)}টি ${group === "Featured" ? "সেরা " : ""}প্রজেক্ট`
+          : `${shown.length} ${group === "Featured" ? "featured " : ""}project${shown.length === 1 ? "" : "s"}`}
       </p>
       {shown.length ? (
         <section className="project-list" ref={list}>
@@ -163,6 +170,25 @@ export function ProjectExplorer() {
               <ProjectCard key={p.slug} project={p} />
             ))}
           </div>
+          {group === "Featured" && !searching && (
+            <div className="more-projects">
+              <h2>
+                <Tx en="More projects" bn="আরও প্রজেক্ট" />
+              </h2>
+              <ul>
+                {others.map((p) => (
+                  <li key={p.slug}>
+                    <Link href={`/projects/${p.slug}/`}>
+                      <span>{p.title}</span>
+                      <small>
+                        <Tx en={p.group} bn={groupLabels[p.group] ?? p.group} />
+                      </small>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
       ) : (
         <div className="empty">
@@ -174,7 +200,7 @@ export function ProjectExplorer() {
             onClick={() => {
               remember();
               setQuery("");
-              setGroup("All work");
+              setGroup(null);
               clearTech();
             }}
           >

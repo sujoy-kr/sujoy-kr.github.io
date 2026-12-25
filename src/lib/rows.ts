@@ -69,17 +69,60 @@ export function layoutRows(ratios: number[], o: Options): Row[] {
   return rows;
 }
 
+export type Column = {
+  items: number[];
+  /** CSS width. */
+  width: string;
+};
+
+/** Columns may differ in width by up to this factor so that they all end level. */
+const MAX_SPREAD = 1.3;
+
 /**
- * Masonry packing: each image goes to the currently shortest column, so
- * uncropped images of any shape interlock with no gaps, like puzzle pieces.
- * Deterministic, so the server and client agree.
+ * Masonry packing: uncropped images of any shape interlock like puzzle pieces.
+ * Each image goes to the currently shortest column, then images move or swap
+ * between columns while that evens out the heights. What difference remains is
+ * taken up by the column widths, so all columns end on one line. Deterministic,
+ * so the server and client agree.
  */
-export function layoutColumns(ratios: number[], count: number): number[][] {
-  const cols = Array.from({ length: count }, () => ({ h: 0, items: [] as number[] }));
-  ratios.forEach((ratio, index) => {
-    const col = cols.reduce((a, b) => (b.h < a.h - 1e-9 ? b : a));
-    col.items.push(index);
-    col.h += 1 / ratio;
+export function layoutColumns(ratios: number[], count: number, gap: number): Column[] {
+  const heights = ratios.map((ratio) => 1 / ratio);
+  const cols: number[][] = Array.from({ length: Math.min(count, ratios.length) }, () => []);
+  const tall = (col: number[]) => col.reduce((sum, i) => sum + heights[i], 0);
+  heights.forEach((_, index) => {
+    cols.reduce((a, b) => (tall(b) < tall(a) - 1e-9 ? b : a)).push(index);
   });
-  return cols.map((c) => c.items);
+  const uneven = (a: number[], b: number[]) => Math.abs(tall(a) - tall(b));
+  for (let pass = 0, changed = true; changed && pass < 50; pass++) {
+    changed = false;
+    for (let a = 0; a < cols.length; a++)
+      for (let b = 0; b < cols.length; b++) {
+        if (a === b) continue;
+        let best = { by: uneven(cols[a], cols[b]) - 0.02, a: cols[a], b: cols[b] };
+        for (const i of cols[a])
+          for (const j of [undefined, ...cols[b]]) {
+            const nextA = [...cols[a].filter((x) => x !== i), ...(j === undefined ? [] : [j])];
+            const nextB = [...cols[b].filter((x) => x !== j), i];
+            const by = uneven(nextA, nextB);
+            if (nextA.length && by < best.by) best = { by, a: nextA, b: nextB };
+          }
+        if (best.a !== cols[a]) {
+          [cols[a], cols[b]] = [best.a, best.b];
+          changed = true;
+        }
+      }
+  }
+  cols.forEach((col) => col.sort((x, y) => x - y));
+  cols.sort((x, y) => x[0] - y[0]);
+  const totals = cols.map(tall);
+  const level = Math.max(...totals) / Math.min(...totals) <= MAX_SPREAD;
+  // Column i is width_i * totals_i + (items_i - 1) * gap tall. Solve for equal heights and widths that fill the row.
+  const inverse = totals.reduce((sum, t) => sum + 1 / t, 0);
+  const gaps = cols.reduce((sum, col, i) => sum + ((col.length - 1) * gap) / totals[i], 0);
+  const between = (cols.length - 1) * gap;
+  return cols.map((items, i) => {
+    const share = level ? 1 / totals[i] / inverse : 1 / cols.length;
+    const shift = level ? (gaps - between) * share - ((items.length - 1) * gap) / totals[i] : -between * share;
+    return { items, width: `calc(${(share * 100).toFixed(4)}% + ${shift.toFixed(3)}px)` };
+  });
 }

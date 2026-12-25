@@ -12,7 +12,7 @@ const homeDesigns = ["web-dashboard-ui-design", "agency-website-landing-page-des
 );
 const homeProjects = bySlug(["safoyana", "talentrack-ai-powered-recruitment-platform", "nextset"]);
 const marqueeTech = Array.from(new Set(stack.flatMap((group) => group.items)));
-import { Arrow } from "@/components/Icons";
+import { Arrow, WhatsApp } from "@/components/Icons";
 import { BrandBadge } from "@/components/BrandBadge";
 import { DesignCard } from "@/components/DesignCard";
 import { DirectionalCard } from "@/components/DirectionalCard";
@@ -25,7 +25,7 @@ import { Tx } from "@/components/Tx";
 import { JsonLd } from "@/components/JsonLd";
 import { bnNum, groupLabels } from "@/data/labels";
 import type { Lang } from "@/lib/locale";
-import { NAME, NAMES, PORTRAIT, PROFILES, SITE_URL, pageMetadata, pageUrl, portraitImage } from "@/lib/seo";
+import { NAME, NAMES, PORTRAIT, PROFILES, SITE_URL, WHATSAPP, pageMetadata, pageUrl, portraitImage } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata = (lang: Lang): Metadata =>
@@ -95,7 +95,7 @@ export default function Home({ lang }: { lang: Lang }) {
           <RoleRotator />
           <p className="hero-lead">
             <Tx
-              en="I’m Sujoy Karmakar, a full-stack developer turning business problems into websites and applications people can actually use."
+              en="I turn business problems into websites and applications people can actually use."
               bn="আমি সুজয় কর্মকার (Sujoy Karmakar)। যে কাজ রোজ আপনার সময় খেয়ে নিচ্ছে, সেটা সহজ করতে ওয়েবসাইট আর অ্যাপ বানাই। এমন জিনিস, যা হাতে নিলেই বোঝা যায়।"
             />
           </p>
@@ -107,8 +107,9 @@ export default function Home({ lang }: { lang: Lang }) {
             <a className="button" href="mailto:thesujoykr@gmail.com">
               <Tx en="Email me" bn="ইমেইল করুন" />
             </a>
-            <Link className="text-link" href="/about/">
-              <Tx en="About me" bn="আমার কথা" />
+            <Link className="text-link" href="/cv/">
+              <Tx en="View my CV" bn="সিভি দেখুন" />
+              <Arrow />
             </Link>
           </div>
         </div>
@@ -300,6 +301,10 @@ export default function Home({ lang }: { lang: Lang }) {
           <a className="button primary" href="mailto:thesujoykr@gmail.com">
             <Tx en="Send an email" bn="ইমেইলে জানান" />
             <Arrow />
+          </a>
+          <a className="button" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+            <WhatsApp />
+            WhatsApp
           </a>
           {PROFILES.filter((pr) => ["GitHub", "LinkedIn"].includes(pr.label)).map((pr) => (
             <a className="button" key={pr.href} href={pr.href} target="_blank" rel="noopener noreferrer">

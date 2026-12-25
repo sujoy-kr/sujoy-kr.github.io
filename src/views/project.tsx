@@ -101,7 +101,7 @@ export default function ProjectPage({ lang, slug }: { lang: Lang; slug: string }
         )}
       </div>
       <Link className="back-link" href="/projects/">
-        ← <Tx en="All projects" bn="সব প্রজেক্ট" />
+        <span aria-hidden="true">←</span> <Tx en="All projects" bn="সব প্রজেক্ট" />
       </Link>
       <header className={`detail-head ${hasArtwork ? "" : "detail-head-compact"}`}>
         <p className="eyebrow">

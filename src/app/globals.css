@@ -800,6 +800,38 @@ h3 {
   font-size: 0.85rem;
   color: var(--faint);
 }
+/* Projects outside the featured selection: names only, in columns. */
+.more-projects {
+  margin-top: clamp(56px, 8vw, 96px);
+}
+.more-projects h2 {
+  margin-bottom: 20px;
+}
+.more-projects ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  column-gap: 32px;
+}
+.more-projects a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  height: 100%;
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
+  transition: color 0.2s, border-color 0.2s;
+}
+.more-projects a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.more-projects small {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
 .empty {
   padding: 56px 0;
   text-align: center;
@@ -987,7 +1019,7 @@ h3 {
   min-height: 44px;
   align-items: center;
   gap: 12px;
-  margin: 36px 0 clamp(48px, 8vw, 96px);
+  margin: 36px 0 24px;
   font-family: var(--serif);
   font-size: clamp(1.6rem, 4vw, 2.6rem);
   border-bottom: 1px solid var(--line);
@@ -997,6 +1029,10 @@ h3 {
 .contact-email:hover {
   color: var(--accent);
   border-color: var(--accent);
+}
+.contact-actions {
+  gap: 12px;
+  margin-bottom: clamp(48px, 8vw, 96px);
 }
 .contact-details {
   display: grid;
@@ -1072,10 +1108,25 @@ h3 {
   inset: 0;
   background: linear-gradient(
     to right,
-    color-mix(in srgb, var(--bg) 88%, transparent) 0%,
-    color-mix(in srgb, var(--bg) 55%, transparent) 55%,
+    color-mix(in srgb, var(--bg) 94%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 88%, transparent) 48%,
+    color-mix(in srgb, var(--bg) 58%, transparent) 72%,
     color-mix(in srgb, var(--bg) 25%, transparent) 100%
   );
+}
+/* Behind the text the artwork is also out of focus, so words in a screenshot don't compete with the title. */
+.detail-backdrop:not(.detail-backdrop-gradient)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to right, #000 50%, transparent 78%);
+  mask-image: linear-gradient(to right, #000 50%, transparent 78%);
+}
+.detail-backdrop:not(.detail-backdrop-gradient)::after {
+  z-index: 2;
 }
 .detail-backdrop-design .thumbnail-overlay {
   filter: brightness(0.55);
@@ -1371,13 +1422,14 @@ h3 {
   width: 100%;
   height: auto;
 }
-.gallery-compact {
-  flex-direction: row;
+.gallery-cols,
+.gallery-pair {
+  display: flex;
   align-items: flex-start;
 }
 .gallery-col {
   display: flex;
-  flex: 1 1 0;
+  flex: none;
   flex-direction: column;
   min-width: 0;
 }
@@ -2529,6 +2581,7 @@ img::selection {
 }
 .back-link {
   display: inline-flex;
+  gap: 8px;
 }
 .filters button {
   min-height: 44px;
@@ -2541,12 +2594,11 @@ img::selection {
   /* Full-width titles sit over the artwork: veil from the top down, not left-to-right.
      The gradient variant is excluded: its ::after is the drifting blue glow, not a veil. */
   .detail-backdrop:not(.detail-backdrop-gradient)::after {
-    background: linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--bg) 82%, transparent) 0%,
-      color-mix(in srgb, var(--bg) 72%, transparent) 60%,
-      color-mix(in srgb, var(--bg) 55%, transparent) 100%
-    );
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+  }
+  .detail-backdrop:not(.detail-backdrop-gradient)::before {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 @media (max-width: 600px) {
@@ -2716,6 +2768,12 @@ img::selection {
 .local-time::before {
   content: "·";
   margin-right: 10px;
+}
+/* On narrow screens the greeting is on a line of its own, with nothing to separate it from. */
+@media (max-width: 640px) {
+  .local-time::before {
+    content: none;
+  }
 }
 
 /* Below-the-fold images: shimmer while loading, fade in when ready (set by Alive). */

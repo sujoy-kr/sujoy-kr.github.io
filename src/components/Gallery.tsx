@@ -82,10 +82,22 @@ export function Gallery({
     }),
     [ratios],
   );
-  const columns = useMemo(
-    () => ({ wide: layoutColumns(ratios, wideColumns), narrow: layoutColumns(ratios, Math.min(2, wideColumns)) }),
-    [ratios, wideColumns],
-  );
+  /** On wide screens a lone phone screenshot stands beside a desktop one at equal height; in a column it would tower over the rest. */
+  const pair = useMemo(() => {
+    const phones = p.images.flatMap((i, index) => ((i.width ?? 1440) <= 600 ? [index] : []));
+    const desktop = ratios.findIndex((ratio) => ratio > 1.2);
+    return phones.length === 1 && desktop >= 0 ? [desktop, phones[0]] : [];
+  }, [p.images, ratios]);
+  const columns = useMemo(() => {
+    const rest = ratios.flatMap((_, index) => (pair.includes(index) ? [] : [index]));
+    return {
+      wide: layoutColumns(rest.map((index) => ratios[index]), wideColumns, gap.wide).map((col) => ({
+        ...col,
+        items: col.items.map((n) => rest[n]),
+      })),
+      narrow: layoutColumns(ratios, Math.min(2, wideColumns), gap.narrow),
+    };
+  }, [ratios, pair, wideColumns, gap.wide, gap.narrow]);
   const open_ = (index: number) => {
     wanted.current = index;
     closing.current = false;
@@ -268,39 +280,48 @@ export function Gallery({
     });
   };
 
+  const tile = (index: number) => {
+    const image = p.images[index];
+    return (
+      <button
+        key={image.src}
+        className="gallery-zoom"
+        data-index={index}
+        aria-label={`Enlarge ${p.title}: ${image.caption}`}
+        onClick={() => open_(index)}
+      >
+        <Image
+          src={image.src}
+          alt={`${p.title}: ${image.caption}`}
+          width={image.width ?? 1440}
+          height={image.height ?? 1000}
+          sizes="(min-width: 720px) 275px, 50vw"
+        />
+      </button>
+    );
+  };
+
   return (
     <>
       {(["wide", "narrow"] as const).map((mode) =>
         compact ? (
-          <div
-            className={`gallery gallery-${mode} gallery-compact`}
-            key={mode}
-            style={{ gap: gap[mode] }}
-          >
-            {columns[mode].map((col) => (
-              <div className="gallery-col" style={{ gap: gap[mode] }} key={col.join("-")}>
-                {col.map((index) => {
-                  const image = p.images[index];
-                  return (
-                    <button
-                      key={image.src}
-                      className="gallery-zoom"
-                      data-index={index}
-                      aria-label={`Enlarge ${p.title}: ${image.caption}`}
-                      onClick={() => open_(index)}
-                    >
-                      <Image
-                        src={image.src}
-                        alt={`${p.title}: ${image.caption}`}
-                        width={image.width ?? 1440}
-                        height={image.height ?? 1000}
-                        sizes="(min-width: 720px) 275px, 50vw"
-                      />
-                    </button>
-                  );
-                })}
+          <div className={`gallery gallery-${mode} gallery-compact`} key={mode} style={{ gap: gap[mode] }}>
+            {mode === "wide" && pair.length > 0 && (
+              <div className="gallery-pair" style={{ gap: gap.wide }}>
+                {pair.map((index) => (
+                  <div key={index} style={{ flex: `${ratios[index]} 1 0`, minWidth: 0 }}>
+                    {tile(index)}
+                  </div>
+                ))}
               </div>
-            ))}
+            )}
+            <div className="gallery-cols" style={{ gap: gap[mode] }}>
+              {columns[mode].map((col) => (
+                <div className="gallery-col" style={{ gap: gap[mode], width: col.width }} key={col.items.join("-")}>
+                  {col.items.map(tile)}
+                </div>
+              ))}
+            </div>
           </div>
         ) : (
           <div className={`gallery gallery-${mode}`} key={mode}>

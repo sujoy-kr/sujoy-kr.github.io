@@ -74,7 +74,7 @@ export default function DesignPage({ lang, slug }: { lang: Lang; slug: string })
         />
       </div>
       <Link className="back-link" href="/design/">
-        ← <Tx en="All designs" bn="সব ডিজাইন" />
+        <span aria-hidden="true">←</span> <Tx en="All designs" bn="সব ডিজাইন" />
       </Link>
       <header className="detail-head detail-head-compact">
         <p className="eyebrow">

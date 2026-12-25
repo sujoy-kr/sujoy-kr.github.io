@@ -15,6 +15,14 @@ export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
     </svg>
   );
 }
+/** From the brand sprite (named here directly: importing brand-icons would ship every logo to the browser), in the colour of the text around it. */
+export function WhatsApp() {
+  return (
+    <svg width="17" height="17" fill="currentColor" aria-hidden="true">
+      <use href="/brand-icons.svg#WhatsApp" />
+    </svg>
+  );
+}
 export function Github({ size = 16 }: { size?: number }) {
   return (
     <svg

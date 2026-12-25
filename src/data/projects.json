@@ -323,7 +323,7 @@
       "Article, event and member administration",
       "Separate public and editorial applications with shared API integration"
     ],
-    "featured": false,
+    "featured": true,
     "client": false,
     "github": null,
     "imageAlt": "lovebird association website with events, gallery and committee pages",
@@ -360,7 +360,7 @@
       "Project case studies, a category filter and research papers with copyable BibTeX",
       "A separate colour for each section, light and dark themes and animated waveforms"
     ],
-    "featured": false,
+    "featured": true,
     "client": true,
     "github": null,
     "imageAlt": "AI engineer portfolio with a black and gold homepage beside teal, purple and red inner pages",
@@ -497,7 +497,7 @@
       "On the same 60 held-out records, the minimal workflow detected 35 of 37 CKD cases and the full workflow detected 37 of 37",
       "Offline results explorer shows how changing the score threshold affects precision, recall, and missed cases"
     ],
-    "featured": true,
+    "featured": false,
     "client": false,
     "github": "https://github.com/sujoy-kr/Chronic-Kidney-Disease-Classification",
     "imageAlt": "results explorer showing recall, precision and a confusion matrix",
@@ -587,7 +587,7 @@
       "JUnit 5: parameterized, negative, boundary-value and customer↔shop integration tests",
       "Package-separated vehicles, users and inventory behind a CardLayout Swing UI"
     ],
-    "featured": true,
+    "featured": false,
     "client": false,
     "github": "https://github.com/sujoy-kr/Car-shop-management-system-GUI",
     "imageAlt": "desktop admin dashboard with car entry form, inventory and available cars list",
@@ -1007,7 +1007,7 @@
       "socket.io collaborative editing with JWT verified on every WebSocket message",
       "Prometheus metrics (prom-client) with Grafana dashboards; Sharp image processing"
     ],
-    "featured": false,
+    "featured": true,
     "client": false,
     "github": "https://github.com/sujoy-kr/photo-editor-backend",
     "imageAlt": "one photo flipped, in grayscale and in sepia, beside the socket.io transform handler",

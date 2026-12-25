@@ -1,18 +1,19 @@
 import { GradientBackdrop } from "@/components/GradientBackdrop";
 import type { Metadata } from "next";
-import { Arrow } from "@/components/Icons";
+import { Arrow, WhatsApp } from "@/components/Icons";
 import { BrandBadge } from "@/components/BrandBadge";
 import { DirectionalCard } from "@/components/DirectionalCard";
+import { CopyEmail } from "@/components/CopyEmail";
 import { Headline } from "@/components/Headline";
 import { Tx } from "@/components/Tx";
 import { JsonLd } from "@/components/JsonLd";
 import type { Lang } from "@/lib/locale";
-import { NAME, PROFILES, SITE_URL, breadcrumbs, pageMetadata, pageUrl } from "@/lib/seo";
+import { NAME, PROFILES, SITE_URL, WHATSAPP, breadcrumbs, pageMetadata, pageUrl } from "@/lib/seo";
 
 export const metadata = (lang: Lang): Metadata => pageMetadata({
   lang,
   title: lang === "bn" ? "যোগাযোগ" : "Contact",
-  description: lang === "bn" ? "ওয়েবসাইট, অ্যাপ বা চাকরির ব্যাপারে সুজয় কর্মকারের সঙ্গে যোগাযোগ করুন ইমেইল, GitHub বা LinkedIn-এ।" : `Get in touch with ${NAME} about a website, application or engineering role. Email, GitHub and LinkedIn.`,
+  description: lang === "bn" ? "ওয়েবসাইট, অ্যাপ বা চাকরির ব্যাপারে সুজয় কর্মকারের সঙ্গে যোগাযোগ করুন ইমেইল, WhatsApp বা LinkedIn-এ।" : `Get in touch with ${NAME} about a website, application or engineering role. Email, WhatsApp and LinkedIn.`,
   path: "/contact/",
   keywords: ["contact Sujoy Karmakar", "hire Sujoy Karmakar"],
 });
@@ -49,6 +50,13 @@ export default function Contact({ lang }: { lang: Lang }) {
       <a className="contact-email" href="mailto:thesujoykr@gmail.com">
         thesujoykr@gmail.com <Arrow diagonal />
       </a>
+      <div className="actions contact-actions">
+        <CopyEmail />
+        <a className="button" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+          <WhatsApp />
+          <Tx en="Message on WhatsApp" bn="হোয়াটসঅ্যাপে লিখুন" />
+        </a>
+      </div>
       <div className="contact-details">
         <div>
           <h2>

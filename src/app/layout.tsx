@@ -131,6 +131,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="footer-bottom">
               <span title="Psst… try the Konami code, or type “hire”.">© {new Date().getFullYear()} Sujoy Karmakar</span>
               <div>
+                <Link href="/cv/">
+                  <Tx en="CV" bn="সিভি" />
+                </Link>
                 {PROFILES.filter(({ label }) => label === "GitHub" || label === "LinkedIn")
                   .map(({ label, href }) => (
                     <a key={label} href={href} target="_blank" rel="me noopener noreferrer">

@@ -194,12 +194,13 @@ test("the featured projects keep their order in the collection", () => {
       "nextset",
       "safoyana",
       "talentrack-ai-powered-recruitment-platform",
+      "lab",
+      "client-portfolio",
       "reclaim",
       "notepad-ai",
-      "chronic-kidney-disease-classification",
-      "car-shop-management-system",
       "microservice-ecommerce",
       "p2p-file-stream",
+      "photo-editor-backend",
     ],
   );
 });
