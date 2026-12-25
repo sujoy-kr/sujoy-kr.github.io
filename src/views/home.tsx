@@ -135,7 +135,7 @@ export default function Home({ lang }: { lang: Lang }) {
           <h2>
             <Tx en="Selected work" bn="যে কাজগুলো আগে দেখাতে চাই" />
           </h2>
-          <Link className="text-link" href="/projects/">
+          <Link className="text-link" href="/projects/?all">
             <Tx en={`All ${projects.length} projects`} bn={`সব ${bnNum(projects.length)}টি প্রজেক্ট`} />
             <Arrow />
           </Link>

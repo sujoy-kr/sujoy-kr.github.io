@@ -6,12 +6,8 @@ import { bnNum, groupLabels } from "@/data/labels";
 import { useGlide } from "@/lib/glide";
 import { useLang } from "@/lib/lang";
 import { EASE, reduced } from "@/lib/motion";
-import Link from "./Link";
 import { ProjectCard } from "./ProjectCard";
 import { Tx } from "./Tx";
-
-/** The page opens on these; the rest are listed below them by name, so every project stays linked. */
-const others = projects.filter((p) => !p.featured);
 
 const cardsOf = (list: HTMLElement | null) => [...(list?.querySelectorAll<HTMLElement>("[data-slug]") ?? [])];
 const near = (box: DOMRect) => box.bottom > -100 && box.top < innerHeight + 100;
@@ -68,15 +64,20 @@ function rearrange(list: HTMLElement, before: Map<string, { card: HTMLElement; b
   }
 }
 
-/** Reports `?tech=` from the address. On its own so that the project list itself stays in the static HTML. */
-function TechParam({ onChange }: { onChange: (tech: string | null) => void }) {
-  const tech = findTechnology(useSearchParams().get("tech") ?? "") ?? null;
-  useLayoutEffect(() => onChange(tech), [tech, onChange]);
+/** Reports `?tech=` and `?all` from the address. On its own so that the project list itself stays in the static HTML. */
+function AddressParams({ onTech, onAll }: { onTech: (tech: string | null) => void; onAll: (all: boolean) => void }) {
+  const params = useSearchParams();
+  const tech = findTechnology(params.get("tech") ?? "") ?? null;
+  const all = params.has("all");
+  useLayoutEffect(() => onTech(tech), [tech, onTech]);
+  useLayoutEffect(() => onAll(all), [all, onAll]);
   return null;
 }
 
 export function ProjectExplorer() {
   const lang = useLang();
+  /** The address asks for every project (the home page's "All projects" link). */
+  const [all, setAll] = useState(false);
   /** The category the visitor picked. Until then: the featured projects, or everything once they search. */
   const [picked, setGroup] = useState<string | null>(null);
   const [query, setQuery] = useState("");
@@ -86,7 +87,7 @@ export function ProjectExplorer() {
   // Card positions just before a change; empty on first paint, which has its own entrance.
   const before = useRef<Map<string, { card: HTMLElement; box: DOMRect }> | null>(null);
   const searching = query.trim() !== "" || tech !== null;
-  const group = picked ?? (searching ? "All work" : "Featured");
+  const group = picked ?? (searching || all ? "All work" : "Featured");
   const shown = projects.filter(
     (p) =>
       (group === "All work" ||
@@ -101,7 +102,7 @@ export function ProjectExplorer() {
       ? null
       : new Map(cardsOf(list.current).map((card) => [card.dataset.slug!, { card, box: card.getBoundingClientRect() }]));
   };
-  /** The filter lives in the address, so removing it there is enough: TechParam reports the change. */
+  /** The filter lives in the address, so removing it there is enough: AddressParams reports the change. */
   const clearTech = () => window.history.replaceState(null, "", location.pathname);
   useGlide(filters, '[aria-pressed="true"]', `${group} ${lang}`);
   const selection = shown.map((p) => p.slug).join();
@@ -112,7 +113,7 @@ export function ProjectExplorer() {
   return (
     <>
       <Suspense>
-        <TechParam onChange={setTech} />
+        <AddressParams onTech={setTech} onAll={setAll} />
       </Suspense>
       <div className="explorer-tools">
         <div className="filters" role="group" aria-label="Filter projects" ref={filters}>
@@ -121,7 +122,7 @@ export function ProjectExplorer() {
             <button key={g} aria-pressed={group === g} onClick={() => {
                 if (g === group) return;
                 remember();
-                setGroup(g === "Featured" && !searching ? null : g);
+                setGroup(g === "Featured" && !searching && !all ? null : g);
               }}>
               <Tx en={g} bn={groupLabels[g]} />
             </button>
@@ -170,25 +171,6 @@ export function ProjectExplorer() {
               <ProjectCard key={p.slug} project={p} />
             ))}
           </div>
-          {group === "Featured" && !searching && (
-            <div className="more-projects">
-              <h2>
-                <Tx en="More projects" bn="আরও প্রজেক্ট" />
-              </h2>
-              <ul>
-                {others.map((p) => (
-                  <li key={p.slug}>
-                    <Link href={`/projects/${p.slug}/`}>
-                      <span>{p.title}</span>
-                      <small>
-                        <Tx en={p.group} bn={groupLabels[p.group] ?? p.group} />
-                      </small>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </section>
       ) : (
         <div className="empty">

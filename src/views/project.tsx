@@ -7,6 +7,7 @@ import projectSeo from "@/data/project-seo.json";
 import { Gallery } from "@/components/Gallery";
 import { Arrow } from "@/components/Icons";
 import { Tech } from "@/components/Tech";
+import { ScrollHint } from "@/components/ScrollHint";
 import { Tx } from "@/components/Tx";
 import { groupLabels } from "@/data/labels";
 import { ReclaimReadme } from "@/components/ReclaimReadme";
@@ -56,6 +57,7 @@ export default function ProjectPage({ lang, slug }: { lang: Lang; slug: string }
   const hasArtwork = !p.thumbnail.endsWith(".svg");
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
   return (
+    <>
     <main id="main" className="wrap page detail">
       <JsonLd
         data={[
@@ -189,5 +191,7 @@ export default function ProjectPage({ lang, slug }: { lang: Lang; slug: string }
         </Link>
       </nav>
     </main>
+    <ScrollHint key={p.slug} />
+    </>
   );
 }
