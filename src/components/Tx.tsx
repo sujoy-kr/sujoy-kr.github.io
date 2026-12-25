@@ -1,18 +1,10 @@
-import type { ReactNode } from "react";
+"use client";
 
-/**
- * Renders both languages into the static HTML. CSS (globals.css) shows the one
- * matching <html lang>, so switching language never needs a re-render or reload.
- */
+import type { ReactNode } from "react";
+import { useLang } from "@/lib/lang";
+
+/** Renders the text in the language of the page; each language has its own address (see lib/locale.ts). */
 export function Tx({ en, bn }: { en: ReactNode; bn: ReactNode }) {
-  return (
-    <>
-      <span lang="en" data-l="en">
-        {en}
-      </span>
-      <span lang="bn" data-l="bn">
-        {bn}
-      </span>
-    </>
-  );
+  const lang = useLang();
+  return <span data-l={lang}>{lang === "bn" ? bn : en}</span>;
 }

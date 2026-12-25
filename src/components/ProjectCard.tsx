@@ -1,5 +1,5 @@
-import Link from "next/link";
-import Image from "next/image";
+import Link from "./Link";
+import { Thumb } from "./Thumb";
 import type { Project } from "@/data/projects";
 import { groupLabels, repoLabels } from "@/data/labels";
 import { Arrow, Github } from "./Icons";
@@ -15,7 +15,7 @@ export function ProjectCard({ project: p }: { project: Project }) {
           className="card-image"
           aria-label={p.title}
         >
-          <Image
+          <Thumb
             className="thumbnail-dim"
             src={p.thumbnail}
             alt={`${p.title} — ${p.imageAlt}`}

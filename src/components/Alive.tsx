@@ -8,7 +8,7 @@ const TILT = ".card";
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 /** A single project or design page. */
-const DETAIL = /^\/(projects|design)\/[^/]+\/$/;
+const DETAIL = /^(?:\/bn)?\/(projects|design)\/[^/]+\/$/;
 /** What rises into place, piece by piece, on a project or design page. */
 const RISERS = [
   ".detail-links > *",
@@ -203,6 +203,7 @@ export function Alive() {
       const source = link.closest<HTMLElement>(".card, .next-project a");
       let page: HTMLElement | null = null;
       places.set(location.pathname, window.scrollY);
+      const cover = source?.querySelector<HTMLImageElement>(".card-image img")?.currentSrc;
       source?.removeAttribute("data-tilt");
       source?.setAttribute("data-open-from", "");
       travel(
@@ -215,7 +216,10 @@ export function Alive() {
           page.setAttribute("data-built", ""); // stays: removing it would restart the entrance animations
           if (!url.hash) instantly(0);
           stopRising.current = raise(page, true);
-          await decoded(page.querySelector<HTMLImageElement>(".detail-backdrop-img"));
+          const backdrop = page.querySelector<HTMLImageElement>(".detail-backdrop-img");
+          // The page needs a larger copy of the cover; show the card's, already loaded, until that one arrives.
+          if (backdrop && cover) backdrop.style.background = `url("${cover}") center top / cover`;
+          await decoded(backdrop);
         },
         () => {
           source?.removeAttribute("data-open-from");
@@ -244,6 +248,7 @@ export function Alive() {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element).closest<HTMLAnchorElement>("a[href]");
       if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+      if (a.hasAttribute("hreflang")) return; // LanguageSwitch has its own transition
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin || !url.pathname.endsWith("/") || url.pathname === location.pathname) return;
       if (still() && !a.matches(".back-link")) {

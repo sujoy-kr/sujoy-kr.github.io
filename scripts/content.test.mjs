@@ -55,6 +55,13 @@ test("curated collection includes 44 projects and 16 client works", () => {
     ["nextset", "hood-up-cse489"],
   );
 });
+test("every project has its own search title and description", () => {
+  const seo = JSON.parse(readFileSync(path.join(root, "src/data/project-seo.json"), "utf8"));
+  assert.deepEqual(new Set(Object.keys(seo)), new Set(projects.map((p) => p.slug)));
+  const descriptions = Object.values(seo).map((s) => s.description);
+  assert.equal(new Set(descriptions).size, descriptions.length);
+  for (const [slug, s] of Object.entries(seo)) assert.ok(s.description.length <= 158, `${slug}: ${s.description.length}`);
+});
 test("unique routes have substantive overview and implementation sections", () => {
   assert.equal(new Set(projects.map((p) => p.slug)).size, projects.length);
   assert.equal(new Set(projects.map((p) => p.order)).size, projects.length);

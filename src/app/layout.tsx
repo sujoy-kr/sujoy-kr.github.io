@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Newsreader, Noto_Sans_Bengali } from "next/font/google";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Alive } from "@/components/Alive";
 import { EasterEggs } from "@/components/EasterEggs";
+import { Html } from "@/components/Html";
 import { Header } from "@/components/Header";
 import { Arrow } from "@/components/Icons";
 import { Tx } from "@/components/Tx";
@@ -83,16 +84,12 @@ export const viewport: Viewport = {
   ],
 };
 
-const init = `(function(){var d=document.documentElement,t,l;try{t=localStorage.getItem("portfolio-theme");l=localStorage.getItem("portfolio-lang")}catch(e){}d.dataset.theme=t==="light"||t==="dark"?t:window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var m=/[?&]theme=(light|dark)/.exec(location.search);if(m)d.dataset.theme=m[1];var q=/[?&]lang=(bn|en)/.exec(location.search);if(q)l=q[1];d.lang=l==="bn"?"bn":"en"})()`;
+/** Sets the theme before first paint, and forwards old ?lang=bn links to the Bangla page. */
+const init = `(function(){var d=document.documentElement,p=location.pathname,t;try{t=localStorage.getItem("portfolio-theme")}catch(e){}d.dataset.theme=t==="light"||t==="dark"?t:window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var m=/[?&]theme=(light|dark)/.exec(location.search);if(m)d.dataset.theme=m[1];if(/[?&]lang=bn/.test(location.search)&&!/^\\/bn(\\/|$)/.test(p))location.replace("/bn"+p)})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      data-scroll-behavior="smooth"
-      className={`${sans.variable} ${serif.variable} ${bangla.variable}`}
-    >
+    <Html className={`${sans.variable} ${serif.variable} ${bangla.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: init }} />
         <JsonLd
@@ -145,6 +142,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </footer>
       </body>
-    </html>
+    </Html>
   );
 }

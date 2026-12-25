@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { langOf, localPath } from "@/lib/locale";
 import { snap } from "@/lib/snap";
 import { Tx } from "./Tx";
 
@@ -129,7 +130,7 @@ export function EasterEggs() {
         typed = "";
         confetti(120);
         say("Great taste. Taking you to the contact page…", "দারুণ পছন্দ! যোগাযোগের পেজে নিয়ে যাচ্ছি…");
-        setTimeout(() => router.push("/contact/"), 1400);
+        setTimeout(() => router.push(localPath("/contact/", langOf(location.pathname))), 1400);
       } else if (typed.endsWith(WORDS.disco)) {
         typed = "";
         disco();

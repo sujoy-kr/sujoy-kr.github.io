@@ -1,29 +1,18 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
+import { langOf, type Lang } from "./locale";
 
-export type Lang = "en" | "bn";
-export const LANG_KEY = "portfolio-lang";
-const EVENT = "portfolio-lang-change";
+const never = () => () => {};
 
-function subscribe(notify: () => void) {
-  window.addEventListener(EVENT, notify);
-  return () => window.removeEventListener(EVENT, notify);
-}
-const getSnapshot = (): Lang =>
-  document.documentElement.lang === "bn" ? "bn" : "en";
-const getServerSnapshot = (): Lang => "en";
-
+/** The language of the current page, which its address decides. */
 export function useLang(): Lang {
-  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-}
-
-export function setLang(lang: Lang) {
-  document.documentElement.lang = lang;
-  try {
-    localStorage.setItem(LANG_KEY, lang);
-  } catch {
-    /* The switch still works without persistence. */
-  }
-  window.dispatchEvent(new Event(EVENT));
+  const lang = langOf(usePathname());
+  return useSyncExternalStore(
+    never,
+    () => lang,
+    // 404.html is one English file served at every unknown address, so it must also hydrate as English.
+    () => (typeof document !== "undefined" && document.querySelector("[data-not-found]") ? "en" : lang),
+  );
 }

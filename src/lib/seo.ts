@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { localPath, type Lang } from "./locale";
 
 /** Resolved at build time in next.config.ts (env override, GitHub Pages owner, or Cloudflare default). */
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://sujoykr.pages.dev"
 ).replace(/\/$/, "");
 export const NAME = "Sujoy Karmakar";
+export const NAMES: Record<Lang, string> = { en: NAME, bn: "সুজয় কর্মকার" };
 export const JOB_TITLE = "Full-stack developer";
 export const EMAIL = "thesujoykr@gmail.com";
 export const PROFILES = [
@@ -26,6 +28,8 @@ export const PORTRAIT = {
 export const PORTRAIT_SQUARE = "/images/profile/portrait-square.webp";
 
 export const abs = (path: string) => `${SITE_URL}${path}`;
+/** Absolute address of a page in `lang`; `path` is the English one. */
+export const pageUrl = (path: string, lang: Lang) => abs(localPath(path, lang));
 
 type Img = { src: string; width: number; height: number; alt?: string };
 
@@ -34,13 +38,18 @@ export function trimDescription(text: string, max = 158): string {
   const clean = text.replace(/\s+/g, " ").trim();
   if (clean.length <= max) return clean;
   const cut = clean.slice(0, max);
-  const sentence = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+  const sentence = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("। "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
   if (sentence >= 80) return cut.slice(0, sentence + 1);
   return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:.\-—]+$/, "")}…`;
 }
 
-/** Canonical, Open Graph and Twitter metadata for one page. */
+/** Longest title that search results usually show whole. */
+const MAX_TITLE = 62;
+
+/** Title, canonical, language alternates, Open Graph and Twitter metadata for one page. `path` is the English one. */
 export function pageMetadata(o: {
+  lang: Lang;
+  /** The name is added when there is room for it. */
   title: string;
   description: string;
   path: string;
@@ -50,27 +59,34 @@ export function pageMetadata(o: {
 }): Metadata {
   const image: Img = o.image ?? PORTRAIT;
   const description = trimDescription(o.description);
+  const name = NAMES[o.lang];
+  const named = `${o.title} — ${name}`;
+  const title = o.title.includes(name) || named.length > MAX_TITLE ? o.title : named;
+  const url = localPath(o.path, o.lang);
   const images = [
-    { url: image.src, width: image.width, height: image.height, alt: image.alt ?? `${o.title} — ${NAME}` },
+    { url: image.src, width: image.width, height: image.height, alt: image.alt ?? named },
   ];
   return {
-    title: o.title,
+    title: { absolute: title },
     description,
     keywords: o.keywords,
-    alternates: { canonical: o.path },
+    alternates: {
+      canonical: url,
+      languages: { en: o.path, bn: localPath(o.path, "bn"), "x-default": o.path },
+    },
     openGraph: {
-      title: `${o.title} — ${NAME}`,
+      title,
       description,
-      url: o.path,
+      url,
       siteName: NAME,
-      locale: "en_US",
-      alternateLocale: ["bn_BD"],
+      locale: o.lang === "bn" ? "bn_BD" : "en_US",
+      alternateLocale: [o.lang === "bn" ? "en_US" : "bn_BD"],
       type: o.type ?? "website",
       images,
     },
     twitter: {
       card: "summary_large_image",
-      title: `${o.title} — ${NAME}`,
+      title,
       description,
       images: images.map((i) => i.url),
     },
@@ -84,7 +100,7 @@ export const person = {
   name: NAME,
   givenName: "Sujoy",
   familyName: "Karmakar",
-  alternateName: ["Sujoy Kr", "sujoy-kr"],
+  alternateName: ["Sujoy Kr", "sujoy-kr", NAMES.bn],
   jobTitle: JOB_TITLE,
   description:
     "Sujoy Karmakar is a full-stack developer from Bangladesh building websites, web applications, Android apps and backend systems.",
@@ -110,14 +126,18 @@ export const person = {
   sameAs: SAME_AS,
 };
 
-export function breadcrumbs(items: { name: string; path: string }[]) {
+const HOME: Record<Lang, string> = { en: "Home", bn: "হোম" };
+
+/** The trail below the home page, which is added here. */
+export function breadcrumbs(lang: Lang, trail: { name: string; path: string }[]) {
+  const items = [{ name: HOME[lang], path: "/" }, ...trail];
   return {
     "@type": "BreadcrumbList",
     itemListElement: items.map((it, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: it.name,
-      item: abs(it.path),
+      item: pageUrl(it.path, lang),
     })),
   };
 }

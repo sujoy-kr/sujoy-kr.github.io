@@ -1,5 +1,5 @@
-import Link from "next/link";
-import Image from "next/image";
+import Link from "./Link";
+import { Thumb } from "./Thumb";
 import { designBn, type Design } from "@/data/designs";
 import { categoryLabels } from "@/data/labels";
 import { Tx } from "./Tx";
@@ -9,7 +9,7 @@ export function DesignCard({ design: d }: { design: Design }) {
   return (
     <DirectionalCard>
       <Link href={`/design/${d.slug}/`} className="card-image" aria-label={d.title}>
-        <Image
+        <Thumb
           className="thumbnail-dim"
           src={d.thumbnail.src}
           alt={`${d.title} — design preview`}

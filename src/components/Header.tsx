@@ -1,15 +1,17 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "./Link";
 import { usePathname } from "next/navigation";
 import { Tx } from "./Tx";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { ThemeToggle } from "./ThemeToggle";
 import { useGlide } from "@/lib/glide";
+import { basePath } from "@/lib/locale";
 
 const links = [
   { href: "/projects/", en: "Work", bn: "কাজ" },
   { href: "/design/", en: "Design", bn: "ডিজাইন" },
+  { href: "/services/", en: "Services", bn: "সেবা" },
   { href: "/about/", en: "About", bn: "আমার কথা" },
   { href: "/contact/", en: "Contact", bn: "যোগাযোগ" },
 ];
@@ -82,7 +84,7 @@ export function Header() {
               href={l.href}
               onClick={() => setMenu(false)}
               aria-current={
-                pathname.startsWith(l.href.replace(/\/$/, ""))
+                basePath(pathname).startsWith(l.href.replace(/\/$/, ""))
                   ? "page"
                   : undefined
               }

@@ -9,10 +9,15 @@ const lines = (parts: ReactNode[]) =>
     </span>
   ));
 
-/** Page heading whose lines rise in one after another. */
-export function Headline({ en, bn }: { en: ReactNode[]; bn: ReactNode[] }) {
+/** Page heading whose lines rise in one after another, optionally with a small line that names the subject. */
+export function Headline({ en, bn, topic }: { en: ReactNode[]; bn: ReactNode[]; topic?: { en: string; bn: string } }) {
   return (
     <h1 className="headline">
+      {topic && (
+        <span className="headline-topic">
+          <Tx en={topic.en} bn={topic.bn} />{" "}
+        </span>
+      )}
       <Tx en={lines(en)} bn={lines(bn)} />
     </h1>
   );

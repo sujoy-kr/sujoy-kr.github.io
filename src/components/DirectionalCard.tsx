@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "./Link";
 import { createElement, type AnchorHTMLAttributes, type PointerEvent, type ReactNode } from "react";
 
 /** Per-card fill state: the lit circle (x, y, r) eases toward its target (tx, ty, tr). */

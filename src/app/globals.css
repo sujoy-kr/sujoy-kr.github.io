@@ -33,12 +33,6 @@
   --serif: var(--font-bangla), "Noto Serif Bengali", "Nirmala UI", sans-serif;
 }
 
-/* Language: both translations are in the HTML; show the active one. */
-html[lang="bn"] [data-l="en"],
-html:not([lang="bn"]) [data-l="bn"] {
-  display: none;
-}
-
 * {
   box-sizing: border-box;
 }
@@ -344,7 +338,10 @@ h3 {
   border-radius: 12px;
   box-shadow: var(--shadow);
 }
-.lang-menu button {
+.lang-menu[hidden] {
+  display: none;
+}
+.lang-menu a {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -356,10 +353,10 @@ h3 {
   text-align: left;
   font-size: 0.93rem;
 }
-.lang-menu button:hover {
+.lang-menu a:hover {
   background: color-mix(in srgb, var(--ink) 6%, transparent);
 }
-.lang-menu button[aria-selected="true"] {
+.lang-menu a[aria-current] {
   color: var(--accent);
 }
 
@@ -452,6 +449,17 @@ h3 {
     font-size: min(8.6vw, 2.6rem);
   }
 }
+/* The plain-words part of a heading, small above the expressive lines. */
+.headline-topic {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-family: var(--sans);
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.5;
+  color: var(--accent);
+}
 .hero-lead {
   color: var(--muted);
   font-size: 1.1rem;
@@ -483,8 +491,12 @@ h3 {
   border-top: 1px solid var(--line);
   padding-top: 22px;
 }
+.services h2,
 .services h3 {
   margin-bottom: 10px;
+}
+.service-actions {
+  margin-top: 32px;
 }
 .services p {
   color: var(--muted);
@@ -1641,7 +1653,7 @@ h3 {
   .lang-menu {
     z-index: 1;
   }
-  .lang-menu button,
+  .lang-menu a,
   .filters button,
   .card-repo,
   .text-link,
@@ -1708,7 +1720,7 @@ h3 {
   .lang-button span {
     display: none;
   }
-  .lang-menu button span {
+  .lang-menu a span {
     display: inline;
   }
   .section-head {
@@ -2043,7 +2055,7 @@ main {
 .wrap.page > * {
   animation: rise-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
-/* Page headings rise in line by line, once: not after a language switch, nor when returning to a list. */
+/* Page headings rise in line by line, once: not after a language switch (see data-still), nor when returning to a list. */
 .line {
   display: block;
 }
@@ -2067,7 +2079,6 @@ main {
   .headline .line:nth-child(3) {
     animation-delay: 0.24s;
   }
-  .headline[data-still] .line,
   main[data-returned] .line {
     animation: none;
   }
@@ -2797,6 +2808,13 @@ main.detail[data-built],
     opacity: 1;
     animation: none;
   }
+}
+/* Changing the language opens the same page again, so nothing on it makes a new entrance. */
+main[data-still],
+main[data-still] > :not(.reveal),
+main[data-still] .hero-copy > *,
+main[data-still] .line {
+  animation: none !important;
 }
 /* Changing the language: a slower, softer fade than between pages. */
 :root[data-vt="lang"]::view-transition-old(root),

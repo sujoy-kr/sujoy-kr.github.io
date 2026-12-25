@@ -8,7 +8,7 @@
     "start": "serve out --listen tcp://127.0.0.1:3000",
     "typecheck": "tsc --noEmit",
     "test": "node --test scripts/content.test.mjs",
-    "images": "node scripts/sync-images.mjs",
+    "images": "node scripts/sync-images.mjs && node scripts/size-images.mjs",
     "predev": "npm run images",
     "prebuild": "npm run images",
     "pretest": "npm run images"
@@ -25,6 +25,7 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "serve": "14.2.8",
+    "sharp": "^0.35.6",
     "typescript": "7.0.2"
   },
   "engines": {

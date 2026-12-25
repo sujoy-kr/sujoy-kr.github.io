@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
+import NextLink from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { FlagBD, FlagUK } from "./Flags";
-import { setLang, useLang, type Lang } from "@/lib/lang";
+import { useLang } from "@/lib/lang";
+import { basePath, localPath, type Lang } from "@/lib/locale";
 import { reduced } from "@/lib/motion";
 
 const options: { code: Lang; label: string; Flag: typeof FlagUK }[] = [
@@ -11,25 +13,13 @@ const options: { code: Lang; label: string; Flag: typeof FlagUK }[] = [
   { code: "bn", label: "বাংলা", Flag: FlagBD },
 ];
 
-/** Swaps every text on the page in one soft cross-fade. */
-function fadeTo(change: () => void) {
-  // The other language's heading appears for the first time now; it should fade with the rest, not rise again.
-  document.querySelector("h1")?.setAttribute("data-still", "");
-  if (!document.startViewTransition || reduced()) return change();
-  const root = document.documentElement;
-  root.dataset.vt = "lang";
-  const transition = document.startViewTransition(() => flushSync(change));
-  const done = () => {
-    if (root.dataset.vt === "lang") delete root.dataset.vt;
-  };
-  transition.ready.catch(() => {}); // skipped, e.g. in a hidden tab: the text has changed all the same
-  transition.finished.then(done, done);
-}
-
 export function LanguageSwitch() {
   const lang = useLang();
+  const router = useRouter();
+  const path = basePath(usePathname());
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const settle = useRef<(() => void) | null>(null);
   const current = options.find((o) => o.code === lang) ?? options[0];
 
   useEffect(() => {
@@ -46,13 +36,48 @@ export function LanguageSwitch() {
     };
   }, [open]);
 
+  // The page in the other language has rendered.
+  useLayoutEffect(() => {
+    if (!settle.current) return;
+    const main = document.querySelector("main");
+    main?.setAttribute("data-still", "");
+    main?.setAttribute("data-built", ""); // tells Alive to leave a detail page as it is
+    settle.current();
+    settle.current = null;
+  }, [lang]);
+
+  /** Opens the same page in the other language, at the same place, in one soft cross-fade. */
+  const change = (href: string) => {
+    const go = () => router.push(href, { scroll: false });
+    settle.current = () => {};
+    if (!document.startViewTransition || reduced()) return go();
+    const html = document.documentElement;
+    html.dataset.vt = "lang";
+    const transition = document.startViewTransition(
+      () =>
+        new Promise<void>((resolve) => {
+          const timer = setTimeout(resolve, 1200); // a slow page must not freeze the screen
+          settle.current = () => {
+            clearTimeout(timer);
+            resolve();
+          };
+          go();
+        }),
+    );
+    const done = () => {
+      if (html.dataset.vt === "lang") delete html.dataset.vt;
+    };
+    transition.ready.catch(() => {}); // skipped, e.g. in a hidden tab: the page has changed all the same
+    transition.finished.then(done, done);
+  };
+
   return (
     <div className="lang" ref={root}>
       <button
         type="button"
         className="lang-button"
-        aria-haspopup="listbox"
         aria-expanded={open}
+        aria-controls="lang-menu"
         aria-label={lang === "bn" ? "ভাষা পরিবর্তন করুন" : "Change language"}
         onClick={() => setOpen((v) => !v)}
       >
@@ -62,30 +87,30 @@ export function LanguageSwitch() {
           <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
-      {open && (
-        <ul className="lang-menu" role="listbox" aria-label="Language">
-          {options.map(({ code, label, Flag }) => (
-            <li key={code} role="presentation">
-              <button
-                type="button"
-                role="option"
-                aria-selected={code === lang}
+      <ul className="lang-menu" id="lang-menu" hidden={!open}>
+        {options.map(({ code, label, Flag }) => {
+          const href = localPath(path, code);
+          return (
+            <li key={code}>
+              <NextLink
+                href={href}
+                hrefLang={code}
                 lang={code}
-                onClick={() => {
-                  if (code === lang) return setOpen(false);
-                  fadeTo(() => {
-                    setLang(code);
-                    setOpen(false);
-                  });
+                aria-current={code === lang || undefined}
+                onClick={(e: MouseEvent) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
+                  setOpen(false);
+                  if (code !== lang) change(href);
                 }}
               >
                 <Flag />
                 <span>{label}</span>
-              </button>
+              </NextLink>
             </li>
-          ))}
-        </ul>
-      )}
+          );
+        })}
+      </ul>
     </div>
   );
 }
