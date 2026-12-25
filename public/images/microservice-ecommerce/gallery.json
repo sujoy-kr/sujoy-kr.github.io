@@ -1,9 +1,12 @@
 {
   "thumbnail": {
-    "source": "Original portfolio illustration based on the documented project",
-    "caption": "Order and notification service diagram",
-    "width": 1200,
-    "height": 800
+    "source": "portfolio-nextjs/scripts/build-code-covers.mjs",
+    "caption": "Microservice Ecommerce · code and data from the repository",
+    "kind": "artistic-composition",
+    "width": 2400,
+    "height": 1600,
+    "overlay": 0,
+    "overlayBaked": false
   },
   "images": {}
 }

@@ -42,10 +42,9 @@ export async function generateMetadata({
     path: `/projects/${project.slug}/`,
     type: "article",
     image: {
-      // Social networks do not render SVG: those projects have a PNG twin (scripts/build-og-images.mjs).
-      ...(project.thumbnail.endsWith(".svg")
-        ? { src: `/images/og/${project.slug}.png`, width: 1200, height: 630 }
-        : { src: project.thumbnail, width: project.thumbnailWidth, height: project.thumbnailHeight }),
+      src: project.thumbnail,
+      width: project.thumbnailWidth,
+      height: project.thumbnailHeight,
       alt: `${project.title} — project by ${NAME}`,
     },
     keywords: [project.title, `${project.title} ${NAME}`, ...project.displayTechnologies],

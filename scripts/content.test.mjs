@@ -168,9 +168,8 @@ test("new image files are discovered in numeric order without editing project da
     rmSync(folder, { recursive: true, force: true });
   }
 });
-test("projects with SVG thumbnails have a PNG share image", () => {
-  for (const p of projects.filter((p) => p.thumbnail.endsWith(".svg")))
-    assert.ok(existsSync(path.join(root, "public/images/og", `${p.slug}.png`)), p.slug);
+test("no project uses an SVG thumbnail, which social networks do not render when shared", () => {
+  assert.deepEqual(projects.filter((p) => p.thumbnail.endsWith(".svg")).map((p) => p.slug), []);
 });
 test("the featured projects keep their order in the collection", () => {
   assert.deepEqual(
