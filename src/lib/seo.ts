@@ -94,6 +94,16 @@ export function pageMetadata(o: {
 }
 
 
+/** The picture search engines should show beside a page about Sujoy (the favicon is separate: src/app/icon.svg). */
+export const portraitImage = {
+  "@type": "ImageObject",
+  url: abs(PORTRAIT_SQUARE),
+  contentUrl: abs(PORTRAIT_SQUARE),
+  width: 900,
+  height: 900,
+  caption: NAME,
+};
+
 export const person = {
   "@type": "Person",
   "@id": `${SITE_URL}/#person`,

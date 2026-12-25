@@ -25,7 +25,7 @@ import { Tx } from "@/components/Tx";
 import { JsonLd } from "@/components/JsonLd";
 import { bnNum, groupLabels } from "@/data/labels";
 import type { Lang } from "@/lib/locale";
-import { NAME, NAMES, PORTRAIT, PROFILES, SITE_URL, abs, pageMetadata, pageUrl } from "@/lib/seo";
+import { NAME, NAMES, PORTRAIT, PROFILES, SITE_URL, pageMetadata, pageUrl, portraitImage } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata = (lang: Lang): Metadata =>
@@ -72,7 +72,7 @@ export default function Home({ lang }: { lang: Lang }) {
           name: `${NAME} — Full-stack Developer & Designer`,
           mainEntity: { "@id": `${SITE_URL}/#person` },
           isPartOf: { "@id": `${SITE_URL}/#website` },
-          primaryImageOfPage: abs("/images/profile/portrait.webp"),
+          primaryImageOfPage: portraitImage,
           hasPart: homeProjects.map((p) => ({
             "@type": "CreativeWork",
             name: p.title,
@@ -90,7 +90,7 @@ export default function Home({ lang }: { lang: Lang }) {
           <Headline
             topic={{ en: "Sujoy Karmakar, full-stack developer", bn: "সুজয় কর্মকার, ফুল-স্ট্যাক ডেভেলপার" }}
             en={["Good ideas.", "Thoughtful code.", <em key="em">Useful things.</em>]}
-            bn={["ভাবি মন দিয়ে।", "কোড লিখি যত্নে।", <em key="em">বানাই কাজের জিনিস।</em>]}
+            bn={["ভাবি মন দিয়ে", "কোড লিখি যত্নে", <em key="em">বানাই কাজের জিনিস</em>]}
           />
           <RoleRotator />
           <p className="hero-lead">

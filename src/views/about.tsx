@@ -10,7 +10,7 @@ import { Tx } from "@/components/Tx";
 import { education, experience, orgBn, stack } from "@/data/profile";
 import { JsonLd } from "@/components/JsonLd";
 import type { Lang } from "@/lib/locale";
-import { NAME, SITE_URL, breadcrumbs, pageMetadata, pageUrl } from "@/lib/seo";
+import { NAME, SITE_URL, breadcrumbs, pageMetadata, pageUrl, portraitImage } from "@/lib/seo";
 
 export const metadata = (lang: Lang): Metadata => pageMetadata({
   lang,
@@ -35,6 +35,7 @@ export default function About({ lang }: { lang: Lang }) {
             name: `About ${NAME}`,
             mainEntity: { "@id": `${SITE_URL}/#person` },
             isPartOf: { "@id": `${SITE_URL}/#website` },
+            primaryImageOfPage: portraitImage,
           },
           breadcrumbs(lang, [
             { name: lang === "bn" ? "আমার কথা" : "About", path: "/about/" },
