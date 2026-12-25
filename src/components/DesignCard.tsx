@@ -10,6 +10,7 @@ export function DesignCard({ design: d }: { design: Design }) {
     <DirectionalCard>
       <Link href={`/design/${d.slug}/`} className="card-image" aria-label={d.title}>
         <Image
+          className="thumbnail-dim"
           src={d.thumbnail.src}
           alt={`${d.title} — design preview`}
           width={d.thumbnail.width}
