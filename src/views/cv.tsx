@@ -39,12 +39,12 @@ export default function Cv({ lang }: { lang: Lang }) {
       />
       <Headline
         en={[<>My <em>CV.</em></>]}
-        bn={[<>আমার <em>সিভি।</em></>]}
+        bn={[<>এক নজরে <em>আমার সিভি</em></>]}
       />
       <p className="lead">
         <Tx
           en="My work experience, technical skills, education and selected projects. Read it here or download the PDF."
-          bn="আমার কাজের অভিজ্ঞতা, টেকনিক্যাল দক্ষতা, পড়াশোনা আর কিছু প্রজেক্ট। এখানেই পড়ুন, অথবা পিডিএফ নামিয়ে নিন।"
+          bn="কোথায় কাজ করেছি, কী পারি, কী পড়েছি, আর কী কী বানিয়েছি, সব এখানে। পেজেই পড়ে নিন, কিংবা পিডিএফ নামিয়ে রাখুন।"
         />
       </p>
       <CvViewer src={cvUrl()} />

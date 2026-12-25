@@ -167,7 +167,7 @@ export function ProjectExplorer() {
       ) : (
         <div className="empty">
           <h2>
-            <Tx en="No projects found." bn="এমন কোনো প্রজেক্ট পাওয়া গেল না।" />
+            <Tx en="No projects found." bn="এই নামে কিছু পেলাম না। অন্য কিছু লিখে দেখুন।" />
           </h2>
           <button
             className="button"
@@ -178,7 +178,7 @@ export function ProjectExplorer() {
               clearTech();
             }}
           >
-            <Tx en="Reset filters" bn="ফিল্টার মুছে দিন" />
+            <Tx en="Reset filters" bn="সব প্রজেক্ট দেখান" />
           </button>
         </div>
       )}

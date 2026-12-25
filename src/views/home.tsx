@@ -47,15 +47,15 @@ export const metadata = (lang: Lang): Metadata =>
 const services = [
   {
     en: ["Websites that communicate", "Clear, responsive sites for businesses, services and campaigns."],
-    bn: ["যে ওয়েবসাইট সহজে বোঝায়", "ব্যবসা, সার্ভিস বা ক্যাম্পেইনের জন্য ছিমছাম সাইট, ফোন থেকে বড় স্ক্রিন সবখানে ঠিকঠাক।"],
+    bn: ["ব্যবসার নিজের ঠিকানা", "ফেসবুক পেজ তো আছেই, এবার হোক নিজের একটা ওয়েবসাইট। ক্রেতা ফোন হাতে নিয়েই বুঝে যাবেন আপনি কী করেন, আর কেন আপনার কাছেই আসবেন।"],
   },
   {
     en: ["Applications that organise", "Catalogues, admin tools and workflows that bring information together."],
-    bn: ["যে অ্যাপ কাজ গুছিয়ে দেয়", "ক্যাটালগ, অ্যাডমিন টুল আর প্রতিদিনের কাজের সিস্টেম। ছড়িয়ে থাকা তথ্য চলে আসে এক জায়গায়।"],
+    bn: ["খাতা-কলম থেকে ছুটি", "অর্ডার মেসেঞ্জারে, স্টক খাতায়, হিসাব এক্সেলে? সবকিছু এক জায়গায় আনার মতো অ্যাপ আর অ্যাডমিন প্যানেল বানিয়ে দিই।"],
   },
   {
-    en: ["Engineering with intention", "Readable code, explicit system boundaries, and practical verification."],
-    bn: ["ভেবেচিন্তে ইঞ্জিনিয়ারিং", "পড়ে বোঝা যায় এমন কোড, কোন অংশের কী কাজ তা পরিষ্কার, আর হাতেকলমে যাচাই।"],
+    en: ["Engineering with intention", "Well-designed APIs and databases, automated tests and CI/CD deployment, so adding a feature later doesn’t mean starting over."],
+    bn: ["পরে যেন ভুগতে না হয়", "গোছানো API ও ডেটাবেস, অটোমেটেড টেস্ট আর CI/CD-তে ডেপ্লয়। কাল নতুন ফিচার লাগলে যেন সব ভেঙে আবার শুরু করতে না হয়।"],
   },
 ];
 
@@ -84,7 +84,7 @@ export default function Home({ lang }: { lang: Lang }) {
         <div className="hero-copy">
           <p className="availability">
             <i />
-            <Tx en="Open to projects & opportunities" bn="নতুন কাজ ও সুযোগের খোঁজে আছি" />
+            <Tx en="Open to projects & opportunities" bn="নতুন কাজের জন্য তৈরি আছি" />
             <LocalTime />
           </p>
           <Headline
@@ -96,19 +96,19 @@ export default function Home({ lang }: { lang: Lang }) {
           <p className="hero-lead">
             <Tx
               en="I’m Sujoy Karmakar, a full-stack developer turning business problems into websites and applications people can actually use."
-              bn="আমি সুজয় কর্মকার (Sujoy Karmakar), ফুল-স্ট্যাক ডেভেলপার। ব্যবসার ঝামেলা মেটাতে এমন ওয়েবসাইট আর অ্যাপ বানাই, যা মানুষ সত্যিই ব্যবহার করতে পারে।"
+              bn="আমি সুজয় কর্মকার (Sujoy Karmakar)। যে কাজ রোজ আপনার সময় খেয়ে নিচ্ছে, সেটা সহজ করতে ওয়েবসাইট আর অ্যাপ বানাই। এমন জিনিস, যা হাতে নিলেই বোঝা যায়।"
             />
           </p>
           <div className="actions">
             <DirectionalCard as="link" fill="full" className="button primary" href="/projects/">
-              <Tx en="Explore my work" bn="আমার কাজ দেখুন" />
+              <Tx en="Explore my work" bn="কী কী বানিয়েছি" />
               <Arrow />
             </DirectionalCard>
             <a className="button" href="mailto:thesujoykr@gmail.com">
               <Tx en="Email me" bn="ইমেইল করুন" />
             </a>
             <Link className="text-link" href="/about/">
-              <Tx en="About me" bn="আমার পরিচয়" />
+              <Tx en="About me" bn="আমার কথা" />
             </Link>
           </div>
         </div>
@@ -132,7 +132,7 @@ export default function Home({ lang }: { lang: Lang }) {
       <section className="section wrap reveal">
         <div className="section-head">
           <h2>
-            <Tx en="Selected work" bn="বাছাই করা কিছু কাজ" />
+            <Tx en="Selected work" bn="যে কাজগুলো আগে দেখাতে চাই" />
           </h2>
           <Link className="text-link" href="/projects/">
             <Tx en={`All ${projects.length} projects`} bn={`সব ${bnNum(projects.length)}টি প্রজেক্ট`} />
@@ -184,7 +184,7 @@ export default function Home({ lang }: { lang: Lang }) {
       <section className="section wrap">
         <div className="section-head">
           <h2>
-            <Tx en="How I can help" bn="আপনার জন্য যা করতে পারি" />
+            <Tx en="How I can help" bn="আপনার কোন কাজে লাগতে পারি" />
           </h2>
         </div>
         <div className="services">
@@ -204,10 +204,10 @@ export default function Home({ lang }: { lang: Lang }) {
       <section className="section wrap reveal">
         <div className="section-head">
           <h2>
-            <Tx en="Tools I work with" bn="যা দিয়ে কাজ করি" />
+            <Tx en="Tools I work with" bn="আমার টুলবক্স" />
           </h2>
           <Link className="text-link" href="/about/">
-            <Tx en="Full stack" bn="পুরো তালিকা" />
+            <Tx en="Full stack" bn="পুরো টুলবক্স" />
             <Arrow />
           </Link>
         </div>
@@ -238,13 +238,13 @@ export default function Home({ lang }: { lang: Lang }) {
             <h2>
               <Tx
                 en={<>A developer who cares about <em>the whole picture.</em></>}
-                bn={<>শুধু কোড নয়, <em>পুরো ব্যাপারটা</em> নিয়ে ভাবি।</>}
+                bn={<>কোড তো লাগবেই, <em>তার আগে বোঝা চাই মানুষটাকে।</em></>}
               />
             </h2>
             <p>
               <Tx
                 en="From the interface to the database and the server it runs on, I enjoy connecting the pieces so they work well together. I’m open to freelance projects and engineering roles."
-                bn="স্ক্রিনের ইন্টারফেস, পেছনের ডেটাবেস, এমনকি যে সার্ভারে সব চলে, সবগুলো ঠিকঠাক জোড়া লাগাতে আমার ভালো লাগে। ফ্রিল্যান্স প্রজেক্ট হোক বা ইঞ্জিনিয়ারিংয়ের চাকরি, দুটোতেই আগ্রহী।"
+                bn="দোকানদার কীভাবে অর্ডার নেন, ক্রেতা কোথায় এসে আটকে যান, এসব না বুঝে বানানো সফটওয়্যার পড়েই থাকে। তাই আগে শুনি, তারপর বানাই। স্ক্রিনের বোতাম থেকে পেছনের সার্ভার পর্যন্ত পুরোটাই নিজে সামলাতে পারি।"
               />
             </p>
             <p className="home-edu">
@@ -275,7 +275,7 @@ export default function Home({ lang }: { lang: Lang }) {
       <section className="section wrap reveal">
         <div className="section-head">
           <h2>
-            <Tx en="Design work" bn="ডিজাইনের কাজ" />
+            <Tx en="Design work" bn="কোডের আগে আঁকাআঁকি" />
           </h2>
           <Link className="text-link" href="/design/">
             <Tx en={`All ${designs.length} designs`} bn={`সব ${bnNum(designs.length)}টি ডিজাইন`} />
@@ -293,12 +293,12 @@ export default function Home({ lang }: { lang: Lang }) {
         <h2>
           <Tx
             en={<>Have a project in mind? <em>Let’s talk.</em></>}
-            bn={<>মাথায় কোনো আইডিয়া আছে? <em>চলুন, কথা বলি।</em></>}
+            bn={<>আইডিয়াটা অনেক দিন ধরে মাথায় ঘুরছে? <em>চলুন, এবার বানিয়ে ফেলি।</em></>}
           />
         </h2>
         <div className="actions">
           <a className="button primary" href="mailto:thesujoykr@gmail.com">
-            <Tx en="Send an email" bn="ইমেইল পাঠান" />
+            <Tx en="Send an email" bn="ইমেইলে জানান" />
             <Arrow />
           </a>
           {PROFILES.filter((pr) => ["GitHub", "LinkedIn"].includes(pr.label)).map((pr) => (

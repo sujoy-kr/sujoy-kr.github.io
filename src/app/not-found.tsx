@@ -14,16 +14,16 @@ export default function NotFound() {
     <main id="main" data-not-found className="wrap page">
       <Headline
         en={["This page wandered off."]}
-        bn={["পেজটা খুঁজে পাওয়া গেল না।"]}
+        bn={["পেজটা পথ হারিয়েছে"]}
       />
       <p className="lead">
         <Tx
           en="There’s plenty of work to explore back in the collection."
-          bn="তবে দেখার মতো আরও অনেক কাজ আছে।"
+          bn="ঠিকানায় হয়তো ভুল আছে, কিংবা পেজটা আর এখানে নেই। এসেই যখন পড়েছেন, কাজগুলো একবার ঘুরে দেখে যান।"
         />
       </p>
       <Link className="button primary" href="/projects/">
-        <Tx en="Browse projects" bn="প্রজেক্টগুলো দেখুন" />
+        <Tx en="Browse projects" bn="চলুন, কাজ দেখি" />
       </Link>
     </main>
   );

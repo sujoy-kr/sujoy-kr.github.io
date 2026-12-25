@@ -116,10 +116,10 @@ export default function ProjectPage({ lang, slug }: { lang: Lang; slug: string }
       <section className="story">
         <div>
           <h2>
-            <Tx en="Overview" bn="এক নজরে" />
+            <Tx en="Overview" bn="গল্পটা কী" />
           </h2>
           <p className="muted-note">
-            <Tx en="Designed around " bn="কাদের জন্য: " />
+            <Tx en="Designed around " bn="যাঁদের কথা ভেবে: " />
             <Tx en={p.audience} bn={p.bn.audience} />
           </p>
         </div>
@@ -174,7 +174,7 @@ export default function ProjectPage({ lang, slug }: { lang: Lang; slug: string }
       {p.images.length > 0 && (
         <section id="gallery" className="gallery-section">
           <h2>
-            <Tx en="Gallery" bn="গ্যালারি" />
+            <Tx en="Gallery" bn="ছবিতে দেখুন" />
           </h2>
           <Gallery key={p.slug} project={p} compact={COMPACT_GALLERIES.has(p.slug)} wideColumns={GALLERY_COLUMNS[p.slug] ?? 4} />
         </section>

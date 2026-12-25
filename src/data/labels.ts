@@ -1,12 +1,12 @@
 export const groupLabels: Record<string, string> = {
   "All work": "সব কাজ",
-  Featured: "বাছাই করা",
+  Featured: "সেরা কাজ",
   "Web apps": "ওয়েব অ্যাপ",
   Mobile: "মোবাইল",
   Desktop: "ডেস্কটপ",
   AI: "এআই",
   Scripting: "স্ক্রিপ্টিং",
-  "Systems & APIs": "সিস্টেম ও এপিআই",
+  "Systems & APIs": "ব্যাকএন্ড ও এপিআই",
   "Client work": "ক্লায়েন্টের কাজ",
 };
 

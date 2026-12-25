@@ -46,12 +46,12 @@ export default function Projects({ lang }: { lang: Lang }) {
       <header className="page-head">
         <Headline
           en={[<>Things I’ve <em>built.</em></>]}
-          bn={[<>যা যা <em>বানিয়েছি।</em></>]}
+          bn={[<>এ পর্যন্ত <em>যা যা বানিয়েছি</em></>]}
         />
         <p className="lead">
           <Tx
             en="Business workflows, mobile companions, and ideas explored in code."
-            bn="ব্যবসার কাজ সামলানোর সিস্টেম, মোবাইল অ্যাপ, আর কোড লিখে পরখ করা নানা আইডিয়া।"
+            bn="কোনোটা ক্লায়েন্টের ব্যবসার জন্য, কোনোটা ক্লাসের প্রজেক্ট, আর কোনোটা স্রেফ নিজের কৌতূহলে। নাম বা টেকনোলজি লিখে খুঁজেও দেখতে পারেন।"
           />
         </p>
       </header>

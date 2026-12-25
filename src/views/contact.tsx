@@ -38,12 +38,12 @@ export default function Contact({ lang }: { lang: Lang }) {
       />
       <Headline
         en={["Great work starts", <>with <em>a conversation.</em></>]}
-        bn={["ভালো কাজের শুরু", <em key="em">একটু আলাপ থেকে।</em>]}
+        bn={["শুরুটা হোক", <em key="em">একটু আলাপ দিয়ে</em>]}
       />
       <p className="lead">
         <Tx
           en="Have a business workflow to improve, a website to build, or a team I could be part of? I’d like to hear about it."
-          bn="ব্যবসার কোনো কাজ সহজ করতে চান? ওয়েবসাইট বানাবেন? নাকি আপনার টিমে আমাকে নেওয়ার কথা ভাবছেন? জানান, শুনতে চাই।"
+          bn="ব্যবসার জন্য ওয়েবসাইট লাগবে? রোজকার কোনো কাজ সহজ করতে চান? নাকি আপনার টিমে একজন ডেভেলপার দরকার? বাংলায় হোক বা ইংরেজিতে, যেভাবে সুবিধা সেভাবেই লিখুন।"
         />
       </p>
       <a className="contact-email" href="mailto:thesujoykr@gmail.com">
@@ -52,7 +52,7 @@ export default function Contact({ lang }: { lang: Lang }) {
       <div className="contact-details">
         <div>
           <h2>
-            <Tx en="Based in" bn="থাকি" />
+            <Tx en="Based in" bn="কোথায় থাকি" />
           </h2>
           <p>
             <Tx en="Bangladesh" bn="বাংলাদেশ" />
@@ -60,7 +60,7 @@ export default function Contact({ lang }: { lang: Lang }) {
         </div>
         <div>
           <h2>
-            <Tx en="Elsewhere" bn="আরও যেখানে পাবেন" />
+            <Tx en="Elsewhere" bn="আরও যেখানে আছি" />
           </h2>
           <ul className="profile-list">
             {PROFILES.map((profile) => (
@@ -80,12 +80,12 @@ export default function Contact({ lang }: { lang: Lang }) {
         </div>
         <div>
           <h2>
-            <Tx en="A helpful first message" bn="প্রথম মেসেজে যা লিখলে সুবিধা হয়" />
+            <Tx en="A helpful first message" bn="কী লিখবেন ভাবছেন?" />
           </h2>
           <p>
             <Tx
               en="The problem, the people it’s for, and what you’d like to achieve."
-              bn="সমস্যাটা কী, কাদের জন্য, আর আপনি কী চাইছেন।"
+              bn="কোন কাজটা নিয়ে ঝামেলা হচ্ছে, কারা ব্যবহার করবেন, আর শেষে কী পেলে খুশি হবেন। এটুকু লিখলেই আলাপ শুরু করা যায়।"
             />
           </p>
         </div>

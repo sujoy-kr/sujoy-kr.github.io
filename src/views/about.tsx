@@ -46,24 +46,24 @@ export default function About({ lang }: { lang: Lang }) {
         <div>
           <Headline
             en={["Hi, I’m Sujoy.", <em key="em">I build things that make sense.</em>]}
-            bn={["নমস্কার, আমি সুজয়।", <em key="em">যা বানাই, ভেবেচিন্তে বানাই।</em>]}
+            bn={["নমস্কার, আমি সুজয়", <em key="em">যা বানাই, ভেবেচিন্তে বানাই</em>]}
           />
           <p className="lead">
             <Tx
               en="A full-stack developer based in Bangladesh, working across websites, applications, and the systems that support them."
-              bn="থাকি বাংলাদেশে, পেশায় ফুল-স্ট্যাক ডেভেলপার। ওয়েবসাইট, অ্যাপ আর সেগুলোর পেছনের সিস্টেম নিয়েই আমার কাজ।"
+              bn="থাকি বাংলাদেশে, কোড লিখে জিনিস বানাই। কোনোটা ওয়েবসাইট, কোনোটা ফোনের অ্যাপ, কোনোটা আবার পেছনে চুপচাপ চলতে থাকা সিস্টেম।"
             />
           </p>
           <p>
             <Tx
               en="My work ranges from business catalogues and ordering tools to Android applications and research interfaces. I enjoy connecting a clear interface with the logic, data and decisions underneath it."
-              bn="ব্যবসার ক্যাটালগ বা অর্ডার নেওয়ার টুল যেমন বানিয়েছি, তেমনি বানিয়েছি অ্যান্ড্রয়েড অ্যাপ আর গবেষণার ইন্টারফেস। সামনে একটা সহজ স্ক্রিন, আর তার সঙ্গে পেছনের লজিক, ডেটা ও সিদ্ধান্তগুলো ঠিকমতো জুড়ে দেওয়া, কাজটা আমার বেশ লাগে।"
+              bn="২০১৯ সাল থেকে নানা দেশের ক্লায়েন্টের সঙ্গে কাজ করছি। ফার্মেসির অনলাইন দোকান, গার্মেন্টসের ক্যাটালগ, ছাপার অর্ডার, পাখিপ্রেমীদের ক্লাব: একেকটা কাজে একেকটা নতুন জগৎ চিনেছি। কোড লেখার আগে সেই জগৎটা বুঝে নেওয়াই আমার কাছে সবচেয়ে জরুরি।"
             />
           </p>
           <p>
             <Tx
               en="I’m open to freelance collaborations and engineering roles: opportunities to understand a problem, work with a team, and turn an idea into useful software."
-              bn="ফ্রিল্যান্স কাজ আর ইঞ্জিনিয়ারিংয়ের চাকরি, দুটোতেই আমি আগ্রহী। চাই এমন কাজ, যেখানে আগে সমস্যাটা ভালো করে বোঝা যায়, তারপর টিমের সঙ্গে মিলে একটা আইডিয়াকে কাজের সফটওয়্যার বানানো যায়।"
+              bn="ফ্রিল্যান্স কাজ হোক বা চাকরি, দুটোর জন্যই দরজা খোলা। আইডিয়াটা এখনো পুরো গোছানো না হলেও সমস্যা নেই, কথা বলতে বলতেই গুছিয়ে নেওয়া যাবে।"
             />
           </p>
           <div className="about-actions">
@@ -98,7 +98,7 @@ export default function About({ lang }: { lang: Lang }) {
       </section>
       <section className="timeline">
         <h2>
-          <Tx en="Experience" bn="অভিজ্ঞতা" />
+          <Tx en="Experience" bn="কাজের অভিজ্ঞতা" />
         </h2>
         {experience.map((e) => (
           <div className="timeline-row" key={e.org}>

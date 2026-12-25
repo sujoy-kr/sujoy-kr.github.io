@@ -121,7 +121,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="wrap footer-inner">
             <div className="footer-cta">
               <Link href="/contact/" className="footer-title">
-                <Tx en="Let’s make it work." bn="চলুন, কাজটা করে ফেলি।" />
+                <Tx en="Let’s make it work." bn="চলুন, একসঙ্গে কিছু বানাই" />
                 <Arrow diagonal />
               </Link>
               <a className="footer-mail" href="mailto:thesujoykr@gmail.com">
