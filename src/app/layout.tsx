@@ -5,10 +5,10 @@ import { Alive } from "@/components/Alive";
 import { EasterEggs } from "@/components/EasterEggs";
 import { Html } from "@/components/Html";
 import { Header } from "@/components/Header";
-import { Arrow } from "@/components/Icons";
+import { Arrow, WhatsApp } from "@/components/Icons";
 import { Tx } from "@/components/Tx";
 import { JsonLd } from "@/components/JsonLd";
-import { NAME, PORTRAIT, SITE_URL, PROFILES, person } from "@/lib/seo";
+import { NAME, PORTRAIT, SITE_URL, PROFILES, person, WHATSAPP } from "@/lib/seo";
 import "./globals.css";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
@@ -124,9 +124,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Tx en="Let’s make it work." bn="চলুন, একসঙ্গে কিছু বানাই" />
                 <Arrow diagonal />
               </Link>
-              <a className="footer-mail" href="mailto:thesujoykr@gmail.com">
-                thesujoykr@gmail.com
-              </a>
+              <div className="footer-reach">
+                <a className="footer-mail" href="mailto:thesujoykr@gmail.com">
+                  thesujoykr@gmail.com
+                </a>
+                <a className="footer-mail" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+                  <WhatsApp />
+                  WhatsApp
+                </a>
+              </div>
             </div>
             <div className="footer-bottom">
               <span title="Psst… try the Konami code, or type “hire”.">© {new Date().getFullYear()} Sujoy Karmakar</span>
