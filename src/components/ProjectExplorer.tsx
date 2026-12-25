@@ -51,11 +51,16 @@ export function ProjectExplorer() {
           : `${shown.length} project${shown.length === 1 ? "" : "s"}`}
       </p>
       {shown.length ? (
-        <div className={swaps ? "grid swapping" : "grid"} key={group}>
-          {shown.map((p) => (
-            <ProjectCard key={p.slug} project={p} />
-          ))}
-        </div>
+        <section>
+          <h2 className="sr-only">
+            <Tx en="Project list" bn="প্রজেক্টের তালিকা" />
+          </h2>
+          <div className={swaps ? "grid swapping" : "grid"} key={group}>
+            {shown.map((p) => (
+              <ProjectCard key={p.slug} project={p} />
+            ))}
+          </div>
+        </section>
       ) : (
         <div className="empty">
           <h2>

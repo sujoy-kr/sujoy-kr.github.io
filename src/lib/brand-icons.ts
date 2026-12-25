@@ -159,3 +159,13 @@ const fromPackage: Record<string, BrandIconData> = {
 };
 
 export const brandIcons: Record<string, BrandIconData> = { ...fromPackage, ...extra };
+
+/** Fragment id of a logo in /brand-icons.svg; other characters are escaped so "C#" stays unique. */
+export const brandIconId = (name: string) =>
+  name.replace(/[^a-z0-9]/gi, (c) => `-${c.charCodeAt(0).toString(16)}`);
+
+/** Every logo once, as symbols that BrandBadge references with <use>. */
+export const brandIconSymbols = () =>
+  Object.entries(brandIcons)
+    .map(([name, icon]) => `<symbol id="${brandIconId(name)}" viewBox="0 0 24 24"><path d="${icon.path}"/></symbol>`)
+    .join("");

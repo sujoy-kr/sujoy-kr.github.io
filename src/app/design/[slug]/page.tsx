@@ -22,7 +22,8 @@ export async function generateMetadata({
   const design = designs.find((d) => d.slug === slug);
   if (!design) return { title: "Design not found" };
   return pageMetadata({
-    title: design.title,
+    // Keep long titles inside what search results display.
+    title: design.title.length > 45 ? design.title.replace(/ UI Design$/, "") : design.title,
     description: `${design.title}, a ${design.category.toLowerCase()} UI design by ${NAME}. ${design.description}`,
     path: `/design/${design.slug}/`,
     type: "article",

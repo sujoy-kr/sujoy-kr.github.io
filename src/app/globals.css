@@ -43,6 +43,7 @@ html:not([lang="bn"]) [data-l="bn"] {
   box-sizing: border-box;
 }
 html {
+  overflow-x: clip; /* with the body rule: no sideways scroll from 100vw backdrops */
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
   -webkit-text-size-adjust: 100%;
@@ -361,6 +362,7 @@ h3 {
 .text-link {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: 8px;
   color: var(--muted);
   font-size: 0.95rem;
@@ -760,6 +762,10 @@ h3 {
   color: var(--ink);
   font-size: 0.88rem;
 }
+.profile-list a {
+  min-height: 44px;
+  padding-left: 8px;
+}
 .profile-list a:hover {
   border-color: var(--accent);
 }
@@ -806,6 +812,7 @@ h3 {
 }
 .contact-email {
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
   gap: 12px;
   margin: 36px 0 clamp(48px, 8vw, 96px);
@@ -1296,6 +1303,7 @@ h3 {
 }
 .footer-title {
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
   gap: 14px;
   font-family: var(--serif);
@@ -1316,6 +1324,9 @@ h3 {
   height: 0.55em;
 }
 .footer-mail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--muted);
 }
 .footer-mail:hover {
@@ -1872,6 +1883,7 @@ main {
 }
 .wordmark {
   display: inline-block;
+  padding-block: 3px; /* 44px tap target */
   transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .wordmark:hover {
@@ -2180,7 +2192,7 @@ img::selection {
   display: inline-flex;
 }
 .filters button {
-  min-height: 40px;
+  min-height: 44px;
 }
 .filters button:focus-visible {
   outline: 2px solid var(--accent);

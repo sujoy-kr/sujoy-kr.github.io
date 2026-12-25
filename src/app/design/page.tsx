@@ -77,11 +77,16 @@ export default function Design() {
           />
         </p>
       </header>
-      <div className="grid">
-        {ordered.map((d) => (
-          <DesignCard key={d.slug} design={d} />
-        ))}
-      </div>
+      <section>
+        <h2 className="sr-only">
+          <Tx en="All designs" bn="সব ডিজাইন" />
+        </h2>
+        <div className="grid">
+          {ordered.map((d) => (
+            <DesignCard key={d.slug} design={d} />
+          ))}
+        </div>
+      </section>
     </main>
   );
 }

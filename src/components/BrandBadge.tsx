@@ -1,4 +1,4 @@
-import { brandIcons } from "@/lib/brand-icons";
+import { brandIconId, brandIcons } from "@/lib/brand-icons";
 
 // Brand colours too dark to read on the dark theme fall back to the text colour.
 function isDark(hex: string) {
@@ -20,8 +20,8 @@ export function BrandBadge({ name, label, src }: { name: string; label?: string;
         // eslint-disable-next-line @next/next/no-img-element
         <img src={src} alt="" width={96} height={96} loading="lazy" />
       ) : icon ? (
-        <svg viewBox="0 0 24 24" fill={isDark(icon.hex) ? "currentColor" : `#${icon.hex}`}>
-          <path d={icon.path} />
+        <svg fill={isDark(icon.hex) ? "currentColor" : `#${icon.hex}`}>
+          <use href={`/brand-icons.svg#${brandIconId(name)}`} />
         </svg>
       ) : (
         <span className="badge-initials">{initials(label ?? name)}</span>

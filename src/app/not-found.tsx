@@ -4,6 +4,7 @@ import { Tx } from "@/components/Tx";
 
 export const metadata: Metadata = {
   title: "Page not found",
+  description: "This page does not exist or has moved. Browse Sujoy Karmakar’s projects, designs and contact details instead.",
   robots: { index: false, follow: true },
 };
 
