@@ -22,6 +22,8 @@ export const PORTRAIT = {
   width: 1600,
   height: 900,
 };
+/** 1:1 crop, for search thumbnails. */
+export const PORTRAIT_SQUARE = "/images/profile/portrait-square.webp";
 
 export const abs = (path: string) => `${SITE_URL}${path}`;
 
@@ -87,7 +89,7 @@ export const person = {
   description:
     "Sujoy Karmakar is a full-stack developer from Bangladesh building websites, web applications, Android apps and backend systems.",
   url: `${SITE_URL}/`,
-  image: abs(PORTRAIT.src),
+  image: [abs(PORTRAIT_SQUARE), abs(PORTRAIT.src)],
   email: `mailto:${EMAIL}`,
   address: { "@type": "PostalAddress", addressCountry: "BD" },
   knowsAbout: [
