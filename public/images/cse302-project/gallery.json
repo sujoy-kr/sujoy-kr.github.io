@@ -1,13 +1,12 @@
 {
   "thumbnail": {
-    "source": "portfolio-nextjs/docs/design/covers/cse302-project.html",
-    "caption": "CSE302 — Canteen Management · reference-led artistic screenshot composition",
+    "source": "portfolio-nextjs/scripts/build-thumbnails.mjs",
+    "caption": "CSE302 — Canteen Management · screenshot slices on a brand colour",
     "kind": "artistic-composition",
-    "width": 3200,
-    "height": 1800,
-    "overlay": 0.3,
-    "artDirection": "portfolio-nextjs/docs/design/art-direction/cse302-project.png",
-    "reference": "plaidea"
+    "width": 2400,
+    "height": 1600,
+    "overlay": 0,
+    "overlayBaked": false
   },
   "images": {
     "image1.webp": {

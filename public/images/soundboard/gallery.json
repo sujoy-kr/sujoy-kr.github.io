@@ -1,10 +1,12 @@
 {
   "thumbnail": {
-    "source": "sujoykr/assets/img/single-portfolio/soundboard/soundboard-cover.png",
-    "caption": "Soundboard · Previous portfolio archive",
-    "width": 1200,
-    "height": 675,
-    "overlayBaked": true
+    "source": "portfolio-nextjs/scripts/build-thumbnails.mjs",
+    "caption": "Soundboard · screenshot slices on a brand colour",
+    "kind": "artistic-composition",
+    "width": 2400,
+    "height": 1600,
+    "overlay": 0,
+    "overlayBaked": false
   },
   "images": {
     "image2.webp": {

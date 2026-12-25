@@ -1,13 +1,12 @@
 {
   "thumbnail": {
-    "source": "portfolio-nextjs/docs/design/covers/secure-note-taking-v2.png",
-    "caption": "Secure Note Taking · artistic screenshot collage",
+    "source": "portfolio-nextjs/scripts/build-thumbnails.mjs",
+    "caption": "Secure Note Taking · screenshot slices on a brand colour",
     "kind": "artistic-composition",
-    "width": 1448,
-    "height": 1086,
-    "overlay": 0.15,
-    "overlayBaked": true,
-    "reference": "landify"
+    "width": 2400,
+    "height": 1600,
+    "overlay": 0,
+    "overlayBaked": false
   },
   "images": {
     "image1.webp": {

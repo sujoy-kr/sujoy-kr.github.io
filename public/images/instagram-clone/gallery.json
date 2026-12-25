@@ -1,10 +1,12 @@
 {
   "thumbnail": {
-    "source": "sujoykr/assets/img/single-portfolio/instagram-clone/instagram-clone-cover.png",
-    "caption": "Social Feed · Previous portfolio archive",
-    "width": 1200,
-    "height": 675,
-    "overlayBaked": true
+    "source": "portfolio-nextjs/scripts/build-thumbnails.mjs",
+    "caption": "Social Feed · screenshot slices on a brand colour",
+    "kind": "artistic-composition",
+    "width": 2400,
+    "height": 1600,
+    "overlay": 0,
+    "overlayBaked": false
   },
   "images": {
     "image2.webp": {

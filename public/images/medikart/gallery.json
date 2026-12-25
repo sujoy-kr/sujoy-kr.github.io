@@ -1,12 +1,12 @@
 {
   "thumbnail": {
-    "source": "portfolio-nextjs/docs/design/covers/medikart.html",
-    "caption": "MediKart BD · reference-led artistic screenshot composition",
+    "source": "portfolio-nextjs/scripts/build-thumbnails.mjs",
+    "caption": "MediKart BD · screenshot slices on a brand colour",
     "kind": "artistic-composition",
-    "width": 1600,
-    "height": 900,
-    "overlay": 0.3,
-    "reference": "plaidea"
+    "width": 2400,
+    "height": 1600,
+    "overlay": 0,
+    "overlayBaked": false
   },
   "images": {
     "image1.webp": {

@@ -1,11 +1,12 @@
 {
   "thumbnail": {
-    "source": "sujoykr/assets/img/single-portfolio/groupchat/groupchat-cover.png",
-    "caption": "Group Chat · Previous portfolio archive",
-    "width": 1200,
-    "height": 675,
-    "overlayBaked": true,
-    "overlay": 0.3
+    "source": "portfolio-nextjs/scripts/build-thumbnails.mjs",
+    "caption": "Group Chat · screenshot slices on a brand colour",
+    "kind": "artistic-composition",
+    "width": 2400,
+    "height": 1600,
+    "overlay": 0,
+    "overlayBaked": false
   },
   "images": {
     "image2.webp": {

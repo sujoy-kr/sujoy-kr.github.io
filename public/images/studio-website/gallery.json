@@ -3,8 +3,8 @@
     "source": "dribbble/Studio Website Client Project/thumbnail.png",
     "width": 2400,
     "height": 1800,
-    "overlayBaked": true,
-    "overlay": 0.3
+    "overlayBaked": false,
+    "overlay": 0
   },
   "images": {
     "image1.webp": {

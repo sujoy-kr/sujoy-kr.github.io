@@ -1,10 +1,12 @@
 {
   "thumbnail": {
-    "source": "sujoykr/assets/img/single-portfolio/valentina/valentina-cover.png",
-    "caption": "Valentina · Previous client-work archive",
-    "width": 1200,
-    "height": 675,
-    "overlayBaked": true
+    "source": "portfolio-nextjs/scripts/build-thumbnails.mjs",
+    "caption": "Valentina · screenshot slices on a brand colour",
+    "kind": "artistic-composition",
+    "width": 2400,
+    "height": 1600,
+    "overlay": 0,
+    "overlayBaked": false
   },
   "images": {
     "image2.webp": {

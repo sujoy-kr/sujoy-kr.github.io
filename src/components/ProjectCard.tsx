@@ -16,9 +16,7 @@ export function ProjectCard({ project: p }: { project: Project }) {
           aria-label={p.title}
         >
           <Image
-            className={
-              p.thumbnailOverlayBaked ? undefined : "thumbnail-overlay"
-            }
+            className="thumbnail-dim"
             src={p.thumbnail}
             alt={`${p.title} — ${p.imageAlt}`}
             width={p.thumbnailWidth}

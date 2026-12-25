@@ -166,6 +166,10 @@ h3 {
   max-width: 40em;
 }
 .eyebrow,
+:root[data-theme="dark"] .thumbnail-dim {
+  /* softens white screenshots against the dark page */
+  filter: brightness(0.9);
+}
 .card-meta {
   font-size: 0.78rem;
   letter-spacing: 0.1em;
@@ -563,7 +567,8 @@ h3 {
   transform: scale(1.025);
 }
 .thumbnail-overlay {
-  filter: brightness(0.78);
+  /* detail-page backdrops only: keeps the title readable over bright covers */
+  filter: brightness(0.7);
 }
 .card-meta {
   margin: 18px 0 6px;

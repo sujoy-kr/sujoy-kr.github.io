@@ -1,10 +1,12 @@
 {
   "thumbnail": {
-    "source": "Chronic-Kidney-Disease-Classification/assets/explorer-preview.png",
-    "caption": "CKD Results Explorer with workflow and threshold controls",
-    "kind": "local",
-    "width": 1100,
-    "height": 610
+    "source": "portfolio-nextjs/scripts/build-thumbnails.mjs",
+    "caption": "Chronic Kidney Disease Classification · screenshot slices on a brand colour",
+    "kind": "artistic-composition",
+    "width": 2400,
+    "height": 1600,
+    "overlay": 0,
+    "overlayBaked": false
   },
   "images": {
     "image1.webp": {
@@ -13,6 +15,13 @@
       "kind": "local",
       "width": 1600,
       "height": 768
+    },
+    "image2.webp": {
+      "source": "Chronic-Kidney-Disease-Classification/assets/explorer-preview.png",
+      "caption": "CKD Results Explorer with workflow and threshold controls",
+      "kind": "local",
+      "width": 1100,
+      "height": 610
     }
   }
 }

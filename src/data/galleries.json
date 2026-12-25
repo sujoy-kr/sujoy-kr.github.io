@@ -1,11 +1,11 @@
 {
   "gsg": {
     "thumbnail": "/images/gsg/thumbnail.webp",
-    "thumbnailWidth": 3200,
-    "thumbnailHeight": 1800,
-    "thumbnailOverlayBaked": true,
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
     "thumbnailPresentation": "artistic",
-    "thumbnailSource": "portfolio-nextjs/docs/design/covers/gsg.html",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/gsg/image1.webp",
@@ -83,11 +83,11 @@
   },
   "medikart": {
     "thumbnail": "/images/medikart/thumbnail.webp",
-    "thumbnailWidth": 1600,
-    "thumbnailHeight": 900,
-    "thumbnailOverlayBaked": true,
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
     "thumbnailPresentation": "artistic",
-    "thumbnailSource": "portfolio-nextjs/docs/design/covers/medikart.html",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/medikart/image1.webp",
@@ -375,7 +375,7 @@
     "thumbnail": "/images/nextset/thumbnail.webp",
     "thumbnailWidth": 1536,
     "thumbnailHeight": 1024,
-    "thumbnailOverlayBaked": true,
+    "thumbnailOverlayBaked": false,
     "thumbnailSource": "portfolio-nextjs/docs/design/nextset-cover.png",
     "images": [
       {
@@ -470,11 +470,11 @@
   },
   "safoyana": {
     "thumbnail": "/images/safoyana/thumbnail.webp",
-    "thumbnailWidth": 1600,
-    "thumbnailHeight": 900,
-    "thumbnailOverlayBaked": true,
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
     "thumbnailPresentation": "artistic",
-    "thumbnailSource": "portfolio-nextjs/docs/design/covers/safoyana.html",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/safoyana/image1.webp",
@@ -624,11 +624,11 @@
   },
   "talentrack-ai-powered-recruitment-platform": {
     "thumbnail": "/images/talentrack-ai-powered-recruitment-platform/thumbnail.webp",
-    "thumbnailWidth": 3200,
-    "thumbnailHeight": 1800,
-    "thumbnailOverlayBaked": true,
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
     "thumbnailPresentation": "artistic",
-    "thumbnailSource": "portfolio-nextjs/docs/design/covers/talentrack-ai-powered-recruitment-platform.html",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/talentrack-ai-powered-recruitment-platform/image1.webp",
@@ -682,11 +682,11 @@
   },
   "dermacare": {
     "thumbnail": "/images/dermacare/thumbnail.webp",
-    "thumbnailWidth": 1600,
-    "thumbnailHeight": 900,
-    "thumbnailOverlayBaked": true,
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
     "thumbnailPresentation": "artistic",
-    "thumbnailSource": "portfolio-nextjs/docs/design/covers/dermacare.html",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/dermacare/image1.webp",
@@ -868,10 +868,11 @@
   },
   "clipping": {
     "thumbnail": "/images/clipping/thumbnail.webp",
-    "thumbnailWidth": 1200,
-    "thumbnailHeight": 675,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "sujoykr/assets/img/single-portfolio/clipping/clipping-cover.png",
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
+    "thumbnailPresentation": "artistic",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/clipping/image2.webp",
@@ -941,11 +942,11 @@
   },
   "lab": {
     "thumbnail": "/images/lab/thumbnail.webp",
-    "thumbnailWidth": 1600,
-    "thumbnailHeight": 900,
-    "thumbnailOverlayBaked": true,
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
     "thumbnailPresentation": "artistic",
-    "thumbnailSource": "portfolio-nextjs/docs/design/covers/lab.html",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/lab/image1.webp",
@@ -1313,7 +1314,7 @@
     "thumbnail": "/images/client-portfolio/thumbnail.webp",
     "thumbnailWidth": 2400,
     "thumbnailHeight": 1800,
-    "thumbnailOverlayBaked": true,
+    "thumbnailOverlayBaked": false,
     "thumbnailSource": "portfolio-nextjs/scripts/build-client-portfolio-images.mjs",
     "images": [
       {
@@ -1368,11 +1369,11 @@
   },
   "reclaim": {
     "thumbnail": "/images/reclaim/thumbnail.webp",
-    "thumbnailWidth": 3200,
-    "thumbnailHeight": 1800,
-    "thumbnailOverlayBaked": true,
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
     "thumbnailPresentation": "artistic",
-    "thumbnailSource": "portfolio-nextjs/docs/design/covers/reclaim.html",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/reclaim/image1.webp",
@@ -1522,11 +1523,11 @@
   },
   "notepad-ai": {
     "thumbnail": "/images/notepad-ai/thumbnail.webp",
-    "thumbnailWidth": 1600,
-    "thumbnailHeight": 900,
-    "thumbnailOverlayBaked": true,
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
     "thumbnailPresentation": "artistic",
-    "thumbnailSource": "portfolio-nextjs/docs/design/covers/notepad-ai.html",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/notepad-ai/image1.webp",
@@ -1556,10 +1557,11 @@
   },
   "chronic-kidney-disease-classification": {
     "thumbnail": "/images/chronic-kidney-disease-classification/thumbnail.webp",
-    "thumbnailWidth": 1100,
-    "thumbnailHeight": 610,
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
     "thumbnailOverlayBaked": false,
-    "thumbnailSource": "Chronic-Kidney-Disease-Classification/assets/explorer-preview.png",
+    "thumbnailPresentation": "artistic",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/chronic-kidney-disease-classification/image1.webp",
@@ -1568,6 +1570,14 @@
         "width": 1600,
         "height": 768,
         "source": "Chronic-Kidney-Disease-Classification/assets/confusion-matrices.png"
+      },
+      {
+        "src": "/images/chronic-kidney-disease-classification/image2.webp",
+        "caption": "CKD Results Explorer with workflow and threshold controls",
+        "kind": "local",
+        "width": 1100,
+        "height": 610,
+        "source": "Chronic-Kidney-Disease-Classification/assets/explorer-preview.png"
       }
     ]
   },
@@ -1575,7 +1585,7 @@
     "thumbnail": "/images/hood-up-cse489/thumbnail.webp",
     "thumbnailWidth": 1536,
     "thumbnailHeight": 1024,
-    "thumbnailOverlayBaked": true,
+    "thumbnailOverlayBaked": false,
     "thumbnailSource": "portfolio-nextjs/docs/design/hood-up-cover.png",
     "images": [
       {
@@ -1694,11 +1704,11 @@
   },
   "car-shop-management-system": {
     "thumbnail": "/images/car-shop-management-system/thumbnail.webp",
-    "thumbnailWidth": 3200,
-    "thumbnailHeight": 1800,
-    "thumbnailOverlayBaked": true,
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
     "thumbnailPresentation": "artistic",
-    "thumbnailSource": "portfolio-nextjs/docs/design/covers/car-shop-management-system.html",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/car-shop-management-system/image1.webp",
@@ -1776,11 +1786,11 @@
   },
   "p2p-file-stream": {
     "thumbnail": "/images/p2p-file-stream/thumbnail.webp",
-    "thumbnailWidth": 3200,
-    "thumbnailHeight": 1800,
-    "thumbnailOverlayBaked": true,
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
     "thumbnailPresentation": "artistic",
-    "thumbnailSource": "portfolio-nextjs/docs/design/covers/p2p-file-stream.html",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/p2p-file-stream/image1.webp",
@@ -1818,11 +1828,11 @@
   },
   "secure-note-taking": {
     "thumbnail": "/images/secure-note-taking/thumbnail.webp",
-    "thumbnailWidth": 1448,
-    "thumbnailHeight": 1086,
-    "thumbnailOverlayBaked": true,
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
     "thumbnailPresentation": "artistic",
-    "thumbnailSource": "portfolio-nextjs/docs/design/covers/secure-note-taking-v2.png",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/secure-note-taking/image1.webp",
@@ -1870,7 +1880,7 @@
     "thumbnail": "/images/regro-media/thumbnail.webp",
     "thumbnailWidth": 2400,
     "thumbnailHeight": 1800,
-    "thumbnailOverlayBaked": true,
+    "thumbnailOverlayBaked": false,
     "thumbnailSource": "portfolio-nextjs/scripts/build-regro-thumbnail.mjs",
     "images": [
       {
@@ -1893,10 +1903,11 @@
   },
   "instagram-clone": {
     "thumbnail": "/images/instagram-clone/thumbnail.webp",
-    "thumbnailWidth": 1200,
-    "thumbnailHeight": 675,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "sujoykr/assets/img/single-portfolio/instagram-clone/instagram-clone-cover.png",
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
+    "thumbnailPresentation": "artistic",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/instagram-clone/image2.webp",
@@ -2054,10 +2065,11 @@
   },
   "group-chat": {
     "thumbnail": "/images/group-chat/thumbnail.webp",
-    "thumbnailWidth": 1200,
-    "thumbnailHeight": 675,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "sujoykr/assets/img/single-portfolio/groupchat/groupchat-cover.png",
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
+    "thumbnailPresentation": "artistic",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/group-chat/image2.webp",
@@ -2119,11 +2131,11 @@
   },
   "eappair": {
     "thumbnail": "/images/eappair/thumbnail.webp",
-    "thumbnailWidth": 3200,
-    "thumbnailHeight": 1800,
-    "thumbnailOverlayBaked": true,
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
     "thumbnailPresentation": "artistic",
-    "thumbnailSource": "portfolio-nextjs/docs/design/covers/eappair.html",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/eappair/image1.webp",
@@ -2137,10 +2149,11 @@
   },
   "kyra": {
     "thumbnail": "/images/kyra/thumbnail.webp",
-    "thumbnailWidth": 1200,
-    "thumbnailHeight": 675,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "sujoykr/assets/img/single-portfolio/kyra/kyra-cover.png",
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
+    "thumbnailPresentation": "artistic",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/kyra/image2.webp",
@@ -2188,7 +2201,7 @@
     "thumbnail": "/images/studio-website/thumbnail.webp",
     "thumbnailWidth": 2400,
     "thumbnailHeight": 1800,
-    "thumbnailOverlayBaked": true,
+    "thumbnailOverlayBaked": false,
     "thumbnailSource": "dribbble/Studio Website Client Project/thumbnail.png",
     "images": [
       {
@@ -2203,10 +2216,11 @@
   },
   "plaidea": {
     "thumbnail": "/images/plaidea/thumbnail.webp",
-    "thumbnailWidth": 1200,
-    "thumbnailHeight": 675,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "sujoykr/assets/img/single-portfolio/plaidea/plaidea-cover.png",
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
+    "thumbnailPresentation": "artistic",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/plaidea/image2.webp",
@@ -2252,10 +2266,11 @@
   },
   "landify": {
     "thumbnail": "/images/landify/thumbnail.webp",
-    "thumbnailWidth": 1200,
-    "thumbnailHeight": 675,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "sujoykr/assets/img/single-portfolio/Landify/landify-cover.png",
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
+    "thumbnailPresentation": "artistic",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/landify/image2.webp",
@@ -2309,10 +2324,11 @@
   },
   "bizzency": {
     "thumbnail": "/images/bizzency/thumbnail.webp",
-    "thumbnailWidth": 1200,
-    "thumbnailHeight": 675,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "sujoykr/assets/img/single-portfolio/bizzency/bizzency-cover.png",
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
+    "thumbnailPresentation": "artistic",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/bizzency/image2.webp",
@@ -2358,10 +2374,11 @@
   },
   "beatls": {
     "thumbnail": "/images/beatls/thumbnail.webp",
-    "thumbnailWidth": 1200,
-    "thumbnailHeight": 675,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "sujoykr/assets/img/single-portfolio/beatls/beatls-cover.png",
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
+    "thumbnailPresentation": "artistic",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/beatls/image2.webp",
@@ -2391,10 +2408,11 @@
   },
   "estern": {
     "thumbnail": "/images/estern/thumbnail.webp",
-    "thumbnailWidth": 1200,
-    "thumbnailHeight": 675,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "sujoykr/assets/img/single-portfolio/estern/estern-cover.png",
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
+    "thumbnailPresentation": "artistic",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/estern/image2.webp",
@@ -2432,10 +2450,11 @@
   },
   "portability": {
     "thumbnail": "/images/portability/thumbnail.webp",
-    "thumbnailWidth": 1200,
-    "thumbnailHeight": 675,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "sujoykr/assets/img/single-portfolio/portability/portability-cover.png",
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
+    "thumbnailPresentation": "artistic",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/portability/image2.webp",
@@ -2489,10 +2508,11 @@
   },
   "staylowkey": {
     "thumbnail": "/images/staylowkey/thumbnail.webp",
-    "thumbnailWidth": 1200,
-    "thumbnailHeight": 675,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "sujoykr/assets/img/single-portfolio/staylowkey/staylowkey-cover.png",
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
+    "thumbnailPresentation": "artistic",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/staylowkey/image2.webp",
@@ -2554,10 +2574,11 @@
   },
   "kerstfeest": {
     "thumbnail": "/images/kerstfeest/thumbnail.webp",
-    "thumbnailWidth": 1200,
-    "thumbnailHeight": 675,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "sujoykr/assets/img/single-portfolio/kerstfeest/kerstfeest-cover.png",
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
+    "thumbnailPresentation": "artistic",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/kerstfeest/image2.webp",
@@ -2603,10 +2624,11 @@
   },
   "valentina": {
     "thumbnail": "/images/valentina/thumbnail.webp",
-    "thumbnailWidth": 1200,
-    "thumbnailHeight": 675,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "sujoykr/assets/img/single-portfolio/valentina/valentina-cover.png",
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
+    "thumbnailPresentation": "artistic",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/valentina/image2.webp",
@@ -2644,10 +2666,11 @@
   },
   "mapveto": {
     "thumbnail": "/images/mapveto/thumbnail.webp",
-    "thumbnailWidth": 1200,
-    "thumbnailHeight": 675,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "sujoykr/assets/img/single-portfolio/mapveto/mapveto-cover.png",
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
+    "thumbnailPresentation": "artistic",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/mapveto/image2.webp",
@@ -2669,10 +2692,11 @@
   },
   "sketchbox": {
     "thumbnail": "/images/sketchbox/thumbnail.webp",
-    "thumbnailWidth": 1200,
-    "thumbnailHeight": 675,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "sujoykr/assets/img/single-portfolio/sketchbox/sketchbox-cover.png",
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
+    "thumbnailPresentation": "artistic",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/sketchbox/image2.webp",
@@ -2726,10 +2750,11 @@
   },
   "soundboard": {
     "thumbnail": "/images/soundboard/thumbnail.webp",
-    "thumbnailWidth": 1200,
-    "thumbnailHeight": 675,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "sujoykr/assets/img/single-portfolio/soundboard/soundboard-cover.png",
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
+    "thumbnailPresentation": "artistic",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/soundboard/image2.webp",
@@ -2783,10 +2808,11 @@
   },
   "studio-ghibli-movies": {
     "thumbnail": "/images/studio-ghibli-movies/thumbnail.webp",
-    "thumbnailWidth": 1200,
-    "thumbnailHeight": 675,
-    "thumbnailOverlayBaked": true,
-    "thumbnailSource": "sujoykr/assets/img/single-portfolio/ghibli-movies/ghibli-movies-cover.png",
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
+    "thumbnailPresentation": "artistic",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/studio-ghibli-movies/image2.webp",
@@ -2816,11 +2842,11 @@
   },
   "cse302-project": {
     "thumbnail": "/images/cse302-project/thumbnail.webp",
-    "thumbnailWidth": 3200,
-    "thumbnailHeight": 1800,
-    "thumbnailOverlayBaked": true,
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
     "thumbnailPresentation": "artistic",
-    "thumbnailSource": "portfolio-nextjs/docs/design/covers/cse302-project.html",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
     "images": [
       {
         "src": "/images/cse302-project/image1.webp",
