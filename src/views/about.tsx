@@ -5,6 +5,7 @@ import { Arrow } from "@/components/Icons";
 import { BrandBadge } from "@/components/BrandBadge";
 import { DirectionalCard } from "@/components/DirectionalCard";
 import { Headline } from "@/components/Headline";
+import { Tech } from "@/components/Tech";
 import { Tx } from "@/components/Tx";
 import { education, experience, orgBn, stack } from "@/data/profile";
 import { JsonLd } from "@/components/JsonLd";
@@ -84,8 +85,10 @@ export default function About({ lang }: { lang: Lang }) {
             <ul className="chips">
               {group.items.map((item) => (
                 <DirectionalCard as="li" key={item}>
-                  <BrandBadge name={item} />
-                  {item}
+                  <Tech name={item}>
+                    <BrandBadge name={item} />
+                    {item}
+                  </Tech>
                 </DirectionalCard>
               ))}
             </ul>

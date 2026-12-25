@@ -20,6 +20,7 @@ import { CardLinks, ProjectCard } from "@/components/ProjectCard";
 import { LocalTime } from "@/components/LocalTime";
 import { RoleRotator } from "@/components/RoleRotator";
 import { Headline } from "@/components/Headline";
+import { Tech } from "@/components/Tech";
 import { Tx } from "@/components/Tx";
 import { JsonLd } from "@/components/JsonLd";
 import { bnNum, groupLabels } from "@/data/labels";
@@ -165,7 +166,9 @@ export default function Home({ lang }: { lang: Lang }) {
               </p>
               <ul className="tags">
                 {p.displayTechnologies.slice(0, 5).map((t) => (
-                  <li key={t}>{t}</li>
+                  <li key={t}>
+                    <Tech name={t} />
+                  </li>
                 ))}
               </ul>
             </DirectionalCard>
@@ -217,8 +220,10 @@ export default function Home({ lang }: { lang: Lang }) {
               <ul className="chips">
                 {group.items.slice(0, 6).map((item) => (
                   <DirectionalCard as="li" key={item}>
-                    <BrandBadge name={item} />
-                    {item}
+                    <Tech name={item}>
+                      <BrandBadge name={item} />
+                      {item}
+                    </Tech>
                   </DirectionalCard>
                 ))}
               </ul>

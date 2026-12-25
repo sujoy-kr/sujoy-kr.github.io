@@ -6,6 +6,7 @@ import { projects } from "@/data/projects";
 import projectSeo from "@/data/project-seo.json";
 import { Gallery } from "@/components/Gallery";
 import { Arrow } from "@/components/Icons";
+import { Tech } from "@/components/Tech";
 import { Tx } from "@/components/Tx";
 import { groupLabels } from "@/data/labels";
 import { ReclaimReadme } from "@/components/ReclaimReadme";
@@ -161,7 +162,9 @@ export default function ProjectPage({ lang, slug }: { lang: Lang; slug: string }
           {p.displayTechnologies.length > 0 && (
             <ul className="tags">
               {p.displayTechnologies.map((t) => (
-                <li key={t}>{t}</li>
+                <li key={t}>
+                  <Tech name={t} />
+                </li>
               ))}
             </ul>
           )}

@@ -1,6 +1,7 @@
 "use client";
-import { useLayoutEffect, useRef, useState } from "react";
-import { groups, projects } from "@/data/projects";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useLayoutEffect, useRef, useState } from "react";
+import { findTechnology, groups, projects } from "@/data/projects";
 import { bnNum, groupLabels } from "@/data/labels";
 import { useGlide } from "@/lib/glide";
 import { useLang } from "@/lib/lang";
@@ -63,10 +64,18 @@ function rearrange(list: HTMLElement, before: Map<string, { card: HTMLElement; b
   }
 }
 
+/** Reports `?tech=` from the address. On its own so that the project list itself stays in the static HTML. */
+function TechParam({ onChange }: { onChange: (tech: string | null) => void }) {
+  const tech = findTechnology(useSearchParams().get("tech") ?? "") ?? null;
+  useLayoutEffect(() => onChange(tech), [tech, onChange]);
+  return null;
+}
+
 export function ProjectExplorer() {
   const lang = useLang();
   const [group, setGroup] = useState<string>("All work");
   const [query, setQuery] = useState("");
+  const [tech, setTech] = useState<string | null>(null);
   const filters = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
   // Card positions just before a change; empty on first paint, which has its own entrance.
@@ -75,6 +84,7 @@ export function ProjectExplorer() {
     (p) =>
       (group === "All work" ||
         (group === "Featured" ? p.featured : p.group === group)) &&
+      (!tech || p.technologies.includes(tech)) &&
       `${p.title} ${p.pitch} ${p.bn.pitch} ${p.technologies.join(" ")}`
         .toLowerCase()
         .includes(query.toLowerCase().trim()),
@@ -84,6 +94,8 @@ export function ProjectExplorer() {
       ? null
       : new Map(cardsOf(list.current).map((card) => [card.dataset.slug!, { card, box: card.getBoundingClientRect() }]));
   };
+  /** The filter lives in the address, so removing it there is enough: TechParam reports the change. */
+  const clearTech = () => window.history.replaceState(null, "", location.pathname);
   useGlide(filters, '[aria-pressed="true"]', `${group} ${lang}`);
   const selection = shown.map((p) => p.slug).join();
   useLayoutEffect(() => {
@@ -92,6 +104,9 @@ export function ProjectExplorer() {
   }, [selection]);
   return (
     <>
+      <Suspense>
+        <TechParam onChange={setTech} />
+      </Suspense>
       <div className="explorer-tools">
         <div className="filters" role="group" aria-label="Filter projects" ref={filters}>
           <span className="filter-pill" aria-hidden="true" />
@@ -119,6 +134,20 @@ export function ProjectExplorer() {
           }
         />
       </div>
+      {tech && (
+        <button
+          type="button"
+          className="tech-filter"
+          aria-label={lang === "bn" ? `${tech} ফিল্টার সরান` : `Remove filter: ${tech}`}
+          onClick={() => {
+            remember();
+            clearTech();
+          }}
+        >
+          <Tx en={`Built with ${tech}`} bn={`${tech} দিয়ে বানানো`} />
+          <span aria-hidden="true">×</span>
+        </button>
+      )}
       <p className="results-meta" role="status" key={shown.length}>
         {lang === "bn"
           ? `${bnNum(shown.length)}টি প্রজেক্ট`
@@ -146,6 +175,7 @@ export function ProjectExplorer() {
               remember();
               setQuery("");
               setGroup("All work");
+              clearTech();
             }}
           >
             <Tx en="Reset filters" bn="ফিল্টার মুছে দিন" />

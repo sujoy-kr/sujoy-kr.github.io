@@ -57,6 +57,9 @@ export const projects: Project[] = data.map((project) => {
     },
   };
 });
+const technologies = new Map(projects.flatMap((p) => p.technologies.map((t) => [t.toLowerCase(), t] as const)));
+/** The technology as projects spell it, or undefined when no project uses it. */
+export const findTechnology = (name: string) => technologies.get(name.trim().toLowerCase());
 export const featured = projects.filter((p) => p.featured);
 export const groups = [
   "All work",

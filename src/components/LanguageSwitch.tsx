@@ -101,7 +101,7 @@ export function LanguageSwitch() {
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                   e.preventDefault();
                   setOpen(false);
-                  if (code !== lang) change(href);
+                  if (code !== lang) change(href + location.search); // keeps a technology filter
                 }}
               >
                 <Flag />
