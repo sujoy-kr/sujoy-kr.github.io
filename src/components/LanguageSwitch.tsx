@@ -1,13 +1,30 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { FlagBD, FlagUK } from "./Flags";
 import { setLang, useLang, type Lang } from "@/lib/lang";
+import { reduced } from "@/lib/motion";
 
 const options: { code: Lang; label: string; Flag: typeof FlagUK }[] = [
   { code: "en", label: "English", Flag: FlagUK },
   { code: "bn", label: "বাংলা", Flag: FlagBD },
 ];
+
+/** Swaps every text on the page in one soft cross-fade. */
+function fadeTo(change: () => void) {
+  // The other language's heading appears for the first time now; it should fade with the rest, not rise again.
+  document.querySelector("h1")?.setAttribute("data-still", "");
+  if (!document.startViewTransition || reduced()) return change();
+  const root = document.documentElement;
+  root.dataset.vt = "lang";
+  const transition = document.startViewTransition(() => flushSync(change));
+  const done = () => {
+    if (root.dataset.vt === "lang") delete root.dataset.vt;
+  };
+  transition.ready.catch(() => {}); // skipped, e.g. in a hidden tab: the text has changed all the same
+  transition.finished.then(done, done);
+}
 
 export function LanguageSwitch() {
   const lang = useLang();
@@ -55,8 +72,11 @@ export function LanguageSwitch() {
                 aria-selected={code === lang}
                 lang={code}
                 onClick={() => {
-                  setLang(code);
-                  setOpen(false);
+                  if (code === lang) return setOpen(false);
+                  fadeTo(() => {
+                    setLang(code);
+                    setOpen(false);
+                  });
                 }}
               >
                 <Flag />

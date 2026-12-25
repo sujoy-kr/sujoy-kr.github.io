@@ -4,6 +4,7 @@ import { PortraitBackdrop } from "@/components/PortraitBackdrop";
 import { Arrow } from "@/components/Icons";
 import { BrandBadge } from "@/components/BrandBadge";
 import { DirectionalCard } from "@/components/DirectionalCard";
+import { Headline } from "@/components/Headline";
 import { Tx } from "@/components/Tx";
 import { education, experience, orgBn, stack } from "@/data/profile";
 import { JsonLd } from "@/components/JsonLd";
@@ -39,12 +40,10 @@ export default function About() {
       />
       <div className="about-layout">
         <div>
-          <h1>
-            <Tx
-              en={<>Hi, I’m Sujoy.<br /><em>I build things that make sense.</em></>}
-              bn={<>নমস্কার, আমি সুজয়।<br /><em>যা বানাই, ভেবেচিন্তে বানাই।</em></>}
-            />
-          </h1>
+          <Headline
+            en={["Hi, I’m Sujoy.", <em key="em">I build things that make sense.</em>]}
+            bn={["নমস্কার, আমি সুজয়।", <em key="em">যা বানাই, ভেবেচিন্তে বানাই।</em>]}
+          />
           <p className="lead">
             <Tx
               en="A full-stack developer based in Bangladesh, working across websites, applications, and the systems that support them."

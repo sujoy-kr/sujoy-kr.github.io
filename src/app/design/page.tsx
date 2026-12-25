@@ -2,6 +2,7 @@ import { GradientBackdrop } from "@/components/GradientBackdrop";
 import type { Metadata } from "next";
 import { designs } from "@/data/designs";
 import { DesignCard } from "@/components/DesignCard";
+import { Headline } from "@/components/Headline";
 import { Tx } from "@/components/Tx";
 import { JsonLd } from "@/components/JsonLd";
 import { abs, breadcrumbs, NAME, SITE_URL, pageMetadata } from "@/lib/seo";
@@ -67,9 +68,10 @@ export default function Design() {
         ]}
       />
       <header className="page-head">
-        <h1>
-          <Tx en={<>Interfaces I’ve <em>designed.</em></>} bn={<>আমার করা <em>ইন্টারফেস ডিজাইন।</em></>} />
-        </h1>
+        <Headline
+          en={[<>Interfaces I’ve <em>designed.</em></>]}
+          bn={[<>আমার করা <em>ইন্টারফেস ডিজাইন।</em></>]}
+        />
         <p className="lead">
           <Tx
             en="Landing pages, product pages, dashboards and app concepts, first shared on Dribbble."

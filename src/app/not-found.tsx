@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Headline } from "@/components/Headline";
 import { Tx } from "@/components/Tx";
 
 export const metadata: Metadata = {
@@ -11,9 +12,10 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main id="main" className="wrap page">
-      <h1>
-        <Tx en="This page wandered off." bn="পেজটা খুঁজে পাওয়া গেল না।" />
-      </h1>
+      <Headline
+        en={["This page wandered off."]}
+        bn={["পেজটা খুঁজে পাওয়া গেল না।"]}
+      />
       <p className="lead">
         <Tx
           en="There’s plenty of work to explore back in the collection."

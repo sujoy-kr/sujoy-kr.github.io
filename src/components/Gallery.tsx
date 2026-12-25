@@ -4,7 +4,28 @@ import Image from "next/image";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ProjectImage } from "@/data/projects";
 import { Tx } from "./Tx";
+import { EASE, painted, reduced } from "@/lib/motion";
 import { layoutColumns, layoutRows } from "@/lib/rows";
+
+type Box = { left: number; top: number; width: number };
+
+/** The part of the viewer's image element the picture really covers (`object-fit: contain` leaves margins). */
+function pictureBox(element: DOMRect, ratio: number): Box {
+  const width = Math.min(element.width, element.height * ratio);
+  return {
+    left: element.left + (element.width - width) / 2,
+    top: element.top + (element.height - width / ratio) / 2,
+    width,
+  };
+}
+
+/** Transform (origin: top left) that makes a picture resting at `rest` inside `element` appear at `target`. */
+function placeAt(target: Box, rest: Box, element: DOMRect) {
+  const scale = target.width / rest.width;
+  const x = target.left - element.left - (rest.left - element.left) * scale;
+  const y = target.top - element.top - (rest.top - element.top) * scale;
+  return `translate(${x}px, ${y}px) scale(${scale})`;
+}
 
 type GalleryProject = {
   title: string;
@@ -34,6 +55,10 @@ export function Gallery({
   const [selected, setSelected] = useState(0);
   const [zoom, setZoom] = useState(1);
   const [open, setOpen] = useState(false);
+  /** The picture being replaced and the direction of travel, while both are on screen. */
+  const [leaving, setLeaving] = useState<{ index: number; step: number } | null>(null);
+  const wanted = useRef(0);
+  const closing = useRef(false);
   const current = p.images[selected];
   const ratios = useMemo(
     () => p.images.map((i) => (i.width ?? 1440) / (i.height ?? 1000)),
@@ -52,18 +77,98 @@ export function Gallery({
     [ratios, wideColumns],
   );
   const open_ = (index: number) => {
+    wanted.current = index;
+    closing.current = false;
     setSelected(index);
+    setLeaving(null);
     setZoom(1);
     setOpen(true);
     dialog.current?.showModal();
   };
+  /** The visible thumbnail of an image (the wide and narrow layouts are both in the page). */
+  const thumbnail = (index: number) =>
+    [...(dialog.current?.parentElement?.querySelectorAll<HTMLElement>(`.gallery-zoom[data-index="${index}"]`) ?? [])].find(
+      (button) => button.offsetWidth > 0,
+    );
+  const picture = () => stage.current?.querySelector<HTMLImageElement>("img:not([data-leaving])");
+
+  // Opening: the picture grows out of its thumbnail.
+  useLayoutEffect(() => {
+    const image = picture();
+    const thumb = thumbnail(selected);
+    if (!open || !image || !thumb || reduced()) return;
+    let stopped = false;
+    let flight: Animation | undefined;
+    const viewer = dialog.current!;
+    image.style.visibility = "hidden";
+    viewer.dataset.moving = "";
+    const land = () => {
+      image.style.visibility = "";
+      thumb.style.visibility = "";
+      delete viewer.dataset.moving;
+    };
+    void painted(image, 200).then(() => {
+      if (stopped) return;
+      const element = image.getBoundingClientRect();
+      const rest = pictureBox(element, ratios[selected]);
+      image.style.visibility = "";
+      thumb.style.visibility = "hidden";
+      flight = image.animate(
+        [{ transform: placeAt(thumb.getBoundingClientRect(), rest, element) }, { transform: "none" }],
+        { duration: 480, easing: EASE },
+      );
+      flight.finished.then(land, () => {});
+    });
+    return () => {
+      stopped = true;
+      flight?.cancel();
+      land();
+    };
+    // Only when the viewer opens: moving between pictures has its own animation.
+  }, [open]);
+
+  /** Closing: the picture shrinks back into its thumbnail, wherever the visitor has moved to since. */
+  const close = async () => {
+    const viewer = dialog.current;
+    if (!viewer?.open || closing.current) return;
+    const image = picture();
+    const thumb = thumbnail(selected);
+    if (!image || !thumb || reduced()) return viewer.close();
+    closing.current = true;
+    const from = pictureBox(image.getBoundingClientRect(), ratios[selected]);
+    image.getAnimations().forEach((animation) => animation.cancel());
+    viewer.dataset.moving = "";
+    viewer.dataset.closing = "";
+    // Pictures further down may still be waiting for their entrance; the page behind must be ready to be seen.
+    viewer.parentElement?.querySelectorAll('.gallery-zoom[data-rise="wait"]').forEach((item) => item.removeAttribute("data-rise"));
+    const seen = thumb.getBoundingClientRect();
+    const middle = (seen.top + seen.bottom) / 2;
+    if (middle < 80 || middle > innerHeight - 40) thumb.scrollIntoView({ block: "center", behavior: "instant" });
+    thumb.style.visibility = "hidden";
+    const element = image.getBoundingClientRect();
+    const rest = pictureBox(element, ratios[selected]);
+    const flight = image.animate(
+      [{ transform: placeAt(from, rest, element) }, { transform: placeAt(thumb.getBoundingClientRect(), rest, element) }],
+      { duration: 400, easing: EASE, fill: "forwards" },
+    );
+    await flight.finished.catch(() => {});
+    thumb.style.visibility = "";
+    if (!closing.current) return; // the browser closed it first
+    viewer.close();
+    thumb.focus({ preventScroll: true });
+  };
 
   useEffect(() => {
     if (!open) return;
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    // Lock the page itself (a scroll container on the body would unpin the sticky header) and keep the scrollbar's width.
+    const root = document.documentElement;
+    const { overflow } = root.style;
+    const { paddingRight } = document.body.style;
+    document.body.style.paddingRight = `${innerWidth - root.clientWidth}px`;
+    root.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = overflow;
+      root.style.overflow = overflow;
+      document.body.style.paddingRight = paddingRight;
     };
   }, [open]);
 
@@ -102,9 +207,19 @@ export function Gallery({
   const changeZoom = (amount: number) =>
     setZoom((value) => Math.min(8, Math.max(1, value + amount)));
   const move = (step: number) => {
-    setSelected((index) => (index + step + p.images.length) % p.images.length);
-    setZoom(1);
-    if (stage.current) stage.current.scrollTo(0, 0);
+    if (p.images.length < 2 || closing.current) return;
+    const index = (wanted.current + step + p.images.length) % p.images.length;
+    wanted.current = index;
+    // Keep the current picture until the next one can be painted, so there is never a blank moment in between.
+    const next = new window.Image();
+    next.src = p.images[index].src;
+    void painted(next, 400).then(() => {
+      if (wanted.current !== index || closing.current || !dialog.current?.open) return;
+      setLeaving(zoom === 1 && !reduced() ? { index: selected, step } : null);
+      setSelected(index);
+      setZoom(1);
+      stage.current?.scrollTo(0, 0);
+    });
   };
 
   return (
@@ -124,6 +239,7 @@ export function Gallery({
                     <button
                       key={image.src}
                       className="gallery-zoom"
+                      data-index={index}
                       aria-label={`Enlarge ${p.title}: ${image.caption}`}
                       onClick={() => open_(index)}
                     >
@@ -154,6 +270,7 @@ export function Gallery({
                     <figure key={image.src} style={{ flexGrow: Math.round(ratios[index] * 1000) }}>
                       <button
                         className="gallery-zoom"
+                      data-index={index}
                         aria-label={`Enlarge ${p.title}: ${image.caption}`}
                         onClick={() => open_(index)}
                       >
@@ -177,13 +294,21 @@ export function Gallery({
         ref={dialog}
         className="lightbox"
         aria-label={`${p.title} enlarged image`}
+        onCancel={(event) => {
+          event.preventDefault();
+          void close();
+        }}
         onClose={() => {
+          closing.current = false;
+          delete dialog.current?.dataset.moving;
+          delete dialog.current?.dataset.closing;
           setOpen(false);
+          setLeaving(null);
           setZoom(1);
           drag.current = null;
         }}
         onClick={(event) => {
-          if (event.target === event.currentTarget) dialog.current?.close();
+          if (event.target === event.currentTarget) void close();
         }}
         onKeyDown={(event) => {
           if (event.key === "ArrowRight") {
@@ -215,7 +340,7 @@ export function Gallery({
           <button
             autoFocus
             className="lightbox-close"
-            onClick={() => dialog.current?.close()}
+            onClick={() => void close()}
             aria-label="Close enlarged image"
           >
             <Tx en="Close ×" bn="বন্ধ করুন ×" />
@@ -248,7 +373,7 @@ export function Gallery({
               )
                 return;
             }
-            dialog.current?.close();
+            void close();
           }}
           onTouchStart={(event) => {
             swipe.current =
@@ -317,7 +442,25 @@ export function Gallery({
             className="lightbox-canvas"
             style={{ width: `${zoom * 100}%`, height: `${zoom * 100}%` }}
           >
-            {open && <img src={current.src} alt={current.caption} draggable={false} />}
+            {open && leaving && (
+              <img
+                key={`leaving-${leaving.index}-${selected}`}
+                data-leaving={leaving.step}
+                src={p.images[leaving.index].src}
+                alt=""
+                draggable={false}
+              />
+            )}
+            {open && (
+              <img
+                key={current.src}
+                data-arriving={leaving?.step}
+                src={current.src}
+                alt={current.caption}
+                draggable={false}
+                onAnimationEnd={() => setLeaving(null)}
+              />
+            )}
           </div>
         </div>
         <div className="lightbox-bottom">

@@ -8,7 +8,7 @@ import { DirectionalCard } from "./DirectionalCard";
 
 export function ProjectCard({ project: p }: { project: Project }) {
   return (
-    <DirectionalCard>
+    <DirectionalCard data-slug={p.slug}>
       <div className="card-media">
         <Link
           href={`/projects/${p.slug}/`}

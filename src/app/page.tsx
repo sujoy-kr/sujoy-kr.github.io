@@ -19,6 +19,7 @@ import { DirectionalCard } from "@/components/DirectionalCard";
 import { CardLinks, ProjectCard } from "@/components/ProjectCard";
 import { LocalTime } from "@/components/LocalTime";
 import { RoleRotator } from "@/components/RoleRotator";
+import { Headline } from "@/components/Headline";
 import { Tx } from "@/components/Tx";
 import { JsonLd } from "@/components/JsonLd";
 import { bnNum, groupLabels } from "@/data/labels";
@@ -74,12 +75,10 @@ export default function Home() {
             <Tx en="Open to projects & opportunities" bn="নতুন কাজ ও সুযোগের খোঁজে আছি" />
             <LocalTime />
           </p>
-          <h1>
-            <Tx
-              en={<>Good ideas.<br />Thoughtful code.<br /><em>Useful things.</em></>}
-              bn={<>ভাবি মন দিয়ে।<br />কোড লিখি যত্নে।<br /><em>বানাই কাজের জিনিস।</em></>}
-            />
-          </h1>
+          <Headline
+            en={["Good ideas.", "Thoughtful code.", <em key="em">Useful things.</em>]}
+            bn={["ভাবি মন দিয়ে।", "কোড লিখি যত্নে।", <em key="em">বানাই কাজের জিনিস।</em>]}
+          />
           <RoleRotator />
           <p className="hero-lead">
             <Tx

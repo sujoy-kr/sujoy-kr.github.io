@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { painted, reduced } from "@/lib/motion";
 
 const MAGNETIC = ".button, .theme-toggle, .menu-button, .lang-button";
 const TILT = ".card";
@@ -22,7 +23,6 @@ const RISERS = [
   ".cover",
   ".next-project",
 ].join(", ");
-const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Distance from the top of the screen to where an item belongs, ignoring any animation that is moving it. */
 function restingTop(item: HTMLElement) {
@@ -55,7 +55,8 @@ function raise(page: HTMLElement, opened: boolean) {
         .filter((entry) => entry.isIntersecting)
         .map(({ target, boundingClientRect: box }) => ({ item: target as HTMLElement, top: box.top, left: box.left }));
       arrived.forEach(({ item }) => io.unobserve(item));
-      send(arrived, "now");
+      // The image viewer may have revealed some already.
+      send(arrived.filter(({ item }) => item.dataset.rise === "wait"), "now");
     },
     { rootMargin: "0px 0px -6% 0px" },
   );
@@ -153,7 +154,7 @@ export function Alive() {
     const instantly = (top: number) => window.scrollTo({ top, behavior: "instant" });
     // Covers are usually cached already; give them a moment to decode so they never flash empty.
     const decoded = (image: HTMLImageElement | null | undefined) =>
-      image && Promise.race([image.decode().catch(() => {}), new Promise((r) => setTimeout(r, 150))]);
+      image && painted(image, 150);
 
     const still = () => !document.startViewTransition || reduced(); // no transitions here: unsupported or unwanted
 

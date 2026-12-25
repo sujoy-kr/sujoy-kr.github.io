@@ -99,6 +99,7 @@ export function DirectionalCard({
   as?: "article" | "li" | "a" | "link";
   /** `full` makes the lit circle grow until it covers the whole element (buttons). */
   fill?: "full";
+  "data-slug"?: string;
 } & Pick<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "target" | "rel">) {
   const enter = (e: PointerEvent<HTMLElement>) => {
     if (e.pointerType === "touch") return;

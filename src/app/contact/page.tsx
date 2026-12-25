@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Arrow } from "@/components/Icons";
 import { BrandBadge } from "@/components/BrandBadge";
 import { DirectionalCard } from "@/components/DirectionalCard";
+import { Headline } from "@/components/Headline";
 import { Tx } from "@/components/Tx";
 import { JsonLd } from "@/components/JsonLd";
 import { NAME, PROFILES, SITE_URL, abs, breadcrumbs, pageMetadata } from "@/lib/seo";
@@ -33,12 +34,10 @@ export default function Contact() {
           ]),
         ]}
       />
-      <h1>
-        <Tx
-          en={<>Great work starts<br />with <em>a conversation.</em></>}
-          bn={<>ভালো কাজের শুরু<br /><em>একটু আলাপ থেকে।</em></>}
-        />
-      </h1>
+      <Headline
+        en={["Great work starts", <>with <em>a conversation.</em></>]}
+        bn={["ভালো কাজের শুরু", <em key="em">একটু আলাপ থেকে।</em>]}
+      />
       <p className="lead">
         <Tx
           en="Have a business workflow to improve, a website to build, or a team I could be part of? I’d like to hear about it."

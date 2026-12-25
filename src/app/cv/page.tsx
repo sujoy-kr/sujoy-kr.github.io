@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CvViewer } from "@/components/CvViewer";
 import { GradientBackdrop } from "@/components/GradientBackdrop";
 import { JsonLd } from "@/components/JsonLd";
+import { Headline } from "@/components/Headline";
 import { Tx } from "@/components/Tx";
 import { cvUrl } from "@/lib/cv";
 import { NAME, SITE_URL, abs, breadcrumbs, pageMetadata } from "@/lib/seo";
@@ -34,9 +35,10 @@ export default function Cv() {
           ]),
         ]}
       />
-      <h1>
-        <Tx en={<>My <em>CV.</em></>} bn={<>আমার <em>সিভি।</em></>} />
-      </h1>
+      <Headline
+        en={[<>My <em>CV.</em></>]}
+        bn={[<>আমার <em>সিভি।</em></>]}
+      />
       <p className="lead">
         <Tx
           en="My work experience, technical skills, education and selected projects. Read it here or download the PDF."

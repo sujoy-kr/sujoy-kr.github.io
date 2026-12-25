@@ -1,17 +1,76 @@
 "use client";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { groups, projects } from "@/data/projects";
 import { bnNum, groupLabels } from "@/data/labels";
+import { useGlide } from "@/lib/glide";
 import { useLang } from "@/lib/lang";
+import { EASE, reduced } from "@/lib/motion";
 import { ProjectCard } from "./ProjectCard";
 import { Tx } from "./Tx";
+
+const cardsOf = (list: HTMLElement | null) => [...(list?.querySelectorAll<HTMLElement>("[data-slug]") ?? [])];
+const near = (box: DOMRect) => box.bottom > -100 && box.top < innerHeight + 100;
+
+/**
+ * Moves the cards from where they were (`before`) to their places in the new selection. Cards that join it, or come
+ * from far off screen, fade in; cards that left it fade out as copies on top.
+ */
+function rearrange(list: HTMLElement, before: Map<string, { card: HTMLElement; box: DOMRect }>) {
+  const cards = cardsOf(list);
+  cards.forEach((card) => card.getAnimations().forEach((a) => a.id === "rearrange" && a.cancel()));
+  list.querySelectorAll(".card-ghost").forEach((ghost) => ghost.remove());
+  // Read every position first, then animate, so the browser lays the page out only once.
+  const places = cards.map((card) => ({ card, box: card.getBoundingClientRect(), old: before.get(card.dataset.slug!) }));
+  const origin = list.getBoundingClientRect();
+  let joined = 0;
+  for (const { card, box, old } of places) {
+    before.delete(card.dataset.slug!);
+    if (!near(box)) continue;
+    if (old && near(old.box)) {
+      const [x, y] = [old.box.left - box.left, old.box.top - box.top];
+      if (Math.abs(x) + Math.abs(y) < 1) continue;
+      // Above the cards that fade in and out around it.
+      card.animate(
+        [{ translate: `${x}px ${y}px`, zIndex: 2 }, { translate: "0 0", zIndex: 2 }],
+        { id: "rearrange", duration: 550, easing: EASE },
+      );
+    } else {
+      card.animate([{ opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1 }], {
+        id: "rearrange",
+        duration: 450,
+        delay: 160 + Math.min(joined++, 8) * 35,
+        easing: EASE,
+        fill: "backwards",
+      });
+    }
+  }
+  for (const { card, box } of before.values()) {
+    if (!near(box)) continue;
+    const ghost = card.cloneNode(true) as HTMLElement;
+    ghost.classList.add("card-ghost");
+    ghost.removeAttribute("data-slug");
+    ghost.inert = true;
+    ghost.setAttribute("aria-hidden", "true");
+    Object.assign(ghost.style, {
+      left: `${box.left - origin.left}px`,
+      top: `${box.top - origin.top}px`,
+      width: `${box.width}px`,
+      height: `${box.height}px`,
+    });
+    list.append(ghost);
+    const fade = ghost.animate([{ opacity: 1, scale: 1 }, { opacity: 0, scale: 0.96 }], { duration: 220, easing: "ease-out", fill: "forwards" });
+    fade.finished.then(() => ghost.remove(), () => ghost.remove());
+  }
+}
 
 export function ProjectExplorer() {
   const lang = useLang();
   const [group, setGroup] = useState<string>("All work");
   const [query, setQuery] = useState("");
-  // Only animate after the visitor changes a filter, never on first paint.
-  const [swaps, setSwaps] = useState(0);
+  const filters = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  // Card positions just before a change; empty on first paint, which has its own entrance.
+  const before = useRef<Map<string, { card: HTMLElement; box: DOMRect }> | null>(null);
   const shown = projects.filter(
     (p) =>
       (group === "All work" ||
@@ -20,15 +79,27 @@ export function ProjectExplorer() {
         .toLowerCase()
         .includes(query.toLowerCase().trim()),
   );
+  const remember = () => {
+    before.current = reduced()
+      ? null
+      : new Map(cardsOf(list.current).map((card) => [card.dataset.slug!, { card, box: card.getBoundingClientRect() }]));
+  };
+  useGlide(filters, '[aria-pressed="true"]', `${group} ${lang}`);
+  const selection = shown.map((p) => p.slug).join();
+  useLayoutEffect(() => {
+    if (list.current && before.current) rearrange(list.current, before.current);
+    before.current = null;
+  }, [selection]);
   return (
     <>
       <div className="explorer-tools">
-        <div className="filters" role="group" aria-label="Filter projects">
+        <div className="filters" role="group" aria-label="Filter projects" ref={filters}>
+          <span className="filter-pill" aria-hidden="true" />
           {groups.map((g) => (
             <button key={g} aria-pressed={group === g} onClick={() => {
                 if (g === group) return;
+                remember();
                 setGroup(g);
-                setSwaps((n) => n + 1);
               }}>
               <Tx en={g} bn={groupLabels[g]} />
             </button>
@@ -39,7 +110,10 @@ export function ProjectExplorer() {
           className="search"
           aria-label={lang === "bn" ? "প্রজেক্ট খুঁজুন" : "Search projects"}
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => {
+            remember();
+            setQuery(e.target.value);
+          }}
           placeholder={
             lang === "bn" ? "প্রজেক্ট বা টেকনোলজি খুঁজুন…" : "Search projects or technologies…"
           }
@@ -51,11 +125,11 @@ export function ProjectExplorer() {
           : `${shown.length} project${shown.length === 1 ? "" : "s"}`}
       </p>
       {shown.length ? (
-        <section>
+        <section className="project-list" ref={list}>
           <h2 className="sr-only">
             <Tx en="Project list" bn="প্রজেক্টের তালিকা" />
           </h2>
-          <div className={swaps ? "grid swapping" : "grid"} key={group}>
+          <div className="grid">
             {shown.map((p) => (
               <ProjectCard key={p.slug} project={p} />
             ))}
@@ -69,9 +143,9 @@ export function ProjectExplorer() {
           <button
             className="button"
             onClick={() => {
+              remember();
               setQuery("");
               setGroup("All work");
-              setSwaps((n) => n + 1);
             }}
           >
             <Tx en="Reset filters" bn="ফিল্টার মুছে দিন" />

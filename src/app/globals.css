@@ -246,6 +246,53 @@ h3 {
   color: var(--ink);
   border-color: var(--accent);
 }
+/* One underline for the whole menu that slides to the page you open (placed by useGlide); links keep their own until then. */
+.nav-line {
+  display: none;
+}
+@media (min-width: 821px) {
+  .header nav {
+    position: relative;
+  }
+  .header nav[data-glide] a[aria-current="page"] {
+    border-color: transparent;
+  }
+  .header nav[data-glide] .nav-line {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--w, 0);
+    height: 1px;
+    background: var(--accent);
+    translate: var(--x, 0) calc(var(--y, 0px) + var(--h, 0px) - 1px);
+    pointer-events: none;
+    /* drawn live above page transitions, so it slides instead of cross-fading with its old self */
+    view-transition-name: nav-line;
+  }
+  .header nav[data-glide="none"] .nav-line {
+    opacity: 0;
+  }
+  .header nav[data-glide="set"] .nav-line {
+    transition: opacity 0.3s ease;
+  }
+  .header nav[data-glide="on"] .nav-line {
+    transition: translate 0.5s cubic-bezier(0.3, 0.1, 0.2, 1), width 0.5s cubic-bezier(0.3, 0.1, 0.2, 1), opacity 0.3s ease;
+  }
+}
+::view-transition-group(nav-line) {
+  z-index: 3;
+  animation: none;
+}
+::view-transition-old(nav-line) {
+  display: none;
+}
+::view-transition-new(nav-line) {
+  animation: none;
+}
+:root[data-vt] .nav-line {
+  view-transition-name: none !important;
+}
 .header-actions {
   order: 1;
   display: flex;
@@ -625,6 +672,45 @@ h3 {
   font-size: 0.9rem;
   transition: color 0.2s, border-color 0.2s;
 }
+/* The selected button's outline, sliding from one filter to the next (placed by useGlide). */
+.filters {
+  position: relative;
+  isolation: isolate;
+}
+.filter-pill {
+  display: none;
+}
+.filters[data-glide] .filter-pill {
+  display: block;
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: var(--w, 0);
+  height: var(--h, 0);
+  translate: var(--x, 0) var(--y, 0);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  pointer-events: none;
+}
+.filters[data-glide="on"] .filter-pill {
+  transition: translate 0.45s cubic-bezier(0.3, 0.1, 0.2, 1), width 0.45s cubic-bezier(0.3, 0.1, 0.2, 1),
+    height 0.45s cubic-bezier(0.3, 0.1, 0.2, 1);
+}
+.filters[data-glide] button[aria-pressed="true"] {
+  border-color: transparent;
+  background: none;
+}
+.project-list {
+  position: relative;
+}
+.card-ghost {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  pointer-events: none;
+}
 .filters button:hover {
   color: var(--ink);
 }
@@ -794,6 +880,32 @@ h3 {
   gap: 32px;
   border-top: 1px solid var(--line);
   padding: 20px 0;
+}
+/* An accent line draws itself along each entry's rule as it scrolls into the page. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes draw-line {
+      from {
+        scale: 0 1;
+      }
+    }
+    .timeline-row {
+      position: relative;
+    }
+    .timeline-row::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(to right, var(--accent), color-mix(in srgb, var(--accent) 25%, transparent));
+      transform-origin: 0 50%;
+      animation: draw-line linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+  }
 }
 .timeline-row h3 {
   font-size: 1.15rem;
@@ -1268,13 +1380,91 @@ h3 {
   cursor: grab;
 }
 .lightbox-canvas {
+  display: grid;
+  grid-template: 100% / 100%;
   min-width: 100%;
 }
 .lightbox-canvas img {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transform-origin: 0 0; /* the viewer places the picture with a transform while it opens and closes */
   width: 100%;
   height: 100%;
   object-fit: contain;
   user-select: none;
+}
+/* The picture flies between its thumbnail and the viewer (Gallery.tsx) while everything around it fades. */
+.lightbox-stage[data-zoomed="false"] {
+  overflow: hidden;
+}
+.lightbox[data-moving] {
+  overflow: hidden;
+}
+.lightbox[data-moving] .lightbox-stage {
+  overflow: visible;
+  position: relative;
+  z-index: 1;
+}
+.lightbox[data-closing] {
+  pointer-events: none;
+}
+@keyframes viewer-tint {
+  from {
+    background-color: transparent;
+  }
+}
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+    translate: calc(var(--step) * 56px) 0;
+  }
+}
+@keyframes viewer-out {
+  to {
+    opacity: 0;
+    translate: calc(var(--step) * -56px) 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] {
+    animation: viewer-tint 0.4s ease both;
+  }
+  .lightbox[open]::backdrop,
+  .lightbox[open] > :is(.lightbox-toolbar, .lightbox-bottom) {
+    animation: fade-in 0.4s ease both;
+  }
+  .lightbox[data-closing] {
+    animation: viewer-tint-out 0.38s ease both;
+  }
+  .lightbox[data-closing]::backdrop {
+    animation: viewer-fade-out 0.38s ease both;
+  }
+  .lightbox[data-closing] > :is(.lightbox-toolbar, .lightbox-bottom) {
+    animation: viewer-fade-out 0.2s ease both;
+  }
+  .lightbox-canvas img[data-arriving] {
+    animation: viewer-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .lightbox-canvas img[data-leaving] {
+    pointer-events: none;
+    animation: viewer-out 0.3s ease both;
+  }
+  .lightbox-canvas img:is([data-arriving="1"], [data-leaving="1"]) {
+    --step: 1;
+  }
+  .lightbox-canvas img:is([data-arriving="-1"], [data-leaving="-1"]) {
+    --step: -1;
+  }
+}
+@keyframes viewer-tint-out {
+  to {
+    background-color: transparent;
+  }
+}
+@keyframes viewer-fade-out {
+  to {
+    opacity: 0;
+  }
 }
 .zoom-controls {
   display: flex;
@@ -1852,6 +2042,35 @@ main {
 .page > *,
 .wrap.page > * {
   animation: rise-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+/* Page headings rise in line by line, once: not after a language switch, nor when returning to a list. */
+.line {
+  display: block;
+}
+@keyframes line-in {
+  from {
+    opacity: 0;
+    translate: 0 0.55em;
+  }
+}
+.hero-copy > h1.headline,
+.page > h1.headline {
+  animation: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .headline .line {
+    animation: line-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.04s backwards;
+  }
+  .headline .line:nth-child(2) {
+    animation-delay: 0.14s;
+  }
+  .headline .line:nth-child(3) {
+    animation-delay: 0.24s;
+  }
+  .headline[data-still] .line,
+  main[data-returned] .line {
+    animation: none;
+  }
 }
 .grid > .card,
 .services > div,
@@ -2579,6 +2798,12 @@ main.detail[data-built],
     animation: none;
   }
 }
+/* Changing the language: a slower, softer fade than between pages. */
+:root[data-vt="lang"]::view-transition-old(root),
+:root[data-vt="lang"]::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: ease-in-out;
+}
 :root[data-vt="theme"] body {
   transition: none;
 }
@@ -2613,25 +2838,7 @@ main.detail[data-built],
   }
 }
 
-/* Project filters: cards re-enter with a stagger when the category changes; the count ticks in. */
-@keyframes swap-in {
-  from {
-    opacity: 0;
-    translate: 0 22px;
-    scale: 0.96;
-  }
-}
-.grid.swapping > .card {
-  animation: swap-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-}
-.grid.swapping > :nth-child(2) { animation-delay: 0.05s; }
-.grid.swapping > :nth-child(3) { animation-delay: 0.1s; }
-.grid.swapping > :nth-child(4) { animation-delay: 0.15s; }
-.grid.swapping > :nth-child(5) { animation-delay: 0.2s; }
-.grid.swapping > :nth-child(6) { animation-delay: 0.25s; }
-.grid.swapping > :nth-child(7) { animation-delay: 0.3s; }
-.grid.swapping > :nth-child(8) { animation-delay: 0.35s; }
-.grid.swapping > :nth-child(n + 9) { animation-delay: 0.4s; }
+/* Project filters: the count ticks in (the cards are moved by ProjectExplorer). */
 .results-meta {
   animation: fade-in 0.4s ease both;
 }

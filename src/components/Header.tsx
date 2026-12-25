@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Tx } from "./Tx";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { ThemeToggle } from "./ThemeToggle";
+import { useGlide } from "@/lib/glide";
 
 const links = [
   { href: "/projects/", en: "Work", bn: "কাজ" },
@@ -18,6 +19,8 @@ export function Header() {
   const [menu, setMenu] = useState(false);
   const header = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const nav = useRef<HTMLElement>(null);
+  useGlide(nav, '[aria-current="page"]', pathname);
   useEffect(() => setMenu(false), [pathname]);
   useEffect(() => {
     if (!menu) return;
@@ -72,7 +75,7 @@ export function Header() {
             </svg>
           </button>
         </div>
-        <nav id="site-nav" aria-label="Main navigation">
+        <nav id="site-nav" aria-label="Main navigation" ref={nav}>
           {links.map((l) => (
             <Link
               key={l.href}
@@ -87,6 +90,7 @@ export function Header() {
               <Tx en={l.en} bn={l.bn} />
             </Link>
           ))}
+          <span className="nav-line" aria-hidden="true" />
         </nav>
       </div>
     </header>

@@ -1,6 +1,7 @@
 import { GradientBackdrop } from "@/components/GradientBackdrop";
 import type { Metadata } from "next";
 import { ProjectExplorer } from "@/components/ProjectExplorer";
+import { Headline } from "@/components/Headline";
 import { Tx } from "@/components/Tx";
 import { JsonLd } from "@/components/JsonLd";
 import { projects } from "@/data/projects";
@@ -41,9 +42,10 @@ export default function Projects() {
         ]}
       />
       <header className="page-head">
-        <h1>
-          <Tx en={<>Things I’ve <em>built.</em></>} bn={<>যা যা <em>বানিয়েছি।</em></>} />
-        </h1>
+        <Headline
+          en={[<>Things I’ve <em>built.</em></>]}
+          bn={[<>যা যা <em>বানিয়েছি।</em></>]}
+        />
         <p className="lead">
           <Tx
             en="Business workflows, mobile companions, and ideas explored in code."
