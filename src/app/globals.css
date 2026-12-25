@@ -491,12 +491,8 @@ h3 {
   border-top: 1px solid var(--line);
   padding-top: 22px;
 }
-.services h2,
 .services h3 {
   margin-bottom: 10px;
-}
-.service-actions {
-  margin-top: 32px;
 }
 .services p {
   color: var(--muted);

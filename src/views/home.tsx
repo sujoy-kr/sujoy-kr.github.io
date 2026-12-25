@@ -183,10 +183,6 @@ export default function Home({ lang }: { lang: Lang }) {
           <h2>
             <Tx en="How I can help" bn="আপনার জন্য যা করতে পারি" />
           </h2>
-          <Link className="text-link" href="/services/">
-            <Tx en="All services" bn="সব সেবা" />
-            <Arrow />
-          </Link>
         </div>
         <div className="services">
           {services.map((s) => (

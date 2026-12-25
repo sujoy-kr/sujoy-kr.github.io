@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
 import { designs } from "@/data/designs";
-import { services } from "@/data/services";
 import { localPath } from "@/lib/locale";
 import { PORTRAIT, abs } from "@/lib/seo";
 
@@ -23,8 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   };
   return [
     ...["/", "/about/"].flatMap((path) => entry(path, PORTRAIT.src)),
-    ...["/cv/", "/projects/", "/design/", "/services/", "/contact/"].flatMap((path) => entry(path)),
-    ...services.flatMap((s) => entry(`/services/${s.slug}/`)),
+    ...["/cv/", "/projects/", "/design/", "/contact/"].flatMap((path) => entry(path)),
     ...projects.flatMap((p) => entry(`/projects/${p.slug}/`, p.thumbnail)),
     ...designs.flatMap((d) => entry(`/design/${d.slug}/`, d.thumbnail.src)),
   ];
