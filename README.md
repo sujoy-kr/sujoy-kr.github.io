@@ -2,8 +2,8 @@
 
 This is the source for my personal portfolio site.
 
-- https://sujoy-kr.github.io
-- https://sujoykr.pages.dev
+- https://sujoykr.pages.dev (main)
+- https://sujoy-kr.github.io (mirror)
 
 ## Contact
 

@@ -24,9 +24,11 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
-      # Site URL is derived from the repo owner (see next.config.ts);
-      # set NEXT_PUBLIC_SITE_URL here to use a custom domain.
+      # Cloudflare Pages is the main site. This copy points its canonicals,
+      # sitemap and structured data there so the two don't compete in search.
       - run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://sujoykr.pages.dev
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
