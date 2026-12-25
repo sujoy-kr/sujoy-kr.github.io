@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import type { ProjectImage } from "@/data/projects";
 import { Tx } from "./Tx";
 import { EASE, painted, reduced } from "@/lib/motion";
@@ -45,18 +46,27 @@ export function Gallery({
   const stage = useRef<HTMLDivElement>(null);
   const previousZoom = useRef(1);
   const dragged = useRef(false);
-  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const canvas = useRef<HTMLDivElement>(null);
+  /** A finger on the picture: where it landed, and its latest place and speed (px/ms). `sideways` is unknown until it moves. */
+  const swipe = useRef<{ x: number; y: number; sideways: boolean | null; dx: number; at: number; speed: number } | null>(null);
+  /** The strip of pictures gliding to its place after a swipe; `finish` takes it there at once. */
+  const glide = useRef<{ animation: Animation; finish: () => void } | null>(null);
   const drag = useRef<{
     x: number;
     y: number;
     left: number;
     top: number;
   } | null>(null);
-  const [selected, setSelected] = useState(0);
+  /** Place in an endless strip that repeats the pictures, so the last one is followed by the first. */
+  const [position, setPosition] = useState(0);
+  const indexAt = (place: number) => ((place % p.images.length) + p.images.length) % p.images.length;
+  const selected = indexAt(position);
+  /** On touch screens the neighbouring pictures wait on both sides, ready to be dragged in. */
+  const [touch, setTouch] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [open, setOpen] = useState(false);
   /** The picture being replaced and the direction of travel, while both are on screen. */
-  const [leaving, setLeaving] = useState<{ index: number; step: number } | null>(null);
+  const [leaving, setLeaving] = useState<{ position: number; step: number } | null>(null);
   const wanted = useRef(0);
   const closing = useRef(false);
   const current = p.images[selected];
@@ -79,7 +89,8 @@ export function Gallery({
   const open_ = (index: number) => {
     wanted.current = index;
     closing.current = false;
-    setSelected(index);
+    setPosition(index);
+    setTouch(window.matchMedia("(any-pointer: coarse)").matches);
     setLeaving(null);
     setZoom(1);
     setOpen(true);
@@ -90,7 +101,7 @@ export function Gallery({
     [...(dialog.current?.parentElement?.querySelectorAll<HTMLElement>(`.gallery-zoom[data-index="${index}"]`) ?? [])].find(
       (button) => button.offsetWidth > 0,
     );
-  const picture = () => stage.current?.querySelector<HTMLImageElement>("img:not([data-leaving])");
+  const picture = () => stage.current?.querySelector<HTMLImageElement>("img[data-current]");
 
   // Opening: the picture grows out of its thumbnail.
   useLayoutEffect(() => {
@@ -127,10 +138,42 @@ export function Gallery({
     // Only when the viewer opens: moving between pictures has its own animation.
   }, [open]);
 
+  const stopGlide = () => {
+    glide.current?.animation.cancel();
+    glide.current = null;
+    if (canvas.current) canvas.current.style.transform = "";
+  };
+  // The picture that was swiped in is now the current one, so the strip starts from the middle again.
+  useLayoutEffect(stopGlide, [position, open]);
+
+  /** Lets go of the strip at `dx`: on to the next picture (`step` 1), the previous one (-1), or back to this one (0). */
+  const release = (dx: number, step: number, speed: number) => {
+    const strip = canvas.current;
+    if (!strip || !stage.current) return;
+    const target = -step * stage.current.clientWidth;
+    // Carry on at about the speed of the finger.
+    const time = Math.min(320, Math.max(140, (Math.abs(target - dx) / Math.max(Math.abs(speed), 0.1)) * 2));
+    const animation = strip.animate([{ transform: `translateX(${dx}px)` }, { transform: `translateX(${target}px)` }], {
+      duration: reduced() ? 0 : time,
+      easing: "cubic-bezier(0.2, 0.7, 0.2, 1)",
+      fill: "forwards",
+    });
+    const finish = () => {
+      if (glide.current?.animation !== animation) return;
+      if (!step) return stopGlide();
+      wanted.current = position + step;
+      setLeaving(null);
+      setPosition(position + step);
+    };
+    glide.current = { animation, finish };
+    animation.finished.then(finish, () => {});
+  };
+
   /** Closing: the picture shrinks back into its thumbnail, wherever the visitor has moved to since. */
   const close = async () => {
     const viewer = dialog.current;
     if (!viewer?.open || closing.current) return;
+    stopGlide();
     const image = picture();
     const thumb = thumbnail(selected);
     if (!image || !thumb || reduced()) return viewer.close();
@@ -191,7 +234,8 @@ export function Gallery({
 
   useLayoutEffect(() => {
     const viewport = stage.current;
-    if (viewport) {
+    if (viewport && zoom === 1) viewport.scrollTo(0, 0);
+    else if (viewport) {
       const factor = zoom / previousZoom.current;
       viewport.scrollLeft =
         (viewport.scrollLeft + viewport.clientWidth / 2) * factor -
@@ -204,19 +248,21 @@ export function Gallery({
   }, [zoom]);
 
   if (!current) return null;
+  const beside = touch && zoom === 1 && p.images.length > 1 ? [position - 1, position + 1] : [];
+  const shown = [...new Set([...beside, position, ...(leaving ? [leaving.position] : [])])].sort((a, b) => a - b);
   const changeZoom = (amount: number) =>
     setZoom((value) => Math.min(8, Math.max(1, value + amount)));
   const move = (step: number) => {
     if (p.images.length < 2 || closing.current) return;
-    const index = (wanted.current + step + p.images.length) % p.images.length;
-    wanted.current = index;
+    const place = wanted.current + step;
+    wanted.current = place;
     // Keep the current picture until the next one can be painted, so there is never a blank moment in between.
     const next = new window.Image();
-    next.src = p.images[index].src;
+    next.src = p.images[indexAt(place)].src;
     void painted(next, 400).then(() => {
-      if (wanted.current !== index || closing.current || !dialog.current?.open) return;
-      setLeaving(zoom === 1 && !reduced() ? { index: selected, step } : null);
-      setSelected(index);
+      if (wanted.current !== place || closing.current || !dialog.current?.open) return;
+      setLeaving(zoom === 1 && !reduced() ? { position, step } : null);
+      setPosition(place);
       setZoom(1);
       stage.current?.scrollTo(0, 0);
     });
@@ -376,25 +422,53 @@ export function Gallery({
             void close();
           }}
           onTouchStart={(event) => {
-            swipe.current =
-              event.touches.length === 1 && zoom <= 1
-                ? { x: event.touches[0].clientX, y: event.touches[0].clientY }
-                : null;
+            const held = swipe.current;
+            swipe.current = null;
+            if (event.touches.length > 1) {
+              if (held?.sideways) release(held.dx, 0, 0);
+              return;
+            }
+            if (zoom > 1 || p.images.length < 2 || closing.current || dialog.current?.dataset.moving !== undefined) return;
+            // A quick second swipe does not wait for the first to come to rest.
+            if (glide.current) flushSync(glide.current.finish);
+            const { clientX: x, clientY: y } = event.touches[0];
+            swipe.current = { x, y, sideways: null, dx: 0, at: event.timeStamp, speed: 0 };
+          }}
+          onTouchMove={(event) => {
+            const held = swipe.current;
+            if (!held || !canvas.current) return;
+            const { clientX, clientY } = event.touches[0];
+            if (held.sideways === null) {
+              const [x, y] = [Math.abs(clientX - held.x), Math.abs(clientY - held.y)];
+              if (Math.max(x, y) < 6) return;
+              held.sideways = x > y;
+              held.x = clientX; // start from here, so the picture does not jump
+              setLeaving(null);
+            }
+            if (!held.sideways) return;
+            dragged.current = true;
+            const dx = clientX - held.x;
+            const elapsed = Math.max(1, event.timeStamp - held.at);
+            held.speed = held.speed * 0.4 + ((dx - held.dx) / elapsed) * 0.6;
+            held.dx = dx;
+            held.at = event.timeStamp;
+            canvas.current.style.transform = `translateX(${dx}px)`;
           }}
           onTouchEnd={(event) => {
-            const start = swipe.current;
+            const held = swipe.current;
             swipe.current = null;
-            if (!start || p.images.length < 2) return;
-            const t = event.changedTouches[0];
-            const dx = t.clientX - start.x;
-            const dy = t.clientY - start.y;
-            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-              dragged.current = true;
-              move(dx < 0 ? 1 : -1);
-            }
+            if (!held?.sideways) return;
+            // Holding still before letting go is not a flick.
+            const speed = event.timeStamp - held.at > 80 ? 0 : held.speed;
+            const flick = Math.abs(speed) > 0.3 && Math.abs(held.dx) > 12;
+            const far = Math.abs(held.dx) > event.currentTarget.clientWidth * 0.25;
+            const goes = flick ? Math.sign(speed) === Math.sign(held.dx) : far;
+            release(held.dx, goes ? -Math.sign(held.dx) : 0, speed);
           }}
           onTouchCancel={() => {
+            const held = swipe.current;
             swipe.current = null;
+            if (held?.sideways) release(held.dx, 0, 0);
           }}
           onPointerDown={(event) => {
             dragged.current = false;
@@ -439,28 +513,29 @@ export function Gallery({
           }}
         >
           <div
+            ref={canvas}
             className="lightbox-canvas"
             style={{ width: `${zoom * 100}%`, height: `${zoom * 100}%` }}
           >
-            {open && leaving && (
-              <img
-                key={`leaving-${leaving.index}-${selected}`}
-                data-leaving={leaving.step}
-                src={p.images[leaving.index].src}
-                alt=""
-                draggable={false}
-              />
-            )}
-            {open && (
-              <img
-                key={current.src}
-                data-arriving={leaving?.step}
-                src={current.src}
-                alt={current.caption}
-                draggable={false}
-                onAnimationEnd={() => setLeaving(null)}
-              />
-            )}
+            {open &&
+              shown.map((place) => {
+                const now = place === position;
+                const step = leaving?.position === place ? leaving.step : undefined;
+                return (
+                  <img
+                    key={place}
+                    data-current={now ? "" : undefined}
+                    data-arriving={now ? leaving?.step : undefined}
+                    data-leaving={now ? undefined : step}
+                    data-side={now || step ? undefined : place - position}
+                    src={p.images[indexAt(place)].src}
+                    alt={now ? current.caption : ""}
+                    aria-hidden={now ? undefined : true}
+                    draggable={false}
+                    onAnimationEnd={now ? () => setLeaving(null) : undefined}
+                  />
+                );
+              })}
           </div>
         </div>
         <div className="lightbox-bottom">

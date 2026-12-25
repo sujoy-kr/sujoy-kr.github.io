@@ -1404,6 +1404,17 @@ h3 {
 /* The picture flies between its thumbnail and the viewer (Gallery.tsx) while everything around it fades. */
 .lightbox-stage[data-zoomed="false"] {
   overflow: hidden;
+  touch-action: none; /* a finger moves the pictures (Gallery.tsx) */
+}
+/* The previous and next picture wait just outside the screen for a swipe. */
+.lightbox-canvas img[data-side] {
+  transform: translateX(calc(100% + 2 * var(--gutter)));
+}
+.lightbox-canvas img[data-side="-1"] {
+  transform: translateX(calc(-100% - 2 * var(--gutter)));
+}
+.lightbox[data-moving] img[data-side] {
+  display: none;
 }
 .lightbox[data-moving] {
   overflow: hidden;
