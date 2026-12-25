@@ -55,6 +55,13 @@ test("curated collection includes 44 projects and 16 client works", () => {
     ["nextset", "hood-up-cse489"],
   );
 });
+test("cards show at most four of a project's own technologies, without repeating Svelte beside SvelteKit", () => {
+  for (const p of data) {
+    assert.ok(p.cardTechnologies.length >= 1 && p.cardTechnologies.length <= 4, p.slug);
+    assert.ok(p.cardTechnologies.every((t) => p.technologies.includes(t)), p.slug);
+    assert.ok(!(p.cardTechnologies.includes("Svelte") && p.cardTechnologies.includes("SvelteKit")), p.slug);
+  }
+});
 test("every project has its own search title and description", () => {
   const seo = JSON.parse(readFileSync(path.join(root, "src/data/project-seo.json"), "utf8"));
   assert.deepEqual(new Set(Object.keys(seo)), new Set(projects.map((p) => p.slug)));

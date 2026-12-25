@@ -4,10 +4,15 @@
     "repo": "GSG-PHP",
     "title": "G.S. Garments Ltd.",
     "group": "Client work",
-    "pitch": "A garment maker’s catalogue in 12 languages that staff update themselves, built in plain PHP 8 with its own router, a CSRF-protected admin and first-party analytics.",
+    "pitch": "A garment maker’s catalogue in 12 languages that staff update themselves. Plain PHP 8 with a secure admin.",
     "technologies": [
       "PHP",
       "PDO",
+      "MariaDB",
+      "JavaScript"
+    ],
+    "cardTechnologies": [
+      "PHP",
       "MariaDB",
       "JavaScript"
     ],
@@ -41,13 +46,19 @@
     "repo": "medikartFrontend",
     "title": "MediKart BD",
     "group": "Client work",
-    "pitch": "An online pharmacy, point of sale and admin in one system, with a SvelteKit front end over a REST API and Redis caching.",
+    "pitch": "An online pharmacy, point of sale and admin in one system. SvelteKit front end over a REST API with Redis caching.",
     "technologies": [
       "Svelte",
       "SvelteKit",
       "JavaScript",
       "Axios",
       "Node.js",
+      "Express",
+      "MongoDB",
+      "Redis"
+    ],
+    "cardTechnologies": [
+      "SvelteKit",
       "Express",
       "MongoDB",
       "Redis"
@@ -78,12 +89,17 @@
     "repo": "NextSet",
     "title": "NextSet",
     "group": "Mobile",
-    "pitch": "A workout tracker that needs no internet and picks up where you left off, even after a crash. Built with Kotlin and Jetpack Compose, saving each session to Room in transactions.",
+    "pitch": "A workout tracker that works offline and resumes after a crash. Kotlin and Compose with transactional storage.",
     "technologies": [
       "Kotlin",
       "Jetpack Compose",
       "Room",
       "Android"
+    ],
+    "cardTechnologies": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Room"
     ],
     "highlights": [
       "Clean-architecture layers (domain / data / notifications / ui) with a shared set-and-rest planner",
@@ -121,13 +137,19 @@
     "repo": "Safoyana-Digital-Print",
     "title": "Safoyana Digital Print",
     "group": "Client work",
-    "pitch": "Order custom prints online and see the price as you choose. Tiered pricing is calculated on the server and order changes are transactional.",
+    "pitch": "Order custom prints online and see the price as you choose. Server-side tiered pricing and transactional orders.",
     "technologies": [
       "Next.js",
       "TypeScript",
       "NestJS",
       "Prisma",
       "PostgreSQL"
+    ],
+    "cardTechnologies": [
+      "Next.js",
+      "NestJS",
+      "PostgreSQL",
+      "Prisma"
     ],
     "highlights": [
       "Configurable print products and quantity-based pricing",
@@ -160,7 +182,7 @@
     "repo": "TalenTrack---AI-Powered-Recruitment-Platform",
     "title": "TalenTrack",
     "group": "AI",
-    "pitch": "Ask questions across a pile of résumés instead of opening each one. A RAG pipeline over pgvector, running entirely on local AI models.",
+    "pitch": "Ask questions across a pile of résumés instead of opening each. A RAG pipeline over pgvector on local AI models.",
     "technologies": [
       "React",
       "Express",
@@ -168,6 +190,12 @@
       "FastAPI",
       "pgvector",
       "Ollama"
+    ],
+    "cardTechnologies": [
+      "React",
+      "FastAPI",
+      "Ollama",
+      "PostgreSQL"
     ],
     "highlights": [
       "RAG pipeline: PDF parsing, embeddings, pgvector cosine-similarity search, LLM answers",
@@ -205,12 +233,18 @@
     "repo": "cosmeticsEcom-frontend",
     "title": "DermaCare",
     "group": "Client work",
-    "pitch": "A cosmetics shop with cart, wishlist and store admin, built in SvelteKit over an authenticated Express API with Redis caching.",
+    "pitch": "A cosmetics shop with a cart, wishlist and store admin. SvelteKit over an authenticated API with Redis caching.",
     "technologies": [
       "Svelte",
       "SvelteKit",
       "JavaScript",
       "Node.js",
+      "Express",
+      "MongoDB",
+      "Redis"
+    ],
+    "cardTechnologies": [
+      "SvelteKit",
       "Express",
       "MongoDB",
       "Redis"
@@ -241,8 +275,12 @@
     "repo": "sujoykr",
     "title": "Clipping",
     "group": "Client work",
-    "pitch": "An order dashboard for a photo-editing service that splits a long order into easy steps: upload, choose a service, review. Built in vanilla JavaScript.",
+    "pitch": "An order dashboard for photo editing: upload, choose a service, review. A multi-step flow in vanilla JavaScript.",
     "technologies": [
+      "JavaScript",
+      "Bootstrap"
+    ],
+    "cardTechnologies": [
       "JavaScript",
       "Bootstrap"
     ],
@@ -270,9 +308,13 @@
     "repo": "LAB-Main-Svelte",
     "title": "Lovebird Association of Bangladesh",
     "group": "Client work",
-    "pitch": "A home for a lovebird club: articles, events and members, plus an editorial admin. Two SvelteKit apps share one API.",
+    "pitch": "A home for a lovebird club, with articles, events and members. Public site and editorial admin share one API.",
     "technologies": [
       "Svelte",
+      "SvelteKit",
+      "JavaScript"
+    ],
+    "cardTechnologies": [
       "SvelteKit",
       "JavaScript"
     ],
@@ -302,8 +344,13 @@
     "repo": "portfolio-site-ratulsaha.dev",
     "title": "Client Portfolio",
     "group": "Client work",
-    "pitch": "Bilingual portfolio for an AI engineer: a static Astro site in English and Bangla, with project case studies, IEEE papers and an on-page CV viewer.",
+    "pitch": "An AI engineer’s portfolio in English and Bangla, with case studies and research papers. A fast static Astro site.",
     "technologies": [
+      "Astro",
+      "TypeScript",
+      "CSS"
+    ],
+    "cardTechnologies": [
       "Astro",
       "TypeScript",
       "CSS"
@@ -336,13 +383,19 @@
     "repo": "PATH-smoking-resumption-prediction-for-CSE366",
     "title": "PATH Smoking Resumption Prediction",
     "group": "Web apps",
-    "pitch": "Estimates how smoking habits may change over time, and shows how uncertain each estimate is. Survival models on PATH Study data with exact Shapley explanations.",
+    "pitch": "Estimates how smoking habits may change, and how sure that is. Survival models with Shapley explanations.",
     "technologies": [
       "Python",
       "Streamlit",
       "NumPy",
       "pandas",
       "scikit-learn"
+    ],
+    "cardTechnologies": [
+      "Python",
+      "Streamlit",
+      "pandas",
+      "NumPy"
     ],
     "highlights": [
       "Three interval-censored survival models, held-out ROC-AUC 0.77–0.82 at 36 months",
@@ -374,13 +427,19 @@
     "repo": "Notepad-AI",
     "title": "Notepad AI",
     "group": "AI",
-    "pitch": "A private notepad that suggests your next words as you type and can chat about your notes. Runs offline on local Ollama models.",
+    "pitch": "A private notepad that suggests your next words and chats about your notes. Runs offline on local Ollama.",
     "technologies": [
       "Next.js",
       "TypeScript",
       "FastAPI",
       "SQLite",
       "Ollama"
+    ],
+    "cardTechnologies": [
+      "Next.js",
+      "FastAPI",
+      "Ollama",
+      "SQLite"
     ],
     "highlights": [
       "Debounced inline completions (3–5 tokens) with sub-100 ms latency targets on CPU",
@@ -418,7 +477,7 @@
     "repo": "Chronic-Kidney-Disease-Classification",
     "title": "Chronic Kidney Disease Classification",
     "group": "AI",
-    "pitch": "Reproducible comparison of six classifiers for chronic kidney disease, with an offline explorer for precision, recall, and missed cases.",
+    "pitch": "Which model spots chronic kidney disease best? Six classifiers compared by precision and missed cases.",
     "technologies": [
       "Python",
       "Jupyter",
@@ -426,6 +485,12 @@
       "scikit-learn",
       "imbalanced-learn",
       "JavaScript"
+    ],
+    "cardTechnologies": [
+      "Python",
+      "scikit-learn",
+      "pandas",
+      "Jupyter"
     ],
     "highlights": [
       "Compared six classifiers using stratified training, validation, and test splits across 400 records",
@@ -457,10 +522,16 @@
     "repo": "Hood-Up-CSE489",
     "title": "Hood Up",
     "group": "Mobile",
-    "pitch": "Book a car service from your phone, even on a weak connection. A native Android app with Firestore security rules and an offline SQLite cache.",
+    "pitch": "Book a car service from your phone, even on a weak signal. Native Android with Firestore rules and an offline cache.",
     "technologies": [
       "Java",
       "Android",
+      "Firebase",
+      "Firestore"
+    ],
+    "cardTechnologies": [
+      "Android",
+      "Java",
       "Firebase",
       "Firestore"
     ],
@@ -500,8 +571,13 @@
     "repo": "Car-shop-management-system-GUI",
     "title": "Car Shop Management System",
     "group": "Desktop",
-    "pitch": "A desktop app for running a car showroom, from browsing and cost estimates to stock and sales. Object-oriented Java with 31 JUnit 5 tests.",
+    "pitch": "Run a car showroom from the desktop, from browsing to sales. Object-oriented Java with 31 JUnit 5 tests.",
     "technologies": [
+      "Java",
+      "Swing",
+      "JUnit 5"
+    ],
+    "cardTechnologies": [
       "Java",
       "Swing",
       "JUnit 5"
@@ -542,12 +618,20 @@
     "repo": "microservice-ecommerce",
     "title": "Microservice Ecommerce",
     "group": "Systems & APIs",
-    "pitch": "The back end of an online shop split into five independent services that communicate through RabbitMQ events, each owning its own data.",
+    "pitch": "The back end of an online shop, split into five services. Each owns its data and talks through RabbitMQ.",
     "technologies": [
       "Node.js",
       "RabbitMQ",
       "Prisma",
       "MongoDB",
+      "Redis",
+      "PostgreSQL",
+      "Elasticsearch"
+    ],
+    "cardTechnologies": [
+      "Node.js",
+      "RabbitMQ",
+      "PostgreSQL",
       "Redis"
     ],
     "highlights": [
@@ -585,11 +669,17 @@
     "repo": "p2p-file-stream",
     "title": "P2P File Stream",
     "group": "Systems & APIs",
-    "pitch": "Send files straight between devices on the same network, with no setup and no server storage. mDNS discovery and direct Node.js streams.",
+    "pitch": "Send files straight between devices on one network, with no setup. mDNS discovery and direct Node.js streams.",
     "technologies": [
       "React",
       "Node.js",
       "Socket.IO",
+      "Bonjour"
+    ],
+    "cardTechnologies": [
+      "Node.js",
+      "Socket.IO",
+      "React",
       "Bonjour"
     ],
     "highlights": [
@@ -627,8 +717,14 @@
     "repo": "Secure-Note-Taking",
     "title": "Secure Note Taking",
     "group": "Web apps",
-    "pitch": "Private notes that stay private, with a shared community space alongside. Ownership and JWT roles are enforced on the server.",
+    "pitch": "Private notes that stay private, plus a shared community space. Ownership and JWT roles checked on the server.",
     "technologies": [
+      "React",
+      "Express",
+      "MongoDB",
+      "JWT"
+    ],
+    "cardTechnologies": [
       "React",
       "Express",
       "MongoDB",
@@ -670,12 +766,17 @@
     "repo": "bdjobs-scraper",
     "title": "BDJobs Scraper",
     "group": "Scripting",
-    "pitch": "Dependency-free Python scraper that reads BDJobs listings and shows which tech stacks employers in Bangladesh ask for, by role and experience.",
+    "pitch": "Which tech skills do employers in Bangladesh want? A dependency-free Python scraper for BDJobs listings.",
     "technologies": [
       "Python",
       "Node.js",
       "Puppeteer",
       "Puppeteer Cluster"
+    ],
+    "cardTechnologies": [
+      "Python",
+      "Node.js",
+      "Puppeteer"
     ],
     "highlights": [
       "Sorts each job by role, main stack and experience level using weighted keyword rules",
@@ -713,10 +814,14 @@
     "repo": "regro-media",
     "title": "Regro Media",
     "group": "Client work",
-    "pitch": "A marketing site for a marketplace-management agency that explains its services and invites enquiries. Reusable SvelteKit components and Tailwind CSS.",
+    "pitch": "An agency site that explains marketplace management and invites enquiries. Reusable SvelteKit section components.",
     "technologies": [
       "SvelteKit",
       "Svelte",
+      "Tailwind CSS"
+    ],
+    "cardTechnologies": [
+      "SvelteKit",
       "Tailwind CSS"
     ],
     "highlights": [
@@ -744,12 +849,18 @@
     "repo": "instagram-clone",
     "title": "Instagram Clone",
     "group": "Web apps",
-    "pitch": "A social app with posts, live messages and notifications, built with Svelte and Express over PostgreSQL and Socket.IO.",
+    "pitch": "A social app with posts, live messages and notifications. Svelte and Express, PostgreSQL and Socket.IO.",
     "technologies": [
       "Svelte",
       "Express",
       "PostgreSQL",
       "Sequelize",
+      "Socket.IO"
+    ],
+    "cardTechnologies": [
+      "Svelte",
+      "Express",
+      "PostgreSQL",
       "Socket.IO"
     ],
     "highlights": [
@@ -782,12 +893,18 @@
     "repo": "group_chat",
     "title": "Group Chat",
     "group": "Web apps",
-    "pitch": "Simple real-time chat rooms with saved history, using Socket.IO for delivery and MongoDB for storage.",
+    "pitch": "Simple chat rooms where messages arrive instantly and stay saved. Socket.IO delivery, MongoDB history.",
     "technologies": [
       "Node.js",
       "Express",
       "Socket.IO",
       "MongoDB"
+    ],
+    "cardTechnologies": [
+      "Node.js",
+      "Socket.IO",
+      "MongoDB",
+      "Express"
     ],
     "highlights": [
       "Socket-based rooms",
@@ -819,11 +936,17 @@
     "repo": "fileShare",
     "title": "FileShare API",
     "group": "Systems & APIs",
-    "pitch": "Upload a file and share a link that expires. A REST API with signed links, email confirmation, Redis caching and rate limiting.",
+    "pitch": "Upload a file and share a link that expires. A REST API with signed links, email confirmation and rate limiting.",
     "technologies": [
       "Node.js",
       "Express",
       "Prisma",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "cardTechnologies": [
+      "Node.js",
+      "Express",
       "PostgreSQL",
       "Redis"
     ],
@@ -862,13 +985,22 @@
     "repo": "photo-editor-backend",
     "title": "Photo Editor Backend",
     "group": "Systems & APIs",
-    "pitch": "The back end that lets several people edit the same image at once: Node.js microservices over RabbitMQ and WebSockets, with Grafana monitoring.",
+    "pitch": "Lets several people edit the same image at once. Node.js microservices over RabbitMQ, with Grafana monitoring.",
     "technologies": [
       "Node.js",
       "Express",
       "RabbitMQ",
       "Redis",
-      "Sharp"
+      "Sharp",
+      "PostgreSQL",
+      "MongoDB",
+      "Socket.IO"
+    ],
+    "cardTechnologies": [
+      "Node.js",
+      "RabbitMQ",
+      "Socket.IO",
+      "Redis"
     ],
     "highlights": [
       "Six-plus Dockerised services: user, image, access, notification, API gateway, Nginx proxy",
@@ -906,12 +1038,17 @@
     "repo": "finshark-backend",
     "title": "FinShark Backend",
     "group": "Systems & APIs",
-    "pitch": "An API for following stocks, discussing them and keeping a portfolio, built in layered ASP.NET Core with JWT authentication.",
+    "pitch": "Follow stocks, discuss them and keep a portfolio. A layered ASP.NET Core API with JWT login and Swagger docs.",
     "technologies": [
       "C#",
       "ASP.NET Core",
       "Entity Framework",
       "JWT"
+    ],
+    "cardTechnologies": [
+      "ASP.NET Core",
+      "C#",
+      "Entity Framework"
     ],
     "highlights": [
       "Controllers → services → repositories → DTO layering with interfaces",
@@ -948,11 +1085,17 @@
     "repo": "BD-Walks",
     "title": "BD Walks API",
     "group": "Systems & APIs",
-    "pitch": "An API for walking routes across Bangladesh, by region and with photos. ASP.NET Core with separate reader and writer roles.",
+    "pitch": "Walking routes across Bangladesh, by region and with photos. An ASP.NET Core API with reader and writer roles.",
     "technologies": [
       "C#",
       "ASP.NET Core",
-      "Entity Framework"
+      "Entity Framework",
+      "SQL Server"
+    ],
+    "cardTechnologies": [
+      "ASP.NET Core",
+      "C#",
+      "SQL Server"
     ],
     "highlights": [
       "JWT with Reader/Writer role policies over region, walk and image CRUD",
@@ -989,11 +1132,17 @@
     "repo": "medicine-data-scraper-with-proxy-rotation",
     "title": "Medicine Data Scraper with Proxy Rotation",
     "group": "Scripting",
-    "pitch": "Collects medicine data from the web and sends it to a product API, unattended. Puppeteer with rotating proxies and automatic restarts.",
+    "pitch": "Collects medicine data and sends it to a product API by itself. Puppeteer with proxies and auto-restart.",
     "technologies": [
       "Node.js",
       "Puppeteer",
-      "Axios"
+      "Axios",
+      "Cheerio"
+    ],
+    "cardTechnologies": [
+      "Node.js",
+      "Puppeteer",
+      "Cheerio"
     ],
     "highlights": [
       "Per-session proxy, viewport and user-agent randomisation with stealth mode",
@@ -1030,8 +1179,11 @@
     "repo": "eAppair",
     "title": "eAppair",
     "group": "Client work",
-    "pitch": "An app landing page built around a distinctive visual identity.",
+    "pitch": "A landing page that introduces a new app and shows what it offers. Custom illustrations and a live particle effect.",
     "technologies": [
+      "JavaScript"
+    ],
+    "cardTechnologies": [
       "JavaScript"
     ],
     "highlights": [
@@ -1064,8 +1216,11 @@
     "repo": "kyra",
     "title": "Kyra",
     "group": "Client work",
-    "pitch": "A finance-themed landing page with a bold visual language.",
+    "pitch": "A finance landing page that refuses to look dull. Bold visuals, custom animation and a layout that fits any screen.",
     "technologies": [
+      "JavaScript"
+    ],
+    "cardTechnologies": [
       "JavaScript"
     ],
     "highlights": [
@@ -1098,8 +1253,12 @@
     "repo": "studio-website",
     "title": "Studio Website",
     "group": "Client work",
-    "pitch": "A website design for a studio client, from homepage to full-page layout.",
+    "pitch": "A website design that shows what a studio does and how to reach it. Full layout, from first screen to last.",
     "technologies": [
+      "UI Design",
+      "Web Design"
+    ],
+    "cardTechnologies": [
       "UI Design",
       "Web Design"
     ],
@@ -1124,8 +1283,12 @@
     "repo": "sujoykr",
     "title": "Plaidea",
     "group": "Client work",
-    "pitch": "A digital agency website with a confident visual identity.",
+    "pitch": "A digital agency site that puts services and work samples up front. A confident look and clear structure.",
     "technologies": [
+      "JavaScript",
+      "Bootstrap"
+    ],
+    "cardTechnologies": [
       "JavaScript",
       "Bootstrap"
     ],
@@ -1153,8 +1316,12 @@
     "repo": "sujoykr",
     "title": "Landify",
     "group": "Client work",
-    "pitch": "A technology-focused landing page built for clear product storytelling.",
+    "pitch": "A technology landing page that makes a product easy to grasp. A short introduction first, then details by section.",
     "technologies": [
+      "JavaScript",
+      "Bootstrap"
+    ],
+    "cardTechnologies": [
       "JavaScript",
       "Bootstrap"
     ],
@@ -1182,8 +1349,12 @@
     "repo": "sujoykr",
     "title": "Bizzency",
     "group": "Client work",
-    "pitch": "A business landing page balancing service information and visual character.",
+    "pitch": "A business landing page that looks good and still reads quickly. Services stay clear at a glance in every section.",
     "technologies": [
+      "JavaScript",
+      "Bootstrap"
+    ],
+    "cardTechnologies": [
       "JavaScript",
       "Bootstrap"
     ],
@@ -1211,8 +1382,12 @@
     "repo": "sujoykr",
     "title": "Beatls",
     "group": "Client work",
-    "pitch": "A creative agency frontend focused on work and services.",
+    "pitch": "A small creative agency’s site, focused on what it makes and offers. A tidy front end with a carefully set layout.",
     "technologies": [
+      "JavaScript",
+      "Bootstrap"
+    ],
+    "cardTechnologies": [
       "JavaScript",
       "Bootstrap"
     ],
@@ -1240,8 +1415,12 @@
     "repo": "sujoykr",
     "title": "Estern",
     "group": "Client work",
-    "pitch": "A mobile-solutions business website with a clear service structure.",
+    "pitch": "A mobile-solutions company site that explains its services plainly. A strong opening and consistent section styles.",
     "technologies": [
+      "JavaScript",
+      "Bootstrap"
+    ],
+    "cardTechnologies": [
       "JavaScript",
       "Bootstrap"
     ],
@@ -1269,8 +1448,12 @@
     "repo": "sujoykr",
     "title": "Portability",
     "group": "Client work",
-    "pitch": "A service-led website for discovering local care.",
+    "pitch": "Helps people find care services close to home. A short, clear page that explains the service and the next step.",
     "technologies": [
+      "JavaScript",
+      "Bootstrap"
+    ],
+    "cardTechnologies": [
       "JavaScript",
       "Bootstrap"
     ],
@@ -1298,8 +1481,12 @@
     "repo": "sujoykr",
     "title": "Staylowkey",
     "group": "Client work",
-    "pitch": "A healthcare discovery frontend with clear information hierarchy.",
+    "pitch": "Helps people find the right healthcare service or specialist. Service lists, expert details and profile screens.",
     "technologies": [
+      "JavaScript",
+      "Bootstrap"
+    ],
+    "cardTechnologies": [
       "JavaScript",
       "Bootstrap"
     ],
@@ -1327,8 +1514,12 @@
     "repo": "sujoykr",
     "title": "Kerstfeest",
     "group": "Client work",
-    "pitch": "A seasonal campaign page with a festive visual direction.",
+    "pitch": "A Christmas campaign page that feels festive from the first screen. Seasonal artwork in a neatly sectioned layout.",
     "technologies": [
+      "JavaScript",
+      "Bootstrap"
+    ],
+    "cardTechnologies": [
       "JavaScript",
       "Bootstrap"
     ],
@@ -1356,8 +1547,12 @@
     "repo": "sujoykr",
     "title": "Valentina",
     "group": "Client work",
-    "pitch": "A themed campaign page for Valentine’s Day.",
+    "pitch": "A Valentine’s Day campaign page with a character of its own. Early front-end work focused on visuals and layout.",
     "technologies": [
+      "JavaScript",
+      "Bootstrap"
+    ],
+    "cardTechnologies": [
       "JavaScript",
       "Bootstrap"
     ],
@@ -1385,8 +1580,11 @@
     "repo": "mapveto",
     "title": "Map Veto",
     "group": "Web apps",
-    "pitch": "A small, purpose-built map selection tool for competitive play.",
+    "pitch": "Settle which maps stay in play before a match begins. A small client-side tool with clear map images and vetoes.",
     "technologies": [
+      "JavaScript"
+    ],
+    "cardTechnologies": [
       "JavaScript"
     ],
     "highlights": [
@@ -1413,10 +1611,14 @@
     "repo": "sketchbox",
     "title": "Sketchbox",
     "group": "Web apps",
-    "pitch": "Pick a colour and draw, right in the browser. A small Svelte app on the Canvas API.",
+    "pitch": "Pick a colour and start drawing, right in the browser. A small Svelte app built directly on the Canvas API.",
     "technologies": [
       "Svelte",
       "JavaScript",
+      "Canvas"
+    ],
+    "cardTechnologies": [
+      "Svelte",
       "Canvas"
     ],
     "highlights": [
@@ -1449,8 +1651,13 @@
     "repo": "soundboard",
     "title": "Soundboard",
     "group": "Web apps",
-    "pitch": "Upload your own sounds and play them back from the browser. A Next.js front end with a separate Express and MongoDB API.",
+    "pitch": "Upload your own sounds and play them whenever you like. A Next.js front end with an Express and MongoDB API.",
     "technologies": [
+      "Next.js",
+      "Express",
+      "MongoDB"
+    ],
+    "cardTechnologies": [
       "Next.js",
       "Express",
       "MongoDB"
@@ -1485,8 +1692,12 @@
     "repo": "Studio-Ghibli-Movies",
     "title": "Studio Ghibli Movies",
     "group": "Web apps",
-    "pitch": "Browse Studio Ghibli films and open any one for the details. A Svelte app with a shared store over an external REST API.",
+    "pitch": "Browse Studio Ghibli films and open any one for its details. A Svelte app with a shared store over a REST API.",
     "technologies": [
+      "Svelte",
+      "JavaScript"
+    ],
+    "cardTechnologies": [
       "Svelte",
       "JavaScript"
     ],
@@ -1520,8 +1731,13 @@
     "repo": "CSE302-project",
     "title": "CSE302 — Canteen Management",
     "group": "Web apps",
-    "pitch": "Canteen records and staff reports in a web app instead of a notebook. React and Express over a relational MySQL schema.",
+    "pitch": "Canteen records and staff reports in a web app, not a notebook. React and Express with a MySQL schema.",
     "technologies": [
+      "React",
+      "Express",
+      "MySQL"
+    ],
+    "cardTechnologies": [
       "React",
       "Express",
       "MySQL"
@@ -1556,8 +1772,12 @@
     "repo": "Monkeytype-Automator",
     "title": "Monkeytype Automator",
     "group": "Scripting",
-    "pitch": "A script that takes a typing test by itself at about 100 WPM. Puppeteer reads the live page and types with randomised, human-like delays.",
+    "pitch": "A script that takes a typing test by itself at about 100 WPM. Puppeteer reads the page and types like a person.",
     "technologies": [
+      "Node.js",
+      "Puppeteer"
+    ],
+    "cardTechnologies": [
       "Node.js",
       "Puppeteer"
     ],

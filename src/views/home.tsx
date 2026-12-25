@@ -165,7 +165,7 @@ export default function Home({ lang }: { lang: Lang }) {
                 <Tx en={p.pitch} bn={p.bn.pitch} />
               </p>
               <ul className="tags">
-                {p.displayTechnologies.slice(0, 5).map((t) => (
+                {p.cardTechnologies.map((t) => (
                   <li key={t}>
                     <Tech name={t} />
                   </li>

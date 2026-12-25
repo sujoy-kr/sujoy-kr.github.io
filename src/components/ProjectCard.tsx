@@ -36,15 +36,13 @@ export function ProjectCard({ project: p }: { project: Project }) {
       <p>
         <Tx en={p.pitch} bn={p.bn.pitch} />
       </p>
-      {p.displayTechnologies.length > 0 && (
-        <ul className="tags">
-          {p.displayTechnologies.slice(0, 4).map((t) => (
-            <li key={t}>
-              <Tech name={t} />
-            </li>
-          ))}
-        </ul>
-      )}
+      <ul className="tags">
+        {p.cardTechnologies.map((t) => (
+          <li key={t}>
+            <Tech name={t} />
+          </li>
+        ))}
+      </ul>
     </DirectionalCard>
   );
 }

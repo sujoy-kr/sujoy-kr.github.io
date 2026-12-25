@@ -507,6 +507,8 @@ h3 {
 }
 .card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   padding: 16px;
   background: var(--surface);
@@ -1930,6 +1932,56 @@ h3 {
   border-radius: 999px;
   color: var(--muted);
   font-size: 0.8rem;
+}
+/* Text and pills sit at the bottom, so they line up on cards side by side even when one title wraps. */
+.card > p {
+  margin-top: auto;
+}
+/* Always one row: pills that do not fit wrap below the box and are clipped, so the last (least important) go first. */
+.card {
+  --pill: 28px;
+}
+.card > .tags {
+  height: calc(16px + var(--pill) + 5px);
+  margin: 0 0 -5px;
+  padding: 16px 0 5px;
+  gap: 24px 5px;
+  overflow: hidden;
+  overflow: clip;
+}
+.card > .tags li {
+  display: inline-flex;
+  align-items: center;
+  height: var(--pill);
+  padding: 0 8px;
+  white-space: nowrap;
+}
+/* Tabbing through the pills shows them all, so focus never lands on a hidden one. */
+.card > .tags:has(:focus-visible) {
+  height: auto;
+  row-gap: 8px;
+}
+@media (hover: none) {
+  .card {
+    --pill: 36px;
+  }
+}
+/* Cards in a row share their title, text and pill rows, so each part starts level whichever one wraps. */
+@supports (grid-template-rows: subgrid) {
+  .grid > .card:not(.card-ghost) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    grid-row: span 4; /* cover, category, title, text */
+    row-gap: 0;
+    align-items: start;
+  }
+  .grid > .card:not(.card-ghost):has(> .tags) {
+    grid-row: span 5;
+  }
+  .grid > .card:not(.card-ghost) > p {
+    margin-top: 0;
+  }
 }
 .home-stack {
   margin-top: 0;

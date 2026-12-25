@@ -31,8 +31,12 @@ export type Project = (typeof data)[number] & {
 };
 export const projects: Project[] = data.map((project) => {
   const gallery = galleries[project.slug as keyof typeof galleries];
-  const displayTechnologies = project.technologies.filter(
+  // Most important first: the hand-picked card technologies, then the rest.
+  const ordered = [...new Set([...project.cardTechnologies, ...project.technologies])];
+  const displayTechnologies = ordered.filter(
     (technology) =>
+      // SvelteKit already says Svelte.
+      !(technology === "Svelte" && project.technologies.includes("SvelteKit")) &&
       !["html", "css", "javascript", "bootstrap"].includes(
         technology.toLowerCase(),
       ),
