@@ -82,10 +82,12 @@ export function Alive() {
   const pathname = usePathname();
   const settle = useRef<(() => void) | null>(null);
 
+  const shown = useRef(pathname);
   const stopRising = useRef<(() => void) | null>(null);
 
   // A pending page transition ends once the new route has rendered.
   useEffect(() => {
+    shown.current = pathname;
     settle.current?.();
     const page = document.querySelector<HTMLElement>("main.detail");
     if (page && !page.hasAttribute("data-built") && !reduced()) stopRising.current = raise(page, false);
@@ -143,62 +145,142 @@ export function Alive() {
 
   // Page transitions (View Transitions API) while keeping client-side routing. Most links cross-fade. Opening a
   // project or design marks the clicked card and then the new page, and globals.css pairs up their cover, category,
-  // title and description so that each one travels to its place while the rest of the page builds in.
+  // title and description so that each one travels to its place while the rest of the page builds in. Going back
+  // cross-fades to the list, scrolled to where it was left.
   useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      if (!document.startViewTransition || reduced()) return;
-      const a = (e.target as Element).closest<HTMLAnchorElement>("a[href]");
-      if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
-      const url = new URL(a.href, location.href);
-      if (url.origin !== location.origin || !url.pathname.endsWith("/") || url.pathname === location.pathname) return;
-      e.preventDefault();
-      e.stopPropagation();
-      const root = document.documentElement;
-      const opening = DETAIL.test(url.pathname);
-      const source = opening ? a.closest<HTMLElement>(".card, .next-project a") : null;
-      let page: HTMLElement | null = null;
-      const token = String(e.timeStamp);
-      if (opening) {
-        root.dataset.opening = token;
-        source?.removeAttribute("data-tilt");
-        source?.setAttribute("data-open-from", "");
+    const root = document.documentElement;
+    const places = new Map<string, number>(); // how far a list was scrolled when one of its cards was opened
+    const instantly = (top: number) => window.scrollTo({ top, behavior: "instant" });
+    // Covers are usually cached already; give them a moment to decode so they never flash empty.
+    const decoded = (image: HTMLImageElement | null | undefined) =>
+      image && Promise.race([image.decode().catch(() => {}), new Promise((r) => setTimeout(r, 150))]);
+
+    const still = () => !document.startViewTransition || reduced(); // no transitions here: unsupported or unwanted
+
+    /** Runs `navigate` inside a view transition: `arrive` prepares the new page; `clean`, given when opening a detail page, runs when all is still. */
+    const travel = (navigate: () => void, arrive?: () => Promise<unknown>, clean?: () => void) => {
+      if (still()) {
+        settle.current = () => {
+          settle.current = null;
+          void arrive?.();
+        };
+        navigate();
+        return;
       }
-      const arrive = async () => {
-        if (!opening || location.pathname !== url.pathname) return;
-        page = document.querySelector<HTMLElement>("main.detail");
-        if (!page) return;
-        page.setAttribute("data-open-to", "");
-        page.setAttribute("data-built", ""); // stays: removing it would restart the entrance animations
-        if (!url.hash) window.scrollTo({ top: 0, behavior: "instant" });
-        stopRising.current = raise(page, true);
-        // The cover is already cached from the card; give it a moment to decode so it never flashes empty.
-        const cover = page.querySelector<HTMLImageElement>(".detail-backdrop-img");
-        if (cover) await Promise.race([cover.decode().catch(() => {}), new Promise((r) => setTimeout(r, 250))]);
-      };
+      const token = String(performance.now());
+      if (clean) root.dataset.opening = token;
       const transition = document.startViewTransition(
         () =>
           new Promise<void>((resolve) => {
             const done = () => {
               clearTimeout(timer);
               settle.current = null;
-              arrive().then(resolve, () => resolve());
+              if (arrive) arrive().then(() => resolve(), () => resolve());
+              else resolve();
             };
-            const timer = setTimeout(done, 1200);
+            // A slow page must not freeze the screen: let go, and prepare it without the movement once it renders.
+            const timer = setTimeout(() => {
+              settle.current = () => {
+                settle.current = null;
+                arrive?.().finally(() => clean?.());
+              };
+              resolve();
+            }, 1200);
             settle.current = done;
-            router.push(url.pathname + url.search + url.hash);
+            navigate();
           }),
       );
-      const clean = () => {
-        source?.removeAttribute("data-open-from");
-        page?.removeAttribute("data-open-to");
+      const end = () => {
+        clean?.();
         if (root.dataset.opening === token) delete root.dataset.opening;
       };
       transition.ready.catch(() => {}); // rejected when a newer transition replaces this one
-      transition.finished.then(clean, clean);
+      transition.finished.then(end, end);
+    };
+
+    const open = (link: HTMLAnchorElement, url: URL, navigate: () => void) => {
+      const source = link.closest<HTMLElement>(".card, .next-project a");
+      let page: HTMLElement | null = null;
+      places.set(location.pathname, window.scrollY);
+      source?.removeAttribute("data-tilt");
+      source?.setAttribute("data-open-from", "");
+      travel(
+        navigate,
+        async () => {
+          if (location.pathname !== url.pathname) return;
+          page = document.querySelector<HTMLElement>("main.detail");
+          if (!page) return;
+          page.setAttribute("data-open-to", "");
+          page.setAttribute("data-built", ""); // stays: removing it would restart the entrance animations
+          if (!url.hash) instantly(0);
+          stopRising.current = raise(page, true);
+          await decoded(page.querySelector<HTMLImageElement>(".detail-backdrop-img"));
+        },
+        () => {
+          source?.removeAttribute("data-open-from");
+          page?.removeAttribute("data-open-to");
+        },
+      );
+    };
+
+    /** Back from the detail page `from` to the page `to`, at the place where it was left. */
+    const goBack = (from: string, to: string, navigate: () => void) =>
+      travel(navigate, async () => {
+        if (location.pathname !== to) return;
+        document.querySelector("main")?.setAttribute("data-returned", "");
+        const place = places.get(to);
+        if (place === undefined) return;
+        instantly(place);
+        // A list that was filtered comes back unfiltered, so the card may be somewhere else now.
+        const card = document.querySelector(`main .card a[href="${from}"]`)?.closest(".card");
+        const box = card?.getBoundingClientRect();
+        if (card && box && (box.top > innerHeight - 80 || box.bottom < 150)) {
+          card.scrollIntoView({ block: "center", behavior: "instant" });
+        }
+      });
+
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element).closest<HTMLAnchorElement>("a[href]");
+      if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || !url.pathname.endsWith("/") || url.pathname === location.pathname) return;
+      if (still() && !a.matches(".back-link")) {
+        if (DETAIL.test(url.pathname)) places.set(location.pathname, window.scrollY);
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      const navigate = () => router.push(url.pathname + url.search + url.hash);
+      if (DETAIL.test(url.pathname)) open(a, url, navigate);
+      else if (a.matches(".back-link")) goBack(location.pathname, url.pathname, navigate);
+      else travel(navigate);
+    };
+
+    // The browser's Back button: hold the event until the page has been pictured, then pass it on to the router.
+    let passing = false;
+    const onPopState = (e: PopStateEvent) => {
+      const from = shown.current;
+      const to = location.pathname;
+      if (passing || still()) return;
+      if (e.hasUAVisualTransition || !e.state?.__NA || !DETAIL.test(from) || DETAIL.test(to)) return;
+      e.stopImmediatePropagation();
+      const state = e.state;
+      const top = window.scrollY;
+      // The browser applies the list's scroll position to the page still on screen; undo that before the picture.
+      requestAnimationFrame(() => instantly(top));
+      goBack(from, to, () => {
+        passing = true;
+        window.dispatchEvent(new PopStateEvent("popstate", { state }));
+        passing = false;
+      });
     };
     document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
+    window.addEventListener("popstate", onPopState, true);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      window.removeEventListener("popstate", onPopState, true);
+    };
   }, [router]);
 
   // Per-page: fade lazy images in once they've loaded.

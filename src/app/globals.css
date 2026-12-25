@@ -2498,6 +2498,11 @@ img[data-loaded] {
 ::view-transition-group(open-body) {
   z-index: 1;
 }
+/* Going back is a plain fade to the list exactly as it was left, so the list skips its own entrance. */
+main[data-returned],
+main[data-returned] > :not(.reveal) {
+  animation: none;
+}
 ::view-transition-new(open-back),
 ::view-transition-new(open-links),
 ::view-transition-new(open-body) {
