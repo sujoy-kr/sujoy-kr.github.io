@@ -2436,6 +2436,144 @@ img[data-loaded] {
 ::view-transition-new(root) {
   animation-duration: 0.28s;
 }
+/* Opening a project or design: the card's parts travel to their places in the page header (names set by Alive). */
+.card[data-open-from] .card-image,
+.detail[data-open-to] > .detail-backdrop {
+  view-transition-name: open-cover;
+}
+.card[data-open-from] > .card-meta,
+.detail[data-open-to] .detail-head > .eyebrow {
+  view-transition-name: open-category;
+  width: fit-content;
+}
+.card[data-open-from] > h3,
+.next-project a[data-open-from],
+.detail[data-open-to] .detail-head > h1 {
+  view-transition-name: open-title;
+  width: fit-content;
+}
+.card[data-open-from] > p,
+.detail[data-open-to] .detail-head > .lead {
+  view-transition-name: open-text;
+}
+/* Named as well, only so that they paint above the travelling cover while they build in. */
+.detail[data-open-to] > .back-link {
+  view-transition-name: open-back;
+}
+.detail[data-open-to] .detail-links {
+  view-transition-name: open-links;
+}
+.detail[data-open-to] > .detail-head + * {
+  view-transition-name: open-body;
+}
+:root[data-opening] .header {
+  view-transition-name: site-header;
+}
+:root[data-opening] .header::before {
+  background: var(--bg); /* a snapshot cannot blur what passes behind it */
+}
+:root[data-opening]::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(open-cover),
+::view-transition-group(open-category),
+::view-transition-group(open-title),
+::view-transition-group(open-text) {
+  /* one shared, gently accelerating and long-settling move, so the eye follows a single motion */
+  animation-duration: 1s;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1);
+}
+:root[data-opening]::view-transition-old(root),
+:root[data-opening]::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: ease-in-out;
+}
+::view-transition-group(open-category),
+::view-transition-group(open-title),
+::view-transition-group(open-text) {
+  z-index: 1;
+}
+::view-transition-group(open-back),
+::view-transition-group(open-links),
+::view-transition-group(open-body) {
+  z-index: 1;
+}
+::view-transition-new(open-back),
+::view-transition-new(open-links),
+::view-transition-new(open-body) {
+  animation: none;
+}
+::view-transition-group(site-header) {
+  z-index: 2;
+}
+::view-transition-old(open-cover),
+::view-transition-new(open-cover) {
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  overflow: clip;
+  /* swaps while the cover moves fastest, which hides the difference in crop and brings the text veil in early */
+  animation-duration: 0.5s;
+  animation-delay: 0.12s;
+  animation-timing-function: ease-in-out;
+}
+::view-transition-old(open-title),
+::view-transition-new(open-title) {
+  animation-duration: 0.45s;
+}
+/* These wrap differently in the two places, so the old copy mostly leaves before the new one shows. */
+::view-transition-old(open-category),
+::view-transition-old(open-text) {
+  animation-duration: 0.3s;
+}
+::view-transition-new(open-category),
+::view-transition-new(open-text) {
+  animation-duration: 0.45s;
+  animation-delay: 0.18s;
+}
+::view-transition-old(open-category),
+::view-transition-new(open-category),
+::view-transition-old(open-text),
+::view-transition-new(open-text) {
+  width: auto;
+}
+/* The travelling parts skip the usual entrance; everything else rises in piece by piece (staged by Alive). */
+main.detail[data-built],
+.detail[data-built] > * {
+  animation: none;
+}
+/* From just below the bottom edge of the screen (--from, measured by Alive) up to the item's own place. */
+@keyframes rise-up {
+  from {
+    translate: 0 var(--from, 60vh);
+  }
+}
+[data-rise="wait"] {
+  opacity: 0;
+}
+.detail [data-rise="now"],
+.detail [data-rise="opening"] {
+  animation: rise-up 1.3s cubic-bezier(0.3, 0.3, 0.2, 1) calc(var(--i, 0) * 90ms) backwards;
+}
+.detail [data-rise="opening"] {
+  animation-duration: 1.5s;
+  animation-delay: calc(0.25s + var(--i, 0) * 90ms);
+}
+/* Sits above the title, so it only settles in there: a trip from the bottom would run through the text. */
+.detail[data-built] > .back-link {
+  animation: rise-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.75s backwards;
+}
+/* Fresh load of a detail page (no card to grow from): what follows the header rises the same way. */
+.detail:not([data-built]) > .detail-head ~ * {
+  animation: rise-up 1.3s cubic-bezier(0.3, 0.3, 0.2, 1) 0.1s backwards;
+}
+@media print, (prefers-reduced-motion: reduce) {
+  .detail [data-rise],
+  .detail:not([data-built]) > .detail-head ~ * {
+    opacity: 1;
+    animation: none;
+  }
+}
 :root[data-vt="theme"] body {
   transition: none;
 }
