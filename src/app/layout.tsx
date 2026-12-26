@@ -78,10 +78,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#dbe8df" },
-    { media: "(prefers-color-scheme: dark)", color: "#131615" },
-  ],
 };
 
 /** Sets the theme before first paint, and forwards old ?lang=bn links to the Bangla page. */
@@ -91,6 +87,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <Html className={`${sans.variable} ${serif.variable} ${bangla.variable}`}>
       <head>
+        {/* Here, not in `viewport`, which Next writes anew on every page: ThemeToggle keeps these at the theme in use. */}
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#dbe8df" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131615" />
         <script dangerouslySetInnerHTML={{ __html: init }} />
         <JsonLd
           data={[

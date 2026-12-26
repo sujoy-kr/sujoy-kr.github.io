@@ -124,6 +124,16 @@ export function ProjectExplorer() {
     return () => clearTimeout(timer);
   }, [query, view, tech]);
   useGlide(filters, '[aria-pressed="true"]', `${group} ${lang}`);
+  // On phones the filters are one swipeable row: bring the selected one, and a neighbour to go on to, into view.
+  useEffect(() => {
+    const row = filters.current;
+    const button = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!row || !button || row.scrollWidth <= row.clientWidth) return;
+    row.scrollTo({
+      left: button.offsetLeft - (row.clientWidth - button.offsetWidth) / 2,
+      behavior: reduced() ? "auto" : "smooth",
+    });
+  }, [group, lang]);
   const selection = shown.map((p) => p.slug).join();
   useLayoutEffect(() => {
     if (list.current && before.current) rearrange(list.current, before.current);
@@ -135,7 +145,7 @@ export function ProjectExplorer() {
         <AddressParams onChange={read} />
       </Suspense>
       <div className="explorer-tools" data-address={address}>
-        <div className="filters" role="group" aria-label="Filter projects" ref={filters}>
+        <div className="filters" role="group" aria-label={lang === "bn" ? "প্রজেক্ট বাছাই করুন" : "Filter projects"} ref={filters}>
           <span className="filter-pill" aria-hidden="true" />
           {groups.map((g) => (
             <button key={g} aria-pressed={group === g} onClick={() => {

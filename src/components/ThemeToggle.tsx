@@ -1,6 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { useLang } from "@/lib/lang";
 import { reduced, startTransition } from "@/lib/motion";
 
 const key = "portfolio-theme";
@@ -40,12 +41,20 @@ const getServerSnapshot = () => "light";
 export function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const next = theme === "dark" ? "light" : "dark";
+
+  const label =
+    useLang() === "bn" ? (next === "dark" ? "ডার্ক মোড চালু করুন" : "লাইট মোড চালু করুন") : `Switch to ${next} mode`;
+  // The browser's own bars take the colour of the theme in use, not the system's.
+  useEffect(() => {
+    const color = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => (meta.content = color));
+  }, [theme]);
   return (
     <button
       className="theme-toggle"
       type="button"
-      aria-label={`Switch to ${next} mode`}
-      title={`Switch to ${next} mode`}
+      aria-label={label}
+      title={label}
       onClick={(event) => {
         const root = document.documentElement;
         const apply = () => {
@@ -80,8 +89,8 @@ export function ThemeToggle() {
         );
       }}
     >
+      {/* Both icons are in the HTML and CSS shows the right one, so it is correct before the script runs. */}
       <svg
-        key={theme}
         width="20"
         height="20"
         viewBox="0 0 24 24"
@@ -90,14 +99,11 @@ export function ThemeToggle() {
         strokeWidth="1.6"
         aria-hidden="true"
       >
-        {next === "dark" ? (
-          <path d="M20.4 14A8.5 8.5 0 0 1 10 3.6 8.5 8.5 0 1 0 20.4 14Z" />
-        ) : (
-          <>
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
-          </>
-        )}
+        <path className="icon-moon" d="M20.4 14A8.5 8.5 0 0 1 10 3.6 8.5 8.5 0 1 0 20.4 14Z" />
+        <g className="icon-sun">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+        </g>
       </svg>
     </button>
   );

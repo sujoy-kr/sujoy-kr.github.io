@@ -6,6 +6,7 @@ import { Tx } from "./Tx";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { ThemeToggle } from "./ThemeToggle";
 import { useGlide } from "@/lib/glide";
+import { useLang } from "@/lib/lang";
 import { basePath } from "@/lib/locale";
 
 const links = [
@@ -17,8 +18,9 @@ const links = [
 
 export function Header() {
   const pathname = usePathname();
+  const bn = useLang() === "bn";
   const [menu, setMenu] = useState(false);
-  const header = useRef<HTMLElement>(null);
+
   const menuButton = useRef<HTMLButtonElement>(null);
   const nav = useRef<HTMLElement>(null);
   useGlide(nav, '[aria-current="page"]', pathname);
@@ -26,7 +28,8 @@ export function Header() {
   useEffect(() => {
     if (!menu) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (!header.current?.contains(event.target as Node)) setMenu(false);
+      // The other header buttons close it too, so the language list never opens on top of it.
+      if (!(event.target as Element).closest("#site-nav, .menu-button")) setMenu(false);
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -50,9 +53,9 @@ export function Header() {
     <header
       className="header"
       data-open={menu}
-      ref={header}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setMenu(false);
+        // No related target: a press on something that takes no focus (any button in Safari), or another window.
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(false);
       }}
     >
       <div className="header-inner">
@@ -68,7 +71,7 @@ export function Header() {
             className="menu-button"
             aria-expanded={menu}
             aria-controls="site-nav"
-            aria-label={menu ? "Close menu" : "Open menu"}
+            aria-label={menu ? (bn ? "মেনু বন্ধ করুন" : "Close menu") : bn ? "মেনু খুলুন" : "Open menu"}
             onClick={() => setMenu((v) => !v)}
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
@@ -76,7 +79,7 @@ export function Header() {
             </svg>
           </button>
         </div>
-        <nav id="site-nav" aria-label="Main navigation" ref={nav}>
+        <nav id="site-nav" aria-label={bn ? "প্রধান মেনু" : "Main navigation"} ref={nav}>
           {links.map((l) => (
             <Link
               key={l.href}

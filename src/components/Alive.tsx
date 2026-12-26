@@ -199,6 +199,7 @@ export function Alive() {
             };
             // A slow page must not freeze the screen: let go, and prepare it without the movement once it renders.
             const timer = setTimeout(() => {
+              if (settle.current !== done) return resolve(); // a newer navigation is waiting now
               settle.current = () => {
                 settle.current = null;
                 arrive?.().finally(() => clean?.());

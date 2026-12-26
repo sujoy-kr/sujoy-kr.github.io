@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { ProjectImage } from "@/data/projects";
 import { Tx } from "./Tx";
+import { useLang } from "@/lib/lang";
 import { EASE, painted, reduced } from "@/lib/motion";
 import { layoutColumns, layoutRows } from "@/lib/rows";
 
@@ -44,7 +45,10 @@ export function Gallery({
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const bn = useLang() === "bn";
   const previousZoom = useRef(1);
+  /** The point on screen that stays in place while the zoom changes; the middle of the viewer when there is none. */
+  const focus = useRef<{ x: number; y: number } | null>(null);
   const dragged = useRef(false);
   const canvas = useRef<HTMLDivElement>(null);
   /** A finger on the picture: where it landed, and its latest place and speed (px/ms). `sideways` is unknown until it moves. */
@@ -219,10 +223,12 @@ export function Gallery({
     const root = document.documentElement;
     const { overflow } = root.style;
     const { paddingRight } = document.body.style;
-    document.body.style.paddingRight = `${innerWidth - root.clientWidth}px`;
+    // Browsers that know `scrollbar-gutter` (globals.css) keep the space themselves.
+    if (!CSS.supports("scrollbar-gutter: stable")) document.body.style.paddingRight = `${innerWidth - root.clientWidth}px`;
     root.style.overflow = "hidden";
     return () => {
       root.style.overflow = overflow;
+
       document.body.style.paddingRight = paddingRight;
     };
   }, [open]);
@@ -236,12 +242,44 @@ export function Gallery({
       event.preventDefault();
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 400 : 1;
       const delta = Math.max(-100, Math.min(100, event.deltaY * unit));
+      focus.current = { x: event.clientX, y: event.clientY };
       setZoom((value) =>
         Math.min(8, Math.max(1, Math.round(value * Math.exp(-delta * 0.0025) * 100) / 100)),
       );
     };
+    // Two fingers zoom the picture around the point between them.
+    let pinch: { distance: number; zoom: number } | null = null;
+    const spread = ([a, b]: Touch[]) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) || 1;
+    const onTouchStart = (event: TouchEvent) => {
+      const free = event.touches.length === 2 && dialog.current?.dataset.moving === undefined;
+      pinch = free ? { distance: spread([...event.touches]), zoom: previousZoom.current } : null;
+    };
+    const onTouchMove = (event: TouchEvent) => {
+      if (event.touches.length < 2) return;
+      if (event.cancelable) event.preventDefault();
+      if (!pinch) return;
+      const [a, b] = event.touches;
+      const value = (pinch.zoom * spread([a, b])) / pinch.distance;
+      focus.current = { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 };
+      setZoom(Math.min(8, Math.max(1, Math.round(value * 100) / 100)));
+    };
+    const onTouchEnd = () => {
+      // Almost back at full view: go all the way, so that swiping works again.
+      if (pinch) setZoom((value) => (value < 1.1 ? 1 : value));
+      pinch = null;
+    };
     viewport.addEventListener("wheel", onWheel, { passive: false });
-    return () => viewport.removeEventListener("wheel", onWheel);
+    viewport.addEventListener("touchstart", onTouchStart, { passive: true });
+    viewport.addEventListener("touchmove", onTouchMove, { passive: false });
+    viewport.addEventListener("touchend", onTouchEnd);
+    viewport.addEventListener("touchcancel", onTouchEnd);
+    return () => {
+      viewport.removeEventListener("wheel", onWheel);
+      viewport.removeEventListener("touchstart", onTouchStart);
+      viewport.removeEventListener("touchmove", onTouchMove);
+      viewport.removeEventListener("touchend", onTouchEnd);
+      viewport.removeEventListener("touchcancel", onTouchEnd);
+    };
   }, [open]);
 
   useLayoutEffect(() => {
@@ -249,21 +287,24 @@ export function Gallery({
     if (viewport && zoom === 1) viewport.scrollTo(0, 0);
     else if (viewport) {
       const factor = zoom / previousZoom.current;
-      viewport.scrollLeft =
-        (viewport.scrollLeft + viewport.clientWidth / 2) * factor -
-        viewport.clientWidth / 2;
-      viewport.scrollTop =
-        (viewport.scrollTop + viewport.clientHeight / 2) * factor -
-        viewport.clientHeight / 2;
+      const box = viewport.getBoundingClientRect();
+      const x = focus.current ? focus.current.x - box.left : viewport.clientWidth / 2;
+      const y = focus.current ? focus.current.y - box.top : viewport.clientHeight / 2;
+      const edge = parseFloat(getComputedStyle(viewport).paddingLeft); // does not grow with the picture
+      viewport.scrollLeft = (viewport.scrollLeft + x - edge) * factor - x + edge;
+      viewport.scrollTop = (viewport.scrollTop + y) * factor - y;
     }
+    focus.current = null;
     previousZoom.current = zoom;
   }, [zoom]);
 
   if (!current) return null;
   const beside = touch && zoom === 1 && p.images.length > 1 ? [position - 1, position + 1] : [];
   const shown = [...new Set([...beside, position, ...(leaving ? [leaving.position] : [])])].sort((a, b) => a - b);
-  const changeZoom = (amount: number) =>
+  const changeZoom = (amount: number) => {
+    focus.current = null;
     setZoom((value) => Math.min(8, Math.max(1, value + amount)));
+  };
   const move = (step: number) => {
     if (p.images.length < 2 || closing.current) return;
     const place = wanted.current + step;
@@ -408,7 +449,7 @@ export function Gallery({
             autoFocus
             className="lightbox-close"
             onClick={() => void close()}
-            aria-label="Close enlarged image"
+            aria-label={bn ? "বড় ছবি বন্ধ করুন" : "Close enlarged image"}
           >
             <Tx en="Close ×" bn="বন্ধ করুন ×" />
           </button>
@@ -417,7 +458,10 @@ export function Gallery({
           ref={stage}
           className="lightbox-stage"
           data-zoomed={zoom > 1}
-          onDoubleClick={() => setZoom((value) => (value === 1 ? 2 : 1))}
+          onDoubleClick={(event) => {
+            focus.current = { x: event.clientX, y: event.clientY };
+            setZoom((value) => (value === 1 ? 2 : 1));
+          }}
           onClick={(event) => {
             if (dragged.current) {
               dragged.current = false;
@@ -562,16 +606,16 @@ export function Gallery({
         <div className="lightbox-bottom">
           <button
             type="button"
-            aria-label="Previous image"
+            aria-label={bn ? "আগের ছবি" : "Previous image"}
             onClick={() => move(-1)}
             disabled={p.images.length < 2}
           >
             ← <span><Tx en="Previous" bn="আগের" /></span>
           </button>
-          <div className="zoom-controls" aria-label="Image zoom controls">
+          <div className="zoom-controls" role="group" aria-label={bn ? "জুম" : "Image zoom controls"}>
             <button
               type="button"
-              aria-label="Zoom out"
+              aria-label={bn ? "ছোট করুন" : "Zoom out"}
               onClick={() => changeZoom(-0.5)}
               disabled={zoom <= 1}
             >
@@ -579,15 +623,15 @@ export function Gallery({
             </button>
             <button
               type="button"
-              aria-label="Reset zoom"
-              title="Reset zoom"
+              aria-label={bn ? "আগের মাপে ফেরান" : "Reset zoom"}
+              title={bn ? "আগের মাপে ফেরান" : "Reset zoom"}
               onClick={() => setZoom(1)}
             >
               {Math.round(zoom * 100)}%
             </button>
             <button
               type="button"
-              aria-label="Zoom in"
+              aria-label={bn ? "বড় করুন" : "Zoom in"}
               onClick={() => changeZoom(0.5)}
               disabled={zoom >= 8}
             >
@@ -596,7 +640,7 @@ export function Gallery({
           </div>
           <button
             type="button"
-            aria-label="Next image"
+            aria-label={bn ? "পরের ছবি" : "Next image"}
             onClick={() => move(1)}
             disabled={p.images.length < 2}
           >

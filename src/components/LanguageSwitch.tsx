@@ -67,7 +67,13 @@ export function LanguageSwitch() {
   };
 
   return (
-    <div className="lang" ref={root}>
+    <div
+      className="lang"
+      ref={root}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+    >
       <button
         type="button"
         className="lang-button"
