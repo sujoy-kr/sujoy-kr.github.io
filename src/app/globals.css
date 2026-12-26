@@ -2674,11 +2674,9 @@ img::selection {
     flex: 0 0 auto;
     white-space: nowrap;
   }
-  /* Primary and secondary actions share a row; the tertiary link gets its own full-width tap row. */
+  /* When it wraps onto its own row, it starts level with the buttons above. */
   .hero .actions .text-link {
     margin-left: 0;
-    flex-basis: 100%;
-    justify-content: flex-start;
   }
   .footer-bottom a {
     padding-inline: 4px;
