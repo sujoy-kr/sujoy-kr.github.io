@@ -6,7 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "r
 import { FlagBD, FlagUK } from "./Flags";
 import { useLang } from "@/lib/lang";
 import { basePath, localPath, type Lang } from "@/lib/locale";
-import { reduced } from "@/lib/motion";
+import { reduced, startTransition } from "@/lib/motion";
 
 const options: { code: Lang; label: string; Flag: typeof FlagUK }[] = [
   { code: "en", label: "English", Flag: FlagUK },
@@ -51,9 +51,8 @@ export function LanguageSwitch() {
     const go = () => router.push(href, { scroll: false });
     settle.current = () => {};
     if (!document.startViewTransition || reduced()) return go();
-    const html = document.documentElement;
-    html.dataset.vt = "lang";
-    const transition = document.startViewTransition(
+    const transition = startTransition(
+      "lang",
       () =>
         new Promise<void>((resolve) => {
           const timer = setTimeout(resolve, 1200); // a slow page must not freeze the screen
@@ -64,11 +63,7 @@ export function LanguageSwitch() {
           go();
         }),
     );
-    const done = () => {
-      if (html.dataset.vt === "lang") delete html.dataset.vt;
-    };
     transition.ready.catch(() => {}); // skipped, e.g. in a hidden tab: the page has changed all the same
-    transition.finished.then(done, done);
   };
 
   return (

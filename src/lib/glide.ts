@@ -23,7 +23,8 @@ export function useGlide(container: RefObject<HTMLElement | null>, active: strin
       const box = [item.offsetLeft, item.offsetTop, item.offsetWidth, item.offsetHeight];
       if (box.join() === last) return;
       last = box.join();
-      if (!travel || !root.dataset.glide || root.dataset.glide === "none") {
+      // Also when still "set": an earlier run may have been cleaned up before its frame turned the marker on.
+      if (!travel || root.dataset.glide !== "on") {
         root.dataset.glide = "set";
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(() => {

@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { basePath } from "@/lib/locale";
-import { painted, reduced } from "@/lib/motion";
+import { painted, reduced, startTransition } from "@/lib/motion";
 import { originOf, setOrigin } from "@/lib/origin";
 
 const MAGNETIC = ".button, .theme-toggle, .menu-button, .lang-button";
@@ -187,7 +187,8 @@ export function Alive() {
       }
       const token = String(performance.now());
       if (clean) root.dataset.opening = token;
-      const transition = document.startViewTransition(
+      const transition = startTransition(
+        "page",
         () =>
           new Promise<void>((resolve) => {
             const done = () => {

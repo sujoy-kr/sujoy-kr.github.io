@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { reduced, startTransition } from "@/lib/motion";
 
 const key = "portfolio-theme";
 function subscribe(notify: () => void) {
@@ -56,7 +57,7 @@ export function ThemeToggle() {
           }
           window.dispatchEvent(new Event("portfolio-theme-change"));
         };
-        if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (!document.startViewTransition || reduced()) {
           apply();
           return;
         }
@@ -65,15 +66,18 @@ export function ThemeToggle() {
         const x = box.left + box.width / 2;
         const y = box.top + box.height / 2;
         const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-        root.dataset.vt = "theme";
-        const transition = document.startViewTransition(apply);
-        void transition.ready.then(() =>
-          root.animate(
-            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-            { duration: 650, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
-          ),
+        startTransition("theme", apply).ready.then(
+          () => {
+            // The header is pictured on its own, at the top left of the screen, so the same circle fits both.
+            for (const name of ["root", "site-header"]) {
+              root.animate(
+                { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+                { duration: 650, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: `::view-transition-new(${name})` },
+              );
+            }
+          },
+          () => {}, // skipped, e.g. by a newer transition: the theme has changed all the same
         );
-        void transition.finished.finally(() => delete root.dataset.vt);
       }}
     >
       <svg

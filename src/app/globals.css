@@ -314,7 +314,8 @@ h3 {
 ::view-transition-new(nav-line) {
   animation: none;
 }
-:root[data-vt] .nav-line {
+:root[data-vt="lang"] .nav-line,
+:root[data-vt="theme"] .nav-line {
   view-transition-name: none !important;
 }
 .header-actions {
@@ -2930,11 +2931,18 @@ img[data-loaded] {
 .detail[data-open-to] > .detail-head + * {
   view-transition-name: open-body;
 }
-:root[data-opening] .header {
+/* On its own in every transition: in the picture of a scrolled page it slips out of view on phones. Only while one
+   runs, because a named element cannot blur the page behind it. */
+:root[data-vt] .header {
   view-transition-name: site-header;
 }
-:root[data-opening] .header::before {
+:root[data-vt] .header::before {
   background: var(--bg); /* a snapshot cannot blur what passes behind it */
+}
+@media (max-width: 820px) {
+  :root[data-vt] .header nav {
+    background: var(--bg);
+  }
 }
 :root[data-opening]::view-transition {
   pointer-events: none;
@@ -3060,7 +3068,9 @@ main[data-still] .line {
   transition: none;
 }
 :root[data-vt="theme"]::view-transition-old(root),
-:root[data-vt="theme"]::view-transition-new(root) {
+:root[data-vt="theme"]::view-transition-new(root),
+:root[data-vt="theme"]::view-transition-old(site-header),
+:root[data-vt="theme"]::view-transition-new(site-header) {
   animation: none;
   mix-blend-mode: normal;
 }
