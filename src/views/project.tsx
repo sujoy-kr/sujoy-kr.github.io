@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/BackLink";
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { Thumb } from "@/components/Thumb";
@@ -6,7 +7,7 @@ import { projects } from "@/data/projects";
 import projectSeo from "@/data/project-seo.json";
 import { Gallery } from "@/components/Gallery";
 import { Arrow } from "@/components/Icons";
-import { Tech } from "@/components/Tech";
+import { TechTags } from "@/components/Tech";
 import { ScrollHint } from "@/components/ScrollHint";
 import { Tx } from "@/components/Tx";
 import { groupLabels } from "@/data/labels";
@@ -102,9 +103,7 @@ export default function ProjectPage({ lang, slug }: { lang: Lang; slug: string }
           />
         )}
       </div>
-      <Link className="back-link" href="/projects/">
-        <span aria-hidden="true">←</span> <Tx en="All projects" bn="সব প্রজেক্ট" />
-      </Link>
+      <BackLink />
       <header className={`detail-head ${hasArtwork ? "" : "detail-head-compact"}`}>
         <p className="eyebrow">
           <Tx en={p.group} bn={groupLabels[p.group] ?? p.group} />
@@ -162,13 +161,7 @@ export default function ProjectPage({ lang, slug }: { lang: Lang; slug: string }
             </ul>
           )}
           {p.displayTechnologies.length > 0 && (
-            <ul className="tags">
-              {p.displayTechnologies.map((t) => (
-                <li key={t}>
-                  <Tech name={t} />
-                </li>
-              ))}
-            </ul>
+            <TechTags names={p.displayTechnologies} />
           )}
         </div>
       </section>

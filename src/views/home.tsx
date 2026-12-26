@@ -20,7 +20,7 @@ import { CardLinks, ProjectCard } from "@/components/ProjectCard";
 import { LocalTime } from "@/components/LocalTime";
 import { RoleRotator } from "@/components/RoleRotator";
 import { Headline } from "@/components/Headline";
-import { Tech } from "@/components/Tech";
+import { Tech, TechTags } from "@/components/Tech";
 import { Tx } from "@/components/Tx";
 import { JsonLd } from "@/components/JsonLd";
 import { bnNum, groupLabels } from "@/data/labels";
@@ -165,13 +165,7 @@ export default function Home({ lang }: { lang: Lang }) {
               <p>
                 <Tx en={p.pitch} bn={p.bn.pitch} />
               </p>
-              <ul className="tags">
-                {p.cardTechnologies.map((t) => (
-                  <li key={t}>
-                    <Tech name={t} />
-                  </li>
-                ))}
-              </ul>
+              <TechTags names={p.cardTechnologies} />
             </DirectionalCard>
           ))}
         </div>

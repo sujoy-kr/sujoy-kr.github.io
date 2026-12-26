@@ -1,7 +1,9 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { basePath } from "@/lib/locale";
 import { painted, reduced } from "@/lib/motion";
+import { originOf, setOrigin } from "@/lib/origin";
 
 const MAGNETIC = ".button, .theme-toggle, .menu-button, .lang-button";
 const TILT = ".card";
@@ -150,7 +152,22 @@ export function Alive() {
   // cross-fades to the list, scrolled to where it was left.
   useEffect(() => {
     const root = document.documentElement;
-    const places = new Map<string, number>(); // how far a list was scrolled when one of its cards was opened
+    originOf(location.pathname); // notes now whether this visit began with a shared link
+    /** Notes the page being left, and the card's place on it, for the back link of the page `to`. */
+    const leave = (link: HTMLAnchorElement, to: string) => {
+      if (DETAIL.test(location.pathname)) {
+        // From one project to the next: back still leads to where the first was opened.
+        const origin = originOf(location.pathname);
+        setOrigin(to, origin && { ...origin, spot: undefined });
+        return;
+      }
+      const card = link.closest<HTMLElement>(".card");
+      setOrigin(to, {
+        href: basePath(location.pathname) + location.search,
+        place: window.scrollY,
+        spot: card ? restingTop(card) : undefined,
+      });
+    };
     const instantly = (top: number) => window.scrollTo({ top, behavior: "instant" });
     // Covers are usually cached already; give them a moment to decode so they never flash empty.
     const decoded = (image: HTMLImageElement | null | undefined) =>
@@ -202,7 +219,7 @@ export function Alive() {
     const open = (link: HTMLAnchorElement, url: URL, navigate: () => void) => {
       const source = link.closest<HTMLElement>(".card, .next-project a");
       let page: HTMLElement | null = null;
-      places.set(location.pathname, window.scrollY);
+      leave(link, url.pathname);
       const cover = source?.querySelector<HTMLImageElement>(".card-image img")?.currentSrc;
       source?.removeAttribute("data-tilt");
       source?.setAttribute("data-open-from", "");
@@ -228,19 +245,33 @@ export function Alive() {
       );
     };
 
-    /** Back from the detail page `from` to the page `to`, at the place where it was left. */
+    /** The project list applies the filters in its address just after it renders, which moves the cards. Timers, because frames stop during a transition. */
+    const listed = async () => {
+      const waiting = () => {
+        const list = document.querySelector<HTMLElement>("[data-address]");
+        return list && list.dataset.address !== new URLSearchParams(location.search).toString();
+      };
+      for (let i = 0; i < 40 && waiting(); i++) await new Promise((resolve) => setTimeout(resolve, 15));
+    };
+
+    /** Back from the detail page `from` to the page `to`, with its card at the height on screen where it was opened. */
     const goBack = (from: string, to: string, navigate: () => void) =>
       travel(navigate, async () => {
         if (location.pathname !== to) return;
         document.querySelector("main")?.setAttribute("data-returned", "");
-        const place = places.get(to);
-        if (place === undefined) return;
-        instantly(place);
-        // A list that was filtered comes back unfiltered, so the card may be somewhere else now.
-        const card = document.querySelector(`main .card a[href="${from}"]`)?.closest(".card");
-        const box = card?.getBoundingClientRect();
-        if (card && box && (box.top > innerHeight - 80 || box.bottom < 150)) {
-          card.scrollIntoView({ block: "center", behavior: "instant" });
+        await listed();
+        if (location.pathname !== to) return;
+        const known = originOf(from);
+        const origin = known && basePath(to) === known.href.split("?")[0] ? known : undefined;
+        if (origin) instantly(origin.place);
+        const card = document.querySelector(`main .card a[href="${from}"]`)?.closest<HTMLElement>(".card");
+        if (!card) return;
+        // Go by the card, not the scroll position, in case the page is laid out differently now.
+        const spot = origin?.spot;
+        if (spot !== undefined) instantly(window.scrollY + restingTop(card) - spot);
+        const top = restingTop(card);
+        if (spot === undefined || top > innerHeight - 80 || top + card.offsetHeight < 150) {
+          instantly(window.scrollY + top - Math.max((innerHeight - card.offsetHeight) / 2, 84)); // below the header
         }
       });
 
@@ -252,7 +283,7 @@ export function Alive() {
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin || !url.pathname.endsWith("/") || url.pathname === location.pathname) return;
       if (still() && !a.matches(".back-link")) {
-        if (DETAIL.test(url.pathname)) places.set(location.pathname, window.scrollY);
+        if (DETAIL.test(url.pathname)) leave(a, url.pathname);
         return;
       }
       e.preventDefault();

@@ -3,7 +3,7 @@ import { Thumb } from "./Thumb";
 import type { Project } from "@/data/projects";
 import { groupLabels, repoLabels } from "@/data/labels";
 import { Arrow, Github } from "./Icons";
-import { Tech } from "./Tech";
+import { TechTags } from "./Tech";
 import { Tx } from "./Tx";
 import { DirectionalCard } from "./DirectionalCard";
 
@@ -36,13 +36,7 @@ export function ProjectCard({ project: p }: { project: Project }) {
       <p>
         <Tx en={p.pitch} bn={p.bn.pitch} />
       </p>
-      <ul className="tags">
-        {p.cardTechnologies.map((t) => (
-          <li key={t}>
-            <Tech name={t} />
-          </li>
-        ))}
-      </ul>
+      <TechTags names={p.cardTechnologies} />
     </DirectionalCard>
   );
 }

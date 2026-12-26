@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/BackLink";
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { Thumb } from "@/components/Thumb";
@@ -73,9 +74,7 @@ export default function DesignPage({ lang, slug }: { lang: Lang; slug: string })
           sizes="100vw"
         />
       </div>
-      <Link className="back-link" href="/design/">
-        <span aria-hidden="true">←</span> <Tx en="All designs" bn="সব ডিজাইন" />
-      </Link>
+      <BackLink />
       <header className="detail-head detail-head-compact">
         <p className="eyebrow">
           <Tx en={d.category} bn={categoryLabels[d.category] ?? d.category} />

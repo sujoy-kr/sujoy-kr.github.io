@@ -679,8 +679,7 @@
     "cardTechnologies": [
       "Node.js",
       "Socket.IO",
-      "React",
-      "Bonjour"
+      "React"
     ],
     "highlights": [
       "mDNS/Bonjour peer discovery on the local network, no configuration",
@@ -1255,12 +1254,10 @@
     "group": "Client work",
     "pitch": "A website design that shows what a studio does and how to reach it. Full layout, from first screen to last.",
     "technologies": [
-      "UI Design",
-      "Web Design"
+      "Photoshop"
     ],
     "cardTechnologies": [
-      "UI Design",
-      "Web Design"
+      "Photoshop"
     ],
     "highlights": [
       "Homepage and full-page layout designed for a client brief",

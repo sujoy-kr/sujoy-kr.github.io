@@ -1,4 +1,4 @@
-import { brandIconId, brandIcons } from "@/lib/brand-icons";
+import { brandIconId, brandIconName, brandIcons } from "@/lib/brand-icons";
 
 // Brand colours too dark to read on the dark theme fall back to the text colour.
 function isDark(hex: string) {
@@ -9,6 +9,18 @@ function isDark(hex: string) {
 function initials(name: string) {
   const words = name.replace(/[^\p{L}\p{N}\s]/gu, "").split(/\s+/).filter(Boolean);
   return (words.length > 1 ? words.map((w) => w[0]).join("") : words[0] ?? "").slice(0, 3).toUpperCase();
+}
+
+/** The bare brand logo, or nothing when we have none. Decorative: the name stands beside it. */
+export function BrandLogo({ name }: { name: string }) {
+  const key = brandIconName(name);
+  if (!key) return null;
+  const { hex } = brandIcons[key];
+  return (
+    <svg className="brand-logo" width={14} height={14} fill={isDark(hex) ? "currentColor" : `#${hex}`} aria-hidden="true">
+      <use href={`/brand-icons.svg#${brandIconId(key)}`} />
+    </svg>
+  );
 }
 
 /** Round badge: the brand logo when we have one, otherwise initials. */

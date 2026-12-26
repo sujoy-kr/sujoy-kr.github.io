@@ -1,8 +1,11 @@
 import {
   siAndroid,
+  siAstro,
+  siAxios,
   siBehance,
   siBootstrap,
   siCheerio,
+  siCss,
   siDiscord,
   siDocker,
   siDotnet,
@@ -15,9 +18,12 @@ import {
   siGithub,
   siGithubactions,
   siGrafana,
+  siHtml5,
+  siJavascript,
   siJest,
   siJetpackcompose,
   siJsonwebtokens,
+  siJupyter,
   siKotlin,
   siLeetcode,
   siLetsencrypt,
@@ -68,7 +74,7 @@ import {
 
 export type BrandIconData = { path: string; hex: string };
 
-// Marks that simple-icons no longer ships; paths from simple-icons v13 (LinkedIn, Heroku) and v9 (C#, SQL Server, Playwright).
+// Marks that simple-icons no longer ships; paths from simple-icons v13 (LinkedIn, Heroku, Photoshop) and v9 (C#, SQL Server, Playwright).
 const extra: Record<string, BrandIconData> = {
   "C#": {
     hex: "512BD4",
@@ -81,6 +87,10 @@ const extra: Record<string, BrandIconData> = {
   "Playwright": {
     hex: "2EAD33",
     path: "M23.996 7.462c-.056.837-.257 2.135-.716 3.85-.995 3.715-4.27 10.874-10.42 9.227-6.15-1.65-5.407-9.487-4.412-13.201.46-1.716.934-2.94 1.305-3.694.42-.853.846-.289 1.815.523.684.573 2.41 1.791 5.011 2.488 2.601.697 4.706.506 5.583.352 1.245-.219 1.897-.494 1.834.455Zm-9.807 3.863s-.127-1.819-1.773-2.286c-1.644-.467-2.613 1.04-2.613 1.04Zm4.058 4.539-7.769-2.172s.446 2.306 3.338 3.153c2.862.836 4.43-.98 4.43-.981Zm2.701-2.51s-.13-1.818-1.773-2.286c-1.644-.469-2.612 1.038-2.612 1.038ZM8.57 18.23c-4.749 1.279-7.261-4.224-8.021-7.08C.197 9.831.044 8.832.003 8.188c-.047-.73.455-.52 1.415-.354.677.118 2.3.261 4.308-.28a11.28 11.28 0 0 0 2.41-.956c-.058.197-.114.4-.17.61-.433 1.618-.827 4.055-.632 6.426-1.976.732-2.267 2.423-2.267 2.423l2.524-.715c.227 1.002.6 1.987 1.15 2.838a5.914 5.914 0 0 1-.171.049Zm-4.188-6.298c1.265-.333 1.363-1.631 1.363-1.631l-3.374.888s.745 1.076 2.01.743Z",
+  },
+  Photoshop: {
+    hex: "31A8FF",
+    path: "M9.85 8.42c-.37-.15-.77-.21-1.18-.2-.26 0-.49 0-.68.01-.2-.01-.34 0-.41.01v3.36c.14.01.27.02.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03.01-.31-.07-.62-.23-.89-.17-.26-.41-.46-.7-.57zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.899c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.391 11.65c-.399.56-.959.98-1.609 1.22-.68.25-1.43.34-2.25.34-.24 0-.4 0-.5-.01s-.24-.01-.43-.01v3.209c.01.07-.04.131-.11.141H5.52c-.08 0-.12-.041-.12-.131V6.42c0-.07.03-.11.1-.11.17 0 .33 0 .56-.01.24-.01.49-.01.76-.02s.56-.01.87-.02c.31-.01.61-.01.91-.01.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.149.42.229.85.229 1.3.001.86-.199 1.57-.6 2.13zm7.091 3.89c-.28.4-.671.709-1.12.891-.49.209-1.09.318-1.811.318-.459 0-.91-.039-1.359-.129-.35-.061-.7-.17-1.02-.32-.07-.039-.121-.109-.111-.189v-1.74c0-.029.011-.07.041-.09.029-.02.06-.01.09.01.39.23.8.391 1.24.49.379.1.779.15 1.18.15.38 0 .65-.051.83-.141.16-.07.27-.24.27-.42 0-.141-.08-.27-.24-.4-.16-.129-.489-.279-.979-.471-.51-.18-.979-.42-1.42-.719-.31-.221-.569-.51-.761-.85-.159-.32-.239-.67-.229-1.021 0-.43.12-.84.341-1.21.25-.4.619-.72 1.049-.92.469-.239 1.059-.349 1.769-.349.41 0 .83.03 1.24.09.3.04.59.12.86.23.039.01.08.05.1.09.01.04.02.08.02.12v1.63c0 .04-.02.08-.05.1-.09.02-.14.02-.18 0-.3-.16-.62-.27-.96-.34-.37-.08-.74-.13-1.12-.13-.2-.01-.41.02-.601.07-.129.03-.24.1-.31.2-.05.08-.08.18-.08.27s.04.18.101.26c.09.11.209.2.34.27.229.12.47.23.709.33.541.18 1.061.43 1.541.73.33.209.6.49.789.83.16.318.24.67.23 1.029.011.471-.129.94-.389 1.331z",
   },
   LinkedIn: {
     hex: "0A66C2",
@@ -158,9 +168,30 @@ const fromPackage: Record<string, BrandIconData> = {
   "Gemini API": siGooglegemini,
   "NumPy": siNumpy,
   "JUnit 5": siJunit5,
+  "JavaScript": siJavascript,
+  "Axios": siAxios,
+  "Astro": siAstro,
+  "CSS": siCss,
+  "Canvas": siHtml5,
+  "Jupyter": siJupyter,
 };
 
 export const brandIcons: Record<string, BrandIconData> = { ...fromPackage, ...extra };
+
+/** Technologies without a mark of their own, shown with the logo of the product they belong to. */
+const partOf: Record<string, string> = {
+  "SvelteKit": "Svelte",
+  "PDO": "PHP",
+  "pgvector": "PostgreSQL",
+  "Room": "Android",
+  "Firestore": "Firebase",
+  "Swing": "Java",
+  "Entity Framework": "ASP.NET Core",
+  "Puppeteer Cluster": "Puppeteer",
+};
+
+/** The key in `brandIcons` to draw for a technology, if it has a logo. */
+export const brandIconName = (name: string) => [name, partOf[name]].find((key) => key && key in brandIcons);
 
 /** Fragment id of a logo in /brand-icons.svg; other characters are escaped so "C#" stays unique. */
 export const brandIconId = (name: string) =>

@@ -1,11 +1,12 @@
 "use client";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useLayoutEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { findTechnology, groups, projects } from "@/data/projects";
 import { bnNum, groupLabels } from "@/data/labels";
 import { useGlide } from "@/lib/glide";
 import { useLang } from "@/lib/lang";
 import { EASE, reduced } from "@/lib/motion";
+import { listSearch, viewOf } from "@/lib/origin";
 import { ProjectCard } from "./ProjectCard";
 import { Tx } from "./Tx";
 
@@ -64,30 +65,28 @@ function rearrange(list: HTMLElement, before: Map<string, { card: HTMLElement; b
   }
 }
 
-/** Reports `?tech=` and `?all` from the address. On its own so that the project list itself stays in the static HTML. */
-function AddressParams({ onTech, onAll }: { onTech: (tech: string | null) => void; onAll: (all: boolean) => void }) {
-  const params = useSearchParams();
-  const tech = findTechnology(params.get("tech") ?? "") ?? null;
-  const all = params.has("all");
-  useLayoutEffect(() => onTech(tech), [tech, onTech]);
-  useLayoutEffect(() => onAll(all), [all, onAll]);
+/** Reports the filters in the address. On its own so that the project list itself stays in the static HTML. */
+function AddressParams({ onChange }: { onChange: (search: string) => void }) {
+  const search = useSearchParams().toString();
+  useLayoutEffect(() => onChange(search), [search, onChange]);
   return null;
 }
 
 export function ProjectExplorer() {
   const lang = useLang();
-  /** The address asks for every project (the home page's "All projects" link). */
-  const [all, setAll] = useState(false);
-  /** The category the visitor picked. Until then: the featured projects, or everything once they search. */
-  const [picked, setGroup] = useState<string | null>(null);
+  /** The category asked for. Without one: the featured projects, or everything once the visitor searches. */
+  const [view, setView] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [tech, setTech] = useState<string | null>(null);
+  /** The filters live in the address, so that Back and a project's back link return to the same list. */
+  const [address, setAddress] = useState("");
+  const written = useRef(""); // the search text the address has
   const filters = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
   // Card positions just before a change; empty on first paint, which has its own entrance.
   const before = useRef<Map<string, { card: HTMLElement; box: DOMRect }> | null>(null);
   const searching = query.trim() !== "" || tech !== null;
-  const group = picked ?? (searching || all ? "All work" : "Featured");
+  const group = view ?? (searching ? "All work" : "Featured");
   const shown = projects.filter(
     (p) =>
       (group === "All work" ||
@@ -102,8 +101,28 @@ export function ProjectExplorer() {
       ? null
       : new Map(cardsOf(list.current).map((card) => [card.dataset.slug!, { card, box: card.getBoundingClientRect() }]));
   };
-  /** The filter lives in the address, so removing it there is enough: AddressParams reports the change. */
-  const clearTech = () => window.history.replaceState(null, "", location.pathname);
+  const read = useCallback((search: string) => {
+    const params = new URLSearchParams(search);
+    setAddress(search);
+    setTech(findTechnology(params.get("tech") ?? "") ?? null);
+    setView(viewOf(params));
+    const text = params.get("q") ?? "";
+    // Not while a newer search is already being written.
+    if (text !== written.current && search === new URLSearchParams(location.search).toString()) {
+      written.current = text;
+      setQuery(text);
+    }
+  }, []);
+  const write = (next: { view: string | null; tech: string | null; query: string }) => {
+    written.current = next.query.trim();
+    window.history.replaceState(null, "", location.pathname + listSearch(next));
+  };
+  // The address follows the search box once typing pauses; browsers limit how often it may change.
+  useEffect(() => {
+    if (query.trim() === written.current) return;
+    const timer = setTimeout(() => write({ view, tech, query }), 250);
+    return () => clearTimeout(timer);
+  }, [query, view, tech]);
   useGlide(filters, '[aria-pressed="true"]', `${group} ${lang}`);
   const selection = shown.map((p) => p.slug).join();
   useLayoutEffect(() => {
@@ -113,16 +132,18 @@ export function ProjectExplorer() {
   return (
     <>
       <Suspense>
-        <AddressParams onTech={setTech} onAll={setAll} />
+        <AddressParams onChange={read} />
       </Suspense>
-      <div className="explorer-tools">
+      <div className="explorer-tools" data-address={address}>
         <div className="filters" role="group" aria-label="Filter projects" ref={filters}>
           <span className="filter-pill" aria-hidden="true" />
           {groups.map((g) => (
             <button key={g} aria-pressed={group === g} onClick={() => {
                 if (g === group) return;
                 remember();
-                setGroup(g === "Featured" && !searching && !all ? null : g);
+                const next = g === "Featured" && !searching ? null : g;
+                setView(next);
+                write({ view: next, tech, query });
               }}>
               <Tx en={g} bn={groupLabels[g]} />
             </button>
@@ -149,7 +170,7 @@ export function ProjectExplorer() {
           aria-label={lang === "bn" ? `${tech} ফিল্টার সরান` : `Remove filter: ${tech}`}
           onClick={() => {
             remember();
-            clearTech();
+            write({ view, tech: null, query });
           }}
         >
           <Tx en={`Built with ${tech}`} bn={`${tech} দিয়ে বানানো`} />
@@ -182,8 +203,8 @@ export function ProjectExplorer() {
             onClick={() => {
               remember();
               setQuery("");
-              setGroup(null);
-              clearTech();
+              setView(null);
+              write({ view: null, tech: null, query: "" });
             }}
           >
             <Tx en="Reset filters" bn="সব প্রজেক্ট দেখান" />
