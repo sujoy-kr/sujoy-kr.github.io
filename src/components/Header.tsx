@@ -58,6 +58,7 @@ export function Header() {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(false);
       }}
     >
+      <div className="header-glass" aria-hidden="true" />
       <div className="header-inner">
         <Link href="/" className="wordmark" aria-label="sujoykr — Sujoy Karmakar, home">
           sujoy<span>kr</span>

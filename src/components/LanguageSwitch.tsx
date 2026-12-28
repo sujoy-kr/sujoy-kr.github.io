@@ -13,6 +13,12 @@ const options: { code: Lang; label: string; Flag: typeof FlagUK }[] = [
   { code: "bn", label: "বাংলা", Flag: FlagBD },
 ];
 
+/** Fetches the Bangla font, which English pages do without, so that its text does not change shape after it shows. */
+const banglaFont = () => {
+  const family = getComputedStyle(document.documentElement).getPropertyValue("--font-bangla");
+  return document.fonts.load(`1em ${family}`, "কa").catch(() => {}); // a letter from each of its two files
+};
+
 export function LanguageSwitch() {
   const lang = useLang();
   const router = useRouter();
@@ -24,6 +30,7 @@ export function LanguageSwitch() {
 
   useEffect(() => {
     if (!open) return;
+    void banglaFont(); // early, while the visitor chooses
     const close = (e: Event) => {
       if (!root.current?.contains(e.target as Node)) setOpen(false);
     };
@@ -47,7 +54,7 @@ export function LanguageSwitch() {
   }, [lang]);
 
   /** Opens the same page in the other language, at the same place, in one soft cross-fade. */
-  const change = (href: string) => {
+  const change = (href: string, to: Lang) => {
     const go = () => router.push(href, { scroll: false });
     settle.current = () => {};
     if (!document.startViewTransition || reduced()) return go();
@@ -57,8 +64,12 @@ export function LanguageSwitch() {
         new Promise<void>((resolve) => {
           const timer = setTimeout(resolve, 1200); // a slow page must not freeze the screen
           settle.current = () => {
-            clearTimeout(timer);
-            resolve();
+            const done = () => {
+              clearTimeout(timer);
+              resolve();
+            };
+            if (to === "bn") void banglaFont().then(done);
+            else done();
           };
           go();
         }),
@@ -102,7 +113,7 @@ export function LanguageSwitch() {
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                   e.preventDefault();
                   setOpen(false);
-                  if (code !== lang) change(href + location.search); // keeps a technology filter
+                  if (code !== lang) change(href + location.search, code); // keeps a technology filter
                 }}
               >
                 <Flag />

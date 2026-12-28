@@ -197,14 +197,15 @@ h3 {
   position: sticky;
   top: 0;
   z-index: 50;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid transparent; /* room for the line, which .header-glass draws */
 }
-/* Blur lives on a pseudo-element so the mobile menu can blur the page itself (nested backdrop-filters don't). */
-.header::before {
-  content: "";
+/* Blur lives on an element of its own so the mobile menu can blur the page itself (nested backdrop-filters don't), and
+   so that it goes on through view transitions. */
+.header-glass {
   position: absolute;
-  inset: 0;
+  inset: 0 0 -1px;
   z-index: -1;
+  border-bottom: 1px solid var(--line);
   background: var(--header-bg);
   backdrop-filter: saturate(1.8) blur(24px);
 }
@@ -3041,18 +3042,21 @@ img[data-loaded] {
 .detail[data-open-to] > .detail-head + * {
   view-transition-name: open-body;
 }
-/* On its own between pages and languages: in the picture of a scrolled page it slips out of view on phones. Only while
-   one runs, because a named element cannot blur the page behind it. Not for the theme: the page stays where it is, and
-   as part of its picture the header keeps its blur from the first frame to the last. */
-:root[data-vt]:not([data-vt="theme"]) .header {
+/* On its own between pages and languages: in the picture of a scrolled page it slips out of view on phones. The glass
+   and what stands on it are named apart, because a named element blurs what is behind it but nothing inside it can.
+   Not for the theme: the page stays where it is, and one circle uncovers it all. */
+:root[data-vt]:not([data-vt="theme"]) .header-glass {
+  view-transition-name: header-glass;
+}
+:root[data-vt]:not([data-vt="theme"]) .header-inner {
   view-transition-name: site-header;
 }
-:root[data-vt]:not([data-vt="theme"]) .header::before {
-  background: var(--bg); /* a snapshot cannot blur what passes behind it */
+:root[data-vt]:not([data-vt="theme"]) .scroll-progress {
+  view-transition-name: scroll-progress; /* above the header, as always */
 }
 @media (max-width: 820px) {
   :root[data-vt]:not([data-vt="theme"]) .header nav {
-    background: var(--bg);
+    background: var(--bg); /* it cannot blur the page from inside a named element */
   }
 }
 :root[data-opening]::view-transition {
@@ -3091,8 +3095,12 @@ main[data-returned] > :not(.reveal) {
 ::view-transition-new(open-body) {
   animation: none;
 }
+::view-transition-group(header-glass),
 ::view-transition-group(site-header) {
   z-index: 2;
+}
+::view-transition-group(scroll-progress) {
+  z-index: 3;
 }
 ::view-transition-old(open-cover),
 ::view-transition-new(open-cover) {
