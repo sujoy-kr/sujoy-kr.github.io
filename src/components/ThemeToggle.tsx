@@ -80,24 +80,15 @@ export function ThemeToggle() {
           () => {
             // Grows for 650 ms, then stays full until the transition is closed below. Left to run out, Chrome now and then
             // shows the old theme for a frame between the end of the animation and the end of the transition.
-            const animate = (pseudo: string, [from, to]: string[]) =>
-              root.animate(
-                {
-                  clipPath: [from, to, to],
-                  opacity: [1, 1, 1],
-                  offset: [0, 0.5, 1],
-                  easing: ["cubic-bezier(0.4, 0, 0.2, 1)", "linear"],
-                },
-                { duration: 1300, pseudoElement: `::view-transition-${pseudo}` },
-              );
-            const circle = [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`];
-            // Everything but the circle. The header is see-through, so its old picture must leave where the new one shows.
-            const outside = (r: number) =>
-              `path(evenodd, "M0 0H${innerWidth}V${innerHeight}H0Z M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z")`;
-            // The header is pictured on its own, at the top left of the screen, so the same circle fits both.
-            const reveal = animate("new(root)", circle);
-            animate("new(site-header)", circle);
-            animate("old(site-header)", [outside(0), outside(radius)]); // hidden in globals.css but for this
+            const full = `circle(${radius}px at ${x}px ${y}px)`;
+            const reveal = root.animate(
+              {
+                clipPath: [`circle(0px at ${x}px ${y}px)`, full, full],
+                offset: [0, 0.5, 1],
+                easing: ["cubic-bezier(0.4, 0, 0.2, 1)", "linear"],
+              },
+              { duration: 1300, pseudoElement: "::view-transition-new(root)" },
+            );
             const close = () => {
               if (Number(reveal.currentTime ?? Infinity) < 680) requestAnimationFrame(close);
               else transition.skipTransition();
