@@ -13,6 +13,7 @@ const homeDesigns = ["web-dashboard-ui-design", "agency-website-landing-page-des
 const homeProjects = bySlug(["safoyana", "talentrack-ai-powered-recruitment-platform", "nextset"]);
 const marqueeTech = Array.from(new Set(stack.flatMap((group) => group.items)));
 import { Arrow, WhatsApp } from "@/components/Icons";
+import { ArticleCard } from "@/components/ArticleCard";
 import { BrandBadge } from "@/components/BrandBadge";
 import { DesignCard } from "@/components/DesignCard";
 import { DirectionalCard } from "@/components/DirectionalCard";
@@ -23,6 +24,7 @@ import { Headline } from "@/components/Headline";
 import { Tech, TechTags } from "@/components/Tech";
 import { Tx } from "@/components/Tx";
 import { JsonLd } from "@/components/JsonLd";
+import { articles } from "@/data/articles";
 import { bnNum, groupLabels } from "@/data/labels";
 import type { Lang } from "@/lib/locale";
 import { NAME, NAMES, PORTRAIT, PROFILES, SITE_URL, WHATSAPP, pageMetadata, pageUrl, portraitImage } from "@/lib/seo";
@@ -225,6 +227,19 @@ export default function Home({ lang }: { lang: Lang }) {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="section wrap reveal">
+        <div className="section-head">
+          <h2>
+            <Tx en="Latest article" bn="নতুন লেখা" />
+          </h2>
+          <Link className="text-link" href="/articles/">
+            <Tx en="All articles" bn="সব লেখা" />
+            <Arrow />
+          </Link>
+        </div>
+        <ArticleCard article={articles[0]} lang={lang} heading="h3" />
       </section>
 
       <section className="section wrap reveal">

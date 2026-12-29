@@ -3411,6 +3411,15 @@ main[data-still] .line {
 }
 
 /* Articles */
+.story-article {
+  margin-top: 24px;
+  line-height: 1.6;
+}
+.story-article a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .article-list {
   display: grid;
   gap: var(--col-gap);
@@ -3425,7 +3434,7 @@ main[data-still] .line {
 .article-card .card-meta {
   margin: 8px 0 0;
 }
-.article-card h2 a::after {
+.article-card :is(h2, h3) a::after {
   content: ""; /* the whole card opens the article */
   position: absolute;
   inset: 0;
@@ -3485,7 +3494,7 @@ main[data-still] .line {
     grid-row: 2;
     margin: 0;
   }
-  .article-card > h2 {
+  .article-card > :is(h2, h3) {
     grid-row: 3;
   }
   .article-card > p {

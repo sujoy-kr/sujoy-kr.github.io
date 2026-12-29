@@ -1,3 +1,4 @@
+import type { Lang } from "@/lib/locale";
 import type { ReactNode } from "react";
 import { BrandBadge } from "@/components/BrandBadge";
 import Link from "@/components/Link";
@@ -143,7 +144,7 @@ export function Lead() {
   );
 }
 
-export default function DeveloperJobs() {
+export default function DeveloperJobs({ lang }: { lang: Lang }) {
   return (
     <>
       <section>
@@ -629,7 +630,11 @@ export default function DeveloperJobs() {
           <Thumb
             className="article-cover"
             src={scraper.thumbnail}
-            alt="Bar chart of Bdjobs developer jobs by main stack beside a terminal running the scraper"
+            alt={
+              lang === "bn"
+                ? "Bdjobs-এ কোন স্ট্যাকে কয়টা ডেভেলপার চাকরি তার বার চার্ট, পাশে টার্মিনালে স্ক্র্যাপার চলছে"
+                : "Bar chart of Bdjobs developer jobs by main stack beside a terminal running the scraper"
+            }
             width={scraper.thumbnailWidth}
             height={scraper.thumbnailHeight}
             sizes="(min-width: 800px) 720px, 100vw"

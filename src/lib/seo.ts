@@ -58,6 +58,9 @@ export function pageMetadata(o: {
   image?: Img;
   type?: "website" | "article" | "profile";
   keywords?: string[];
+  /** ISO dates of an article, for its share tags. */
+  published?: string;
+  modified?: string;
 }): Metadata {
   const image: Img = o.image ?? PORTRAIT;
   const description = trimDescription(o.description);
@@ -83,8 +86,10 @@ export function pageMetadata(o: {
       siteName: NAME,
       locale: o.lang === "bn" ? "bn_BD" : "en_US",
       alternateLocale: [o.lang === "bn" ? "en_US" : "bn_BD"],
-      type: o.type ?? "website",
       images,
+      ...(o.type === "article"
+        ? { type: "article", publishedTime: o.published, modifiedTime: o.modified }
+        : { type: o.type ?? "website" }),
     },
     twitter: {
       card: "summary_large_image",

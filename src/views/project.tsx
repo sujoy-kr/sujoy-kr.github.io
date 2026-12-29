@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { Thumb } from "@/components/Thumb";
 import { notFound } from "next/navigation";
+import { articles } from "@/data/articles";
 import { projects } from "@/data/projects";
 import projectSeo from "@/data/project-seo.json";
 import { Gallery } from "@/components/Gallery";
@@ -54,6 +55,7 @@ export default function ProjectPage({ lang, slug }: { lang: Lang; slug: string }
   const p = projects.find((p) => p.slug === slug);
   if (!p) notFound();
   const url = pageUrl(`/projects/${p.slug}/`, lang);
+  const article = articles.find((a) => a.project === p.slug);
   // Projects without bespoke artwork use a generated SVG card; give them a gradient instead.
   const hasArtwork = !p.thumbnail.endsWith(".svg");
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
@@ -162,6 +164,14 @@ export default function ProjectPage({ lang, slug }: { lang: Lang; slug: string }
           )}
           {p.displayTechnologies.length > 0 && (
             <TechTags names={p.displayTechnologies} />
+          )}
+          {article && (
+            <p className="story-article">
+              <Tx en="What I found with it: " bn="এটা দিয়ে যা জানলাম: " />
+              <Link href={`/articles/${article.slug}/`}>
+                <Tx en={article.title.en} bn={article.title.bn} />
+              </Link>
+            </p>
           )}
         </div>
       </section>

@@ -5,6 +5,8 @@ type Text = Record<Lang, string>;
 export type Article = {
   slug: string;
   title: Text;
+  /** Title for search results and shared links, with the words people search for; max 62 characters. */
+  searchTitle: Text;
   /** Search description, max 158 characters. */
   description: Text;
   /** ISO dates. */
@@ -12,10 +14,12 @@ export type Article = {
   modified: string;
   minutes: number;
   /** A webp; a copy 800 px wide stands beside it, named -800. */
-  image: { src: string; width: number; height: number; alt: string };
+  image: { src: string; width: number; height: number; alt: Text };
   /** Numbers shown on the article's card. */
   facts: { value: number; label: Text }[];
   keywords: string[];
+  /** Slug of the project behind it, whose page links here. */
+  project?: string;
 };
 
 /** Newest first. The body of each article is a component in src/views/articles/, listed in src/views/article.tsx. */
@@ -25,6 +29,10 @@ export const articles: Article[] = [
     title: {
       en: "What developer jobs in Bangladesh ask for",
       bn: "বাংলাদেশে ডেভেলপার চাকরিতে কী চায়",
+    },
+    searchTitle: {
+      en: "Developer jobs in Bangladesh 2026: skills and salary",
+      bn: "বাংলাদেশে ডেভেলপার চাকরি ২০২৬: স্কিল, অভিজ্ঞতা ও বেতন",
     },
     description: {
       en: "Skills, experience and pay in 164 developer job posts in Bangladesh, from Bdjobs, Job Lagbe and 242 company listings checked in December 2026.",
@@ -37,13 +45,17 @@ export const articles: Article[] = [
       src: "/articles/bangladesh-developer-jobs-december-2026.webp",
       width: 1600,
       height: 840,
-      alt: "Share of 164 developer job posts in Bangladesh naming each skill: SQL 54%, Git 50%, JavaScript 38%, React 38%, TypeScript 32%, Node.js 31%",
+      alt: {
+        en: "Share of 164 developer job posts in Bangladesh naming each skill: SQL 54%, Git 50%, JavaScript 38%, React 38%, TypeScript 32%, Node.js 31%",
+        bn: "বাংলাদেশের ১৬৪টি ডেভেলপার চাকরির পোস্টের কত ভাগে কোন স্কিল চাওয়া হয়েছে: SQL ৫৪%, Git ৫০%, JavaScript ৩৮%, React ৩৮%, TypeScript ৩২%, Node.js ৩১%",
+      },
     },
     facts: [
       { value: 164, label: { en: "developer jobs", bn: "ডেভেলপার চাকরি" } },
       { value: 3, label: { en: "sources", bn: "উৎস" } },
       { value: 242, label: { en: "company listings", bn: "কোম্পানির নাম" } },
     ],
+    project: "bdjobs-scraper",
     keywords: [
       "developer jobs in Bangladesh",
       "software engineer jobs Bangladesh",
