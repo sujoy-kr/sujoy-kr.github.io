@@ -3012,7 +3012,7 @@ img[data-loaded] {
 ::view-transition-new(root) {
   animation-duration: 0.28s;
 }
-/* Opening a project or design: the card's parts travel to their places in the page header (names set by Alive). */
+/* Opening a project, design or article: the card's parts travel to their places in the page header (names set by Alive). */
 .card[data-open-from] .card-image,
 .detail[data-open-to] > .detail-backdrop {
   view-transition-name: open-cover;
@@ -3022,7 +3022,7 @@ img[data-loaded] {
   view-transition-name: open-category;
   width: fit-content;
 }
-.card[data-open-from] > h3,
+.card[data-open-from] > :is(h2, h3),
 .next-project a[data-open-from],
 .detail[data-open-to] .detail-head > h1 {
   view-transition-name: open-title;
@@ -3408,4 +3408,222 @@ main[data-still] .line {
   .scroll-hint {
     display: none;
   }
+}
+
+/* Articles */
+.article-list {
+  display: grid;
+  gap: var(--col-gap);
+}
+.article-card {
+  gap: 14px;
+  padding: 16px 16px 24px;
+}
+.article-card .card-image {
+  aspect-ratio: 40 / 21;
+}
+.article-card .card-meta {
+  margin: 8px 0 0;
+}
+.article-card h2 a::after {
+  content: ""; /* the whole card opens the article */
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.article-facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 8px clamp(12px, 2vw, 24px);
+  line-height: 1.4;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.article-facts strong {
+  display: block;
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.article-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-weight: 500;
+  transition: gap 0.2s;
+}
+.article .article-cover {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
+.article figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+@media (min-width: 900px) {
+  /* The picture on the left; the empty first and last rows keep the text level with its middle. */
+  .article-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-rows: 1fr repeat(5, auto) 1fr;
+    column-gap: 36px;
+    padding: 16px;
+  }
+  .article-card > * {
+    grid-column: 2;
+  }
+  .article-card .card-image {
+    grid-area: 1 / 1 / -1 / 2;
+    align-self: center;
+  }
+  .article-card .card-meta {
+    grid-row: 2;
+    margin: 0;
+  }
+  .article-card > h2 {
+    grid-row: 3;
+  }
+  .article-card > p {
+    grid-row: 4;
+  }
+  .article-card > .article-facts {
+    grid-row: 5;
+  }
+  .article-card > .article-more {
+    grid-row: 6;
+  }
+}
+@media (hover: hover) {
+  .article-card:hover .article-more {
+    gap: 14px;
+  }
+}
+.article {
+  max-width: 720px;
+}
+.article section {
+  margin-top: clamp(40px, 6vw, 60px);
+}
+.article section > h2 {
+  margin-bottom: 18px;
+}
+.article section > * + * {
+  margin-top: 18px;
+}
+.article section > h3 {
+  margin-top: 32px;
+}
+.article section ol {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 0;
+  padding-left: 1.4em;
+}
+.article section ul:not(.skills) {
+  display: grid;
+  gap: 10px;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+.article li::marker {
+  color: var(--accent);
+}
+.article section a {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+[lang="bn"] .article ol {
+  list-style: bengali;
+}
+.skill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.skill-list {
+  gap: 12px 24px;
+}
+.range {
+  position: relative;
+  display: block;
+  height: 10px;
+  margin-top: 8px;
+}
+.range > span {
+  position: absolute;
+  top: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.range > i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.article caption {
+  padding-bottom: 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: left;
+}
+.article th {
+  font-weight: 500;
+  text-align: left;
+}
+.article-table th,
+.article-table td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.article-table thead th {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.bars tbody th {
+  width: 40%;
+  min-width: 142px;
+  padding: 4px 12px 4px 0;
+}
+.bars td {
+  padding: 5px 92px 5px 0; /* room for the number beside the longest bar */
+  white-space: nowrap;
+}
+.bar {
+  display: inline-block;
+  height: 14px;
+  border-radius: 0 4px 4px 0;
+  background: var(--accent);
+  vertical-align: middle;
+}
+.bar-value {
+  display: inline-block;
+  width: 0;
+  margin-left: 8px;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+.bar-value small {
+  color: var(--muted);
 }

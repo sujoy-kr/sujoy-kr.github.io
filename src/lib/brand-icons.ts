@@ -15,6 +15,7 @@ import {
   siFastapi,
   siFigma,
   siFirebase,
+  siGit,
   siGithub,
   siGithubactions,
   siGrafana,
@@ -103,6 +104,7 @@ const extra: Record<string, BrandIconData> = {
 };
 
 const fromPackage: Record<string, BrandIconData> = {
+  "Git": siGit,
   "GitHub": siGithub,
   "LeetCode": siLeetcode,
   "Dribbble": siDribbble,
@@ -123,6 +125,7 @@ const fromPackage: Record<string, BrandIconData> = {
   "PHP": siPhp,
   "Python": siPython,
   "ASP.NET Core": siDotnet,
+  ".NET": siDotnet,
   "Socket.IO": siSocketdotio,
   "PostgreSQL": siPostgresql,
   "MongoDB": siMongodb,

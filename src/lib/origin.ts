@@ -65,6 +65,7 @@ export function originLabel(href: string): { en: string; bn: string } {
   const { pathname, searchParams } = new URL(href, "http://site");
   if (pathname === "/") return { en: "Home", bn: "হোম" };
   if (pathname === "/design/") return { en: "All designs", bn: "সব ডিজাইন" };
+  if (pathname.startsWith("/articles/")) return pathname === "/articles/" ? { en: "All articles", bn: "সব লেখা" } : { en: "Article", bn: "লেখা" };
   if (pathname !== "/projects/") return { en: "Back", bn: "ফিরে যান" };
   const tech = searchParams.get("tech");
   if (tech) return { en: `Built with ${tech}`, bn: `${tech} দিয়ে বানানো` };

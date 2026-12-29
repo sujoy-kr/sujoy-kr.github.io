@@ -9,9 +9,9 @@ const MAGNETIC = ".button, .theme-toggle, .menu-button, .lang-button";
 const TILT = ".card";
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-/** A single project or design page. */
-const DETAIL = /^(?:\/bn)?\/(projects|design)\/[^/]+\/$/;
-/** What rises into place, piece by piece, on a project or design page. */
+/** A single project, design or article page. */
+const DETAIL = /^(?:\/bn)?\/(projects|design|articles)\/[^/]+\/$/;
+/** What rises into place, piece by piece, on a project, design or article page. */
 const RISERS = [
   ".detail-links > *",
   ".story > :first-child",
@@ -23,6 +23,7 @@ const RISERS = [
   ".gallery-section > h2",
   ".gallery-zoom",
   ".cover",
+  ".article > section > *",
   ".next-project",
 ].join(", ");
 
@@ -78,7 +79,7 @@ function raise(page: HTMLElement, opened: boolean) {
 
 /**
  * Site-wide life, all progressive enhancement over the static HTML: magnetic controls, card tilt,
- * image fade-in and page transitions (a card grows into the project or design page it opens).
+ * image fade-in and page transitions (a card grows into the project, design or article page it opens).
  */
 export function Alive() {
   const router = useRouter();
@@ -147,7 +148,7 @@ export function Alive() {
   }, []);
 
   // Page transitions (View Transitions API) while keeping client-side routing. Most links cross-fade. Opening a
-  // project or design marks the clicked card and then the new page, and globals.css pairs up their cover, category,
+  // project, design or article marks the clicked card and then the new page, and globals.css pairs up their cover, category,
   // title and description so that each one travels to its place while the rest of the page builds in. Going back
   // cross-fades to the list, scrolled to where it was left.
   useEffect(() => {
