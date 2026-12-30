@@ -38,3 +38,4 @@ https://github.com/sujoy-kr/sketchbox
 https://github.com/sujoy-kr/Car-shop-management-system-GUI
 https://github.com/sujoy-kr/Chronic-Kidney-Disease-Classification
 https://github.com/sujoy-kr/University-of-Apex-Campus-Network
+https://github.com/sujoy-kr/doomsday-notifier

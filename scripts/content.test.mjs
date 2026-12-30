@@ -22,7 +22,7 @@ const galleries = JSON.parse(
   readFileSync(path.join(root, "src/data/galleries.json"), "utf8"),
 );
 const projects = data.map((p) => ({ ...p, ...galleries[p.slug] }));
-test("curated collection includes 45 projects and 16 client works", () => {
+test("curated collection includes 46 projects and 16 client works", () => {
   const excluded = new Set(["lab-article-html", "sujoykr", "medikart-android", "DermaCare-android"]);
   const repos = readFileSync(path.join(root, "scripts/fixtures/repolist.txt"), "utf8")
     .trim()
@@ -32,7 +32,7 @@ test("curated collection includes 45 projects and 16 client works", () => {
   const repositoryProjects = projects.filter(
     (project) => !["sujoykr", "studio-website"].includes(project.repo),
   );
-  assert.equal(projects.length, 45);
+  assert.equal(projects.length, 46);
   assert.equal(
     repositoryProjects.flatMap((project) => project.sourceRepos).length,
     repos.length,

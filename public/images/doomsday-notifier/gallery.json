@@ -1,0 +1,12 @@
+{
+  "images": {},
+  "thumbnail": {
+    "source": "portfolio-nextjs/scripts/build-code-covers.mjs",
+    "caption": "Doomsday Notifier · code and data from the repository",
+    "kind": "artistic-composition",
+    "width": 2400,
+    "height": 1600,
+    "overlay": 0,
+    "overlayBaked": false
+  }
+}

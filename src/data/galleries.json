@@ -1944,6 +1944,15 @@
     "thumbnailSource": "portfolio-nextjs/scripts/build-code-covers.mjs",
     "images": []
   },
+  "doomsday-notifier": {
+    "thumbnail": "/images/doomsday-notifier/thumbnail.webp",
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
+    "thumbnailPresentation": "artistic",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-code-covers.mjs",
+    "images": []
+  },
   "regro-media": {
     "thumbnail": "/images/regro-media/thumbnail.webp",
     "thumbnailWidth": 2400,
