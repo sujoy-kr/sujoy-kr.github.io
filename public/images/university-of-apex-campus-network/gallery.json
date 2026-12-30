@@ -1,0 +1,62 @@
+{
+  "thumbnail": {
+    "source": "portfolio-nextjs/scripts/build-thumbnails.mjs",
+    "caption": "University of Apex Campus Network · screenshot slices on a brand colour",
+    "kind": "artistic-composition",
+    "width": 2400,
+    "height": 1600,
+    "overlay": 0,
+    "overlayBaked": false
+  },
+  "images": {
+    "image1.webp": {
+      "source": "University-of-Apex-Campus-Network/images/topology.png",
+      "caption": "Six campus routers in a ring with two diagonal links, and the server room",
+      "kind": "local",
+      "width": 1594,
+      "height": 996
+    },
+    "image2.webp": {
+      "source": "University-of-Apex-Campus-Network/images/web-page.png",
+      "caption": "University web page opened by name from a campus PC",
+      "kind": "local",
+      "width": 958,
+      "height": 600
+    },
+    "image3.webp": {
+      "source": "University-of-Apex-Campus-Network/images/dhcp-pools.png",
+      "caption": "DHCP server with one address pool per campus",
+      "kind": "local",
+      "width": 792,
+      "height": 282
+    },
+    "image4.webp": {
+      "source": "University-of-Apex-Campus-Network/images/r1-ospf-routes.png",
+      "caption": "Routes that router R1 learned through OSPF",
+      "kind": "local",
+      "width": 610,
+      "height": 268
+    },
+    "image5.webp": {
+      "source": "University-of-Apex-Campus-Network/images/pc-ping.png",
+      "caption": "Ping test from a Campus 1 PC",
+      "kind": "local",
+      "width": 470,
+      "height": 382
+    },
+    "image6.webp": {
+      "source": "University-of-Apex-Campus-Network/images/pc-nslookup.png",
+      "caption": "DNS lookup of www.apexbd.edu from a campus PC",
+      "kind": "local",
+      "width": 420,
+      "height": 137
+    },
+    "image7.webp": {
+      "source": "University-of-Apex-Campus-Network/images/r1-ospf-neighbors.png",
+      "caption": "OSPF neighbours of router R1",
+      "kind": "local",
+      "width": 590,
+      "height": 96
+    }
+  }
+}

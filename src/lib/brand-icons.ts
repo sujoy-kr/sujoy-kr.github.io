@@ -5,6 +5,7 @@ import {
   siBehance,
   siBootstrap,
   siCheerio,
+  siCisco,
   siCss,
   siDiscord,
   siDocker,
@@ -155,6 +156,7 @@ const fromPackage: Record<string, BrandIconData> = {
   "WhatsApp": siWhatsapp,
   "Puppeteer": siPuppeteer,
   "Cheerio": siCheerio,
+  "Cisco": siCisco,
   "Sharp": siSharp,
   "Java": siOpenjdk,
   "Kotlin": siKotlin,
@@ -191,6 +193,8 @@ const partOf: Record<string, string> = {
   "Swing": "Java",
   "Entity Framework": "ASP.NET Core",
   "Puppeteer Cluster": "Puppeteer",
+  "Cisco Packet Tracer": "Cisco",
+  "Cisco IOS": "Cisco",
 };
 
 /** The key in `brandIcons` to draw for a technology, if it has a logo. */

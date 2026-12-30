@@ -17,7 +17,7 @@ import { RepositoryLinks } from "@/components/RepositoryLinks";
 import { JsonLd } from "@/components/JsonLd";
 import type { Lang } from "@/lib/locale";
 import { NAME, SITE_URL, abs, breadcrumbs, pageMetadata, pageUrl } from "@/lib/seo";
-const COMPACT_GALLERIES = new Set(["lab", "gsg", "nextset", "medikart", "dermacare", "safoyana", "p2p-file-stream", "cse302-project", "reclaim", "car-shop-management-system", "client-portfolio"]);
+const COMPACT_GALLERIES = new Set(["lab", "gsg", "nextset", "medikart", "dermacare", "safoyana", "p2p-file-stream", "cse302-project", "reclaim", "car-shop-management-system", "client-portfolio", "university-of-apex-campus-network"]);
 const GALLERY_COLUMNS: Record<string, number> = {
   gsg: 3,
   medikart: 3,
@@ -28,6 +28,7 @@ const GALLERY_COLUMNS: Record<string, number> = {
   reclaim: 4,
   "car-shop-management-system": 2,
   "client-portfolio": 3,
+  "university-of-apex-campus-network": 2,
 };
 
 export function metadata(lang: Lang, slug: string): Metadata {

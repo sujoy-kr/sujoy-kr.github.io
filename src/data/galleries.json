@@ -1776,6 +1776,72 @@
       }
     ]
   },
+  "university-of-apex-campus-network": {
+    "thumbnail": "/images/university-of-apex-campus-network/thumbnail.webp",
+    "thumbnailWidth": 2400,
+    "thumbnailHeight": 1600,
+    "thumbnailOverlayBaked": false,
+    "thumbnailPresentation": "artistic",
+    "thumbnailSource": "portfolio-nextjs/scripts/build-thumbnails.mjs",
+    "images": [
+      {
+        "src": "/images/university-of-apex-campus-network/image1.webp",
+        "caption": "Six campus routers in a ring with two diagonal links, and the server room",
+        "kind": "local",
+        "width": 1594,
+        "height": 996,
+        "source": "University-of-Apex-Campus-Network/images/topology.png"
+      },
+      {
+        "src": "/images/university-of-apex-campus-network/image2.webp",
+        "caption": "University web page opened by name from a campus PC",
+        "kind": "local",
+        "width": 958,
+        "height": 600,
+        "source": "University-of-Apex-Campus-Network/images/web-page.png"
+      },
+      {
+        "src": "/images/university-of-apex-campus-network/image3.webp",
+        "caption": "DHCP server with one address pool per campus",
+        "kind": "local",
+        "width": 792,
+        "height": 282,
+        "source": "University-of-Apex-Campus-Network/images/dhcp-pools.png"
+      },
+      {
+        "src": "/images/university-of-apex-campus-network/image4.webp",
+        "caption": "Routes that router R1 learned through OSPF",
+        "kind": "local",
+        "width": 610,
+        "height": 268,
+        "source": "University-of-Apex-Campus-Network/images/r1-ospf-routes.png"
+      },
+      {
+        "src": "/images/university-of-apex-campus-network/image5.webp",
+        "caption": "Ping test from a Campus 1 PC",
+        "kind": "local",
+        "width": 470,
+        "height": 382,
+        "source": "University-of-Apex-Campus-Network/images/pc-ping.png"
+      },
+      {
+        "src": "/images/university-of-apex-campus-network/image6.webp",
+        "caption": "DNS lookup of www.apexbd.edu from a campus PC",
+        "kind": "local",
+        "width": 420,
+        "height": 137,
+        "source": "University-of-Apex-Campus-Network/images/pc-nslookup.png"
+      },
+      {
+        "src": "/images/university-of-apex-campus-network/image7.webp",
+        "caption": "OSPF neighbours of router R1",
+        "kind": "local",
+        "width": 590,
+        "height": 96,
+        "source": "University-of-Apex-Campus-Network/images/r1-ospf-neighbors.png"
+      }
+    ]
+  },
   "microservice-ecommerce": {
     "thumbnail": "/images/microservice-ecommerce/thumbnail.webp",
     "thumbnailWidth": 2400,

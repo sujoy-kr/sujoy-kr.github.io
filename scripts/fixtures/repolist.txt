@@ -37,3 +37,4 @@ https://github.com/sujoy-kr/group_chat
 https://github.com/sujoy-kr/sketchbox
 https://github.com/sujoy-kr/Car-shop-management-system-GUI
 https://github.com/sujoy-kr/Chronic-Kidney-Disease-Classification
+https://github.com/sujoy-kr/University-of-Apex-Campus-Network
