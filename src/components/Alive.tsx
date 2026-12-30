@@ -284,6 +284,12 @@ export function Alive() {
       if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
       if (a.hasAttribute("hreflang")) return; // LanguageSwitch has its own transition
       const url = new URL(a.href, location.href);
+      // The footer’s call to action, on the contact page it leads to: back up to the top.
+      if (a.matches(".footer-title") && url.pathname === location.pathname) {
+        e.preventDefault();
+        window.scrollTo({ top: 0 }); // smooth, or instant with reduced motion: see globals.css
+        return;
+      }
       if (url.origin !== location.origin || !url.pathname.endsWith("/") || url.pathname === location.pathname) return;
       if (still() && !a.matches(".back-link")) {
         if (DETAIL.test(url.pathname)) leave(a, url.pathname);
