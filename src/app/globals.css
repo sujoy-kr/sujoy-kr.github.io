@@ -1157,6 +1157,12 @@ h3 {
 .detail-head .eyebrow {
   margin-bottom: 14px;
 }
+/* The padding makes it 44px tall to tap without moving the line. */
+.byline {
+  padding-block: 14px;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
 .detail-head h1 {
   margin-bottom: 16px;
 }

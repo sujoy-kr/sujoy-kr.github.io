@@ -4,7 +4,7 @@ import { GradientBackdrop } from "@/components/GradientBackdrop";
 import { Headline } from "@/components/Headline";
 import { JsonLd } from "@/components/JsonLd";
 import { Tx } from "@/components/Tx";
-import { articles } from "@/data/articles";
+import { articles, shareImage } from "@/data/articles";
 import type { Lang } from "@/lib/locale";
 import { NAME, SITE_URL, breadcrumbs, pageMetadata, pageUrl } from "@/lib/seo";
 
@@ -13,7 +13,7 @@ export const metadata = (lang: Lang): Metadata => pageMetadata({
   title: lang === "bn" ? "বাংলাদেশের ডেভেলপার চাকরি নিয়ে লেখা" : "Articles on developer jobs in Bangladesh",
   description: lang === "bn" ? "সুজয় কর্মকারের লেখা: বাংলাদেশের ডেভেলপার চাকরি, কোন স্কিলের চাহিদা কত, আর নতুনদের কাজে লাগার মতো তথ্য।" : `Articles by ${NAME} for developers and newcomers, starting with what developer jobs in Bangladesh ask for.`,
   path: "/articles/",
-  image: { ...articles[0].image, alt: articles[0].image.alt[lang] },
+  image: shareImage(articles[0], lang),
   keywords: ["Sujoy Karmakar articles", "developer articles Bangladesh"],
 });
 

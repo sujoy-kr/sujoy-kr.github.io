@@ -9,3 +9,10 @@ export const sizedWidths = (original) => WIDTHS.filter((w) => w < original);
  * @param {number} width */
 export const sizedSrc = (src, width) =>
   src.replace(/^\/images\//, "/images/sized/").replace(/\.[^.]+$/, `-${width}.webp`);
+
+/** Size of an article's picture in link previews. */
+export const SHARE = { width: 1200, height: 630 };
+
+/** The JPEG for link previews, since not every app shows a WebP: /articles/x.webp → /images/sized/articles/x.jpg
+ * @param {string} src */
+export const shareSrc = (src) => src.replace(/^\/articles\//, "/images/sized/articles/").replace(/\.webp$/, ".jpg");

@@ -1,3 +1,4 @@
+import { SHARE, shareSrc } from "@/lib/image-sizes.mjs";
 import type { Lang } from "@/lib/locale";
 
 type Text = Record<Lang, string>;
@@ -66,6 +67,17 @@ export const articles: Article[] = [
     ],
   },
 ];
+
+/** The article's picture for link previews: a JPEG made by scripts/size-images.mjs. */
+export const shareImage = ({ image }: Article, lang: Lang) => ({
+  ...SHARE,
+  src: shareSrc(image.src),
+  type: "image/jpeg",
+  alt: image.alt[lang],
+});
+
+/** Midnight in Bangladesh on an ISO date, for metadata, where search engines want a time zone. */
+export const articleTime = (iso: string) => `${iso}T00:00:00+06:00`;
 
 export const articleDate = (iso: string, lang: Lang) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString(lang === "bn" ? "bn-BD" : "en-GB", {

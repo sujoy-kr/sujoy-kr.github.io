@@ -33,7 +33,7 @@ export const abs = (path: string) => `${SITE_URL}${path}`;
 /** Absolute address of a page in `lang`; `path` is the English one. */
 export const pageUrl = (path: string, lang: Lang) => abs(localPath(path, lang));
 
-type Img = { src: string; width: number; height: number; alt?: string };
+type Img = { src: string; width: number; height: number; alt?: string; type?: string };
 
 /** Trims to a SERP-friendly length at a sentence or word boundary. */
 export function trimDescription(text: string, max = 158): string {
@@ -58,7 +58,7 @@ export function pageMetadata(o: {
   image?: Img;
   type?: "website" | "article" | "profile";
   keywords?: string[];
-  /** ISO dates of an article, for its share tags. */
+  /** ISO times of an article, for its share tags. */
   published?: string;
   modified?: string;
 }): Metadata {
@@ -69,7 +69,7 @@ export function pageMetadata(o: {
   const title = o.title.includes(name) || named.length > MAX_TITLE ? o.title : named;
   const url = localPath(o.path, o.lang);
   const images = [
-    { url: image.src, width: image.width, height: image.height, alt: image.alt ?? named },
+    { url: image.src, width: image.width, height: image.height, alt: image.alt ?? named, type: image.type },
   ];
   return {
     title: { absolute: title },
@@ -88,14 +88,20 @@ export function pageMetadata(o: {
       alternateLocale: [o.lang === "bn" ? "en_US" : "bn_BD"],
       images,
       ...(o.type === "article"
-        ? { type: "article", publishedTime: o.published, modifiedTime: o.modified }
+        ? {
+            type: "article",
+            publishedTime: o.published,
+            modifiedTime: o.modified,
+            authors: [pageUrl("/about/", o.lang)],
+            tags: o.keywords,
+          }
         : { type: o.type ?? "website" }),
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: images.map((i) => i.url),
+      images: images.map(({ url, alt }) => ({ url, alt })),
     },
   };
 }

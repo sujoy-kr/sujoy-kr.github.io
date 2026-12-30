@@ -6,9 +6,9 @@ import { ArticleMeta } from "@/components/ArticleMeta";
 import { BackLink } from "@/components/BackLink";
 import { JsonLd } from "@/components/JsonLd";
 import { Tx } from "@/components/Tx";
-import { articles } from "@/data/articles";
+import { articleTime, articles, shareImage } from "@/data/articles";
 import type { Lang } from "@/lib/locale";
-import { SITE_URL, abs, breadcrumbs, pageMetadata, pageUrl } from "@/lib/seo";
+import { NAME, SITE_URL, abs, breadcrumbs, pageMetadata, pageUrl } from "@/lib/seo";
 import DeveloperJobs, { Lead as DeveloperJobsLead } from "./articles/developer-jobs-2026";
 
 const bodies: Record<string, { Lead: ComponentType; Body: ComponentType<{ lang: Lang }> }> = {
@@ -24,9 +24,9 @@ export function metadata(lang: Lang, slug: string): Metadata {
     description: article.description[lang],
     path: `/articles/${slug}/`,
     type: "article",
-    image: { ...article.image, alt: article.image.alt[lang] },
-    published: article.published,
-    modified: article.modified,
+    image: shareImage(article, lang),
+    published: articleTime(article.published),
+    modified: articleTime(article.modified),
     keywords: article.keywords,
   });
 }
@@ -35,6 +35,7 @@ export default function ArticlePage({ lang, slug }: { lang: Lang; slug: string }
   const article = articles.find((a) => a.slug === slug);
   if (!article) notFound();
   const { Lead, Body } = bodies[slug];
+  const share = shareImage(article, lang);
   const url = pageUrl(`/articles/${slug}/`, lang);
   return (
     <main id="main" className="wrap page detail">
@@ -46,11 +47,17 @@ export default function ArticlePage({ lang, slug }: { lang: Lang; slug: string }
             headline: article.title[lang],
             alternativeHeadline: article.searchTitle[lang],
             description: article.description[lang],
-            image: abs(article.image.src),
-            datePublished: article.published,
-            dateModified: article.modified,
-            author: { "@id": `${SITE_URL}/#person` },
-            publisher: { "@id": `${SITE_URL}/#person` },
+            image: [
+              { "@type": "ImageObject", url: abs(share.src), width: share.width, height: share.height, caption: share.alt },
+              abs(article.image.src),
+            ],
+            thumbnailUrl: abs(share.src),
+            datePublished: articleTime(article.published),
+            dateModified: articleTime(article.modified),
+            author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: NAME, url: `${SITE_URL}/` },
+            publisher: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: NAME, url: `${SITE_URL}/` },
+            keywords: article.keywords,
+            timeRequired: `PT${article.minutes}M`,
             isPartOf: { "@id": `${SITE_URL}/#website` },
             mainEntityOfPage: url,
             url,
@@ -67,7 +74,7 @@ export default function ArticlePage({ lang, slug }: { lang: Lang; slug: string }
       </div>
       <BackLink />
       <header className="detail-head detail-head-compact">
-        <ArticleMeta article={article} />
+        <ArticleMeta article={article} byline />
         <h1>
           <Tx en={article.title.en} bn={article.title.bn} />
         </h1>

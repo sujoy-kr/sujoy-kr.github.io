@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {
   readFileSync,
   existsSync,
+  readdirSync,
+  statSync,
   mkdtempSync,
   writeFileSync,
   rmSync,
@@ -11,6 +13,7 @@ import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { scanGallery } from "./sync-images.mjs";
+import { shareSrc } from "../src/lib/image-sizes.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const data = JSON.parse(
   readFileSync(path.join(root, "src/data/projects.json"), "utf8"),
@@ -184,6 +187,16 @@ test("new image files are discovered in numeric order without editing project da
 });
 test("no project uses an SVG thumbnail, which social networks do not render when shared", () => {
   assert.deepEqual(projects.filter((p) => p.thumbnail.endsWith(".svg")).map((p) => p.slug), []);
+});
+test("every article cover has a JPEG for link previews, small enough for every app", () => {
+  const covers = readdirSync(path.join(root, "public/articles")).filter((f) => f.endsWith(".webp") && !f.endsWith("-800.webp"));
+  assert.ok(covers.length > 0);
+  for (const name of covers) {
+    const file = path.join(root, "public", shareSrc(`/articles/${name}`));
+    assert.match(file, /\.jpg$/);
+    assert.ok(existsSync(file), name);
+    assert.ok(statSync(file).size < 300_000, name);
+  }
 });
 test("the featured projects keep their order in the collection", () => {
   assert.deepEqual(
