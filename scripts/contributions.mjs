@@ -1,8 +1,10 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 
 // Run by hand (`npm run contributions`) with the GitHub CLI logged in, never by the build, which must work offline.
-// Refreshes the star counts in contributions.json, checks that every pull request on the site is merged,
+// Refreshes the star counts in contributions.json and the pictures (the card GitHub shows when a repository is shared), checks that every pull request on the site is merged,
 // and lists merged ones that are not on the site yet.
 const USER = "sujoy-kr";
 const file = new URL("../src/data/contributions.json", import.meta.url);
@@ -18,6 +20,13 @@ for (const c of list) {
   // Only the number changes, so the file keeps its formatting.
   const start = updated.indexOf(`"slug": "${c.slug}"`);
   updated = updated.slice(0, start) + updated.slice(start).replace(/"stars": \d+/, `"stars": ${stars}`);
+  // The first part of the address only keeps GitHub from answering with an old copy.
+  const card = await fetch(`https://opengraph.githubassets.com/${Date.now()}/${c.repo}`);
+  if (!card.ok) throw new Error(`GitHub answered ${card.status} for the picture of ${c.repo}`);
+  await sharp(Buffer.from(await card.arrayBuffer()))
+    .resize(c.image.width, c.image.height)
+    .webp({ quality: 90 })
+    .toFile(fileURLToPath(new URL(`../public${c.image.src}`, import.meta.url)));
   console.log(`${c.repo}: ${c.stars} → ${stars} stars`);
 }
 if (updated !== text) writeFileSync(file, updated);

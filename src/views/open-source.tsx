@@ -83,8 +83,8 @@ export default function OpenSource({ lang }: { lang: Lang }) {
                 {...c.image}
                 alt={
                   lang === "bn"
-                    ? `GitHub-এ ${c.name}-এর পুল রিকোয়েস্ট #${c.pr}, “${c.prTitle}”, পাশে Merged লেখা`
-                    : `GitHub page of ${c.name} pull request #${c.pr}, “${c.prTitle}”, marked Merged`
+                    ? `GitHub-এ ${c.repo} রিপোজিটরির কার্ড: বিবরণ, কন্ট্রিবিউটর, স্টার ও ফর্কের সংখ্যা`
+                    : `GitHub card of ${c.repo} with its description, contributors, stars and forks`
                 }
                 sizes="(min-width: 1180px) 620px, 100vw"
                 priority={i === 0}

@@ -6,7 +6,7 @@
     "pr": 302,
     "prTitle": "Keep the Bangla full stop out of links",
     "language": "Kotlin",
-    "stars": 1514,
+    "stars": 1515,
     "overview": {
       "en": "An app for Android, Windows, Linux and macOS that turns a private Telegram channel into a personal cloud drive, with automatic backup and optional encryption.",
       "bn": "Android, Windows, Linux আর macOS-এর একটা অ্যাপ। নিজের প্রাইভেট টেলিগ্রাম চ্যানেলকেই ক্লাউড ড্রাইভ বানিয়ে দেয়, সঙ্গে আছে অটোমেটিক ব্যাকআপ আর চাইলে এনক্রিপশন।"
@@ -17,8 +17,8 @@
     },
     "image": {
       "src": "/images/open-source/teledrive.webp",
-      "width": 1520,
-      "height": 798
+      "width": 1200,
+      "height": 600
     }
   },
   {
@@ -39,8 +39,8 @@
     },
     "image": {
       "src": "/images/open-source/deshi-startup.webp",
-      "width": 1520,
-      "height": 798
+      "width": 1200,
+      "height": 600
     }
   }
 ]

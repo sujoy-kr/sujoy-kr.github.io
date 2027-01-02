@@ -3653,6 +3653,9 @@ main[data-still] .line {
 }
 
 /* Open source page: article cards with one more paragraph */
+.contribution .card-image {
+  aspect-ratio: 2; /* the whole GitHub card */
+}
 .contribution-text {
   display: grid;
   gap: 10px;
