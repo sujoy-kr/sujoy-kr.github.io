@@ -3664,14 +3664,49 @@ main[data-still] .line {
   color: var(--ink);
   font-weight: 500;
 }
-.contribution-stars {
+.contribution-example {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+.contribution-example code {
+  color: var(--ink);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+.contribution-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+.contribution-links .article-more {
+  margin-top: 0;
+}
+.contribution-links a {
+  position: relative; /* above the link that covers the card */
+  z-index: 1;
+}
+/* The same work as short rows, on the home and about pages */
+.contribution-row h3 a {
+  display: inline-block;
+  padding-block: 10px;
+  margin-block: -10px;
+}
+@media (hover: hover) {
+  .contribution-row h3 a:hover {
+    color: var(--accent);
+  }
 }
 @media (min-width: 900px) {
   .contribution-text {
     grid-row: 4;
+  }
+  .contribution-links {
+    grid-row: 5;
+  }
+  .contribution-links .button {
+    padding-inline: 18px; /* both buttons on one line */
   }
   /* Zigzag: every second card has its picture on the right. */
   .contribution:nth-child(even) {

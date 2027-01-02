@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import { DirectionalCard } from "@/components/DirectionalCard";
 import { GradientBackdrop } from "@/components/GradientBackdrop";
 import { Headline } from "@/components/Headline";
-import { Arrow, Github, Star } from "@/components/Icons";
+import { Arrow, Github } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { Thumb } from "@/components/Thumb";
 import { Tx } from "@/components/Tx";
 import { contributions } from "@/data/contributions";
-import { bnNum } from "@/data/labels";
 import type { Lang } from "@/lib/locale";
 import { NAME, SITE_URL, breadcrumbs, pageMetadata, pageUrl } from "@/lib/seo";
 
@@ -18,13 +17,6 @@ export const metadata = (lang: Lang): Metadata => pageMetadata({
   path: "/open-source/",
   keywords: ["Sujoy Karmakar open source", "sujoy-kr GitHub", "merged pull requests", ...contributions.map((c) => c.name)],
 });
-
-/** Star counts the way GitHub shortens them: 45, 1.5k, 12k. */
-const shortCount = (n: number, lang: Lang) => {
-  const thousands = n >= 1000;
-  const value = thousands ? Math.round(n / 100) / 10 : n;
-  return `${lang === "bn" ? bnNum(value) : value}${thousands ? "k" : ""}`;
-};
 
 export default function OpenSource({ lang }: { lang: Lang }) {
   return (
@@ -46,7 +38,7 @@ export default function OpenSource({ lang }: { lang: Lang }) {
                 position: i + 1,
                 item: {
                   "@type": "CreativeWork",
-                  name: c.prTitle,
+                  name: c.title[lang],
                   url: c.prUrl,
                   author: { "@id": `${SITE_URL}/#person` },
                   isPartOf: {
@@ -90,17 +82,13 @@ export default function OpenSource({ lang }: { lang: Lang }) {
                 priority={i === 0}
               />
             </a>
-            <p className="card-meta">{c.repo}</p>
+            <p className="card-meta">{c.name}</p>
             <h2>
               <a href={c.prUrl} target="_blank" rel="noopener noreferrer">
-                {c.name}
+                <Tx en={c.title.en} bn={c.title.bn} />
               </a>
             </h2>
             <div className="contribution-text">
-              <p className="contribution-stars">
-                <Star />
-                <Tx en={<><strong>{shortCount(c.stars, lang)}</strong> stars</>} bn={<><strong>{shortCount(c.stars, lang)}</strong> স্টার</>} />
-              </p>
               <p>
                 <Tx en={c.overview.en} bn={c.overview.bn} />
               </p>
@@ -110,12 +98,30 @@ export default function OpenSource({ lang }: { lang: Lang }) {
                 </strong>{" "}
                 <Tx en={c.work.en} bn={c.work.bn} />
               </p>
+              {c.example && (
+                <p className="contribution-example">
+                  <span>
+                    <Tx en="Before" bn="আগে" /> <code>{c.example.before}</code>
+                  </span>
+                  <span>
+                    <Tx en="After" bn="এখন" /> <code>{c.example.after}</code>
+                  </span>
+                </p>
+              )}
             </div>
-            <span className="button primary article-more" aria-hidden="true">
-              <Github size={20} />
-              <Tx en={`See merged PR #${c.pr}`} bn={`মার্জ হওয়া PR #${c.pr} দেখুন`} />
-              <Arrow diagonal />
-            </span>
+            <div className="contribution-links">
+              <span className="button primary article-more" aria-hidden="true">
+                <Github size={20} />
+                <Tx en={`See merged PR #${c.pr}`} bn={`মার্জ হওয়া PR #${c.pr} দেখুন`} />
+                <Arrow diagonal />
+              </span>
+              {c.result && (
+                <a className="button" href={c.result.url[lang]} target="_blank" rel="noopener noreferrer">
+                  <Tx en={c.result.label.en} bn={c.result.label.bn} />
+                  <Arrow diagonal />
+                </a>
+              )}
+            </div>
           </DirectionalCard>
         ))}
       </div>

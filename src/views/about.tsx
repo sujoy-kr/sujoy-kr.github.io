@@ -3,6 +3,7 @@ import Link from "@/components/Link";
 import { PortraitBackdrop } from "@/components/PortraitBackdrop";
 import { Arrow } from "@/components/Icons";
 import { BrandBadge } from "@/components/BrandBadge";
+import { ContributionRows } from "@/components/ContributionRows";
 import { DirectionalCard } from "@/components/DirectionalCard";
 import { Headline } from "@/components/Headline";
 import { Tech } from "@/components/Tech";
@@ -115,6 +116,18 @@ export default function About({ lang }: { lang: Lang }) {
             </div>
           </div>
         ))}
+      </section>
+      <section className="timeline">
+        <div className="section-head">
+          <h2>
+            <Tx en="Open source" bn="ওপেন সোর্সে আমার কাজ" />
+          </h2>
+          <Link className="text-link" href="/open-source/">
+            <Tx en="More about this work" bn="বিস্তারিত দেখুন" />
+            <Arrow />
+          </Link>
+        </div>
+        <ContributionRows />
       </section>
       <section className="timeline">
         <h2>

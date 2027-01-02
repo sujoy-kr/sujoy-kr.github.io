@@ -14,6 +14,7 @@ const homeProjects = bySlug(["safoyana", "talentrack-ai-powered-recruitment-plat
 const marqueeTech = Array.from(new Set(stack.flatMap((group) => group.items)));
 import { Arrow, WhatsApp } from "@/components/Icons";
 import { ArticleCard } from "@/components/ArticleCard";
+import { ContributionRows } from "@/components/ContributionRows";
 import { BrandBadge } from "@/components/BrandBadge";
 import { DesignCard } from "@/components/DesignCard";
 import { DirectionalCard } from "@/components/DirectionalCard";
@@ -226,6 +227,21 @@ export default function Home({ lang }: { lang: Lang }) {
               </ul>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="section wrap reveal">
+        <div className="section-head">
+          <h2>
+            <Tx en="Open source" bn="ওপেন সোর্সে আমার কাজ" />
+          </h2>
+          <Link className="text-link" href="/open-source/">
+            <Tx en="More about this work" bn="বিস্তারিত দেখুন" />
+            <Arrow />
+          </Link>
+        </div>
+        <div className="timeline home-timeline">
+          <ContributionRows />
         </div>
       </section>
 
