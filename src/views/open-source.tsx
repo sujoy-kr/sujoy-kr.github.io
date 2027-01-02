@@ -33,13 +33,13 @@ export default function OpenSource({ lang }: { lang: Lang }) {
             isPartOf: { "@id": `${SITE_URL}/#website` },
             mainEntity: {
               "@type": "ItemList",
-              itemListElement: contributions.map((c, i) => ({
+              itemListElement: contributions.flatMap((c) => c.prs.map((p) => ({ c, p }))).map(({ c, p }, i) => ({
                 "@type": "ListItem",
                 position: i + 1,
                 item: {
                   "@type": "CreativeWork",
-                  name: c.title[lang],
-                  url: c.prUrl,
+                  name: p.title[lang],
+                  url: p.url,
                   author: { "@id": `${SITE_URL}/#person` },
                   isPartOf: {
                     "@type": "SoftwareSourceCode",
@@ -69,8 +69,8 @@ export default function OpenSource({ lang }: { lang: Lang }) {
       </header>
       <div className="article-list">
         {contributions.map((c, i) => (
-          <DirectionalCard key={c.slug} className="article-card contribution">
-            <a href={c.prUrl} className="card-image" target="_blank" rel="noopener noreferrer">
+          <DirectionalCard key={c.slug} className={`article-card contribution${c.prs.length > 1 ? " contribution-group" : ""}`}>
+            <a href={c.repoUrl} className="card-image" target="_blank" rel="noopener noreferrer">
               <Thumb
                 {...c.image}
                 alt={
@@ -82,46 +82,54 @@ export default function OpenSource({ lang }: { lang: Lang }) {
                 priority={i === 0}
               />
             </a>
-            <p className="card-meta">{c.name}</p>
+            <p className="card-meta">
+              <Tx
+                en={`${c.prs.length} merged PR${c.prs.length > 1 ? "s" : ""}`}
+                bn={`মার্জ হওয়া PR: ${c.prs.length.toLocaleString("bn-BD")}টি`}
+              />
+            </p>
             <h2>
-              <a href={c.prUrl} target="_blank" rel="noopener noreferrer">
-                <Tx en={c.title.en} bn={c.title.bn} />
+              <a href={c.repoUrl} target="_blank" rel="noopener noreferrer">
+                {c.name}
               </a>
             </h2>
-            <div className="contribution-text">
-              <p>
-                <Tx en={c.overview.en} bn={c.overview.bn} />
-              </p>
-              <p>
-                <strong>
-                  <Tx en="What I did:" bn="আমি যা করেছি:" />
-                </strong>{" "}
-                <Tx en={c.work.en} bn={c.work.bn} />
-              </p>
-              {c.example && (
-                <p className="contribution-example">
-                  <span>
-                    <Tx en="Before" bn="আগে" /> <code>{c.example.before}</code>
-                  </span>
-                  <span>
-                    <Tx en="After" bn="এখন" /> <code>{c.example.after}</code>
-                  </span>
-                </p>
-              )}
-            </div>
-            <div className="contribution-links">
-              {/* The title is the same link, so keyboards and screen readers skip this one. */}
-              <a href={c.prUrl} className="button primary article-more" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabIndex={-1}>
-                <Github size={20} />
-                <Tx en={`See merged PR #${c.pr}`} bn={`মার্জ হওয়া PR #${c.pr} দেখুন`} />
-                <Arrow diagonal />
-              </a>
-              {c.result && (
-                <a className="button" href={c.result.url[lang]} target="_blank" rel="noopener noreferrer">
-                  <Tx en={c.result.label.en} bn={c.result.label.bn} />
-                  <Arrow diagonal />
-                </a>
-              )}
+            <p>
+              <Tx en={c.overview.en} bn={c.overview.bn} />
+            </p>
+            <div className="contribution-prs">
+              {c.prs.map((p) => (
+                <section key={p.pr} className="contribution-pr">
+                  <h3>
+                    <Tx en={p.title.en} bn={p.title.bn} />
+                  </h3>
+                  <p>
+                    <Tx en={p.work.en} bn={p.work.bn} />
+                  </p>
+                  {p.example && (
+                    <p className="contribution-example">
+                      <span>
+                        <Tx en="Before" bn="আগে" /> <code>{p.example.before}</code>
+                      </span>
+                      <span>
+                        <Tx en="After" bn="এখন" /> <code>{p.example.after}</code>
+                      </span>
+                    </p>
+                  )}
+                  <div className="contribution-links">
+                    <a href={p.url} className="button primary article-more" target="_blank" rel="noopener noreferrer">
+                      <Github size={20} />
+                      <Tx en={`See merged PR #${p.pr}`} bn={`মার্জ হওয়া PR #${p.pr} দেখুন`} />
+                      <Arrow diagonal />
+                    </a>
+                    {p.result && (
+                      <a className="button" href={p.result.url[lang]} target="_blank" rel="noopener noreferrer">
+                        <Tx en={p.result.label.en} bn={p.result.label.bn} />
+                        <Arrow diagonal />
+                      </a>
+                    )}
+                  </div>
+                </section>
+              ))}
             </div>
           </DirectionalCard>
         ))}

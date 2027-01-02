@@ -364,11 +364,14 @@ test("open source entries are complete in both languages, have a picture and sho
   const text = readFileSync(path.join(root, "src/data/contributions.json"), "utf8");
   assert.doesNotMatch(text, /merged_?at|"date"|20\d\d-\d\d/i);
   const list = JSON.parse(text);
-  assert.equal(new Set(list.map((c) => c.slug)).size, list.length);
+  // One card per project: a new pull request goes into the project's own list.
+  for (const key of ["slug", "repo"]) assert.equal(new Set(list.map((c) => c[key].toLowerCase())).size, list.length);
   for (const c of list) {
-    assert.ok(Number.isInteger(c.pr) && c.title.en && c.title.bn, c.slug);
+    assert.ok(c.prs.length && new Set(c.prs.map((p) => p.pr)).size === c.prs.length, c.slug);
+    for (const p of c.prs) {
+      assert.ok(Number.isInteger(p.pr) && p.title.en && p.title.bn && p.work.en && p.work.bn, `${c.slug} #${p.pr}`);
+    }
     assert.ok(c.overview.en && c.overview.bn, c.slug);
-    assert.ok(c.work.en && c.work.bn, c.slug);
     assert.ok(existsSync(path.join(root, "public", c.image.src)), c.slug);
   }
 });

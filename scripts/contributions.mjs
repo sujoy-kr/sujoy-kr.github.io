@@ -12,8 +12,10 @@ const list = JSON.parse(readFileSync(new URL("../src/data/contributions.json", i
 const api = (path) => JSON.parse(execFileSync("gh", ["api", path], { encoding: "utf8", maxBuffer: 1e8 }));
 
 for (const c of list) {
-  const pr = api(`repos/${c.repo}/pulls/${c.pr}`);
-  if (!pr.merged || pr.user.login !== USER) throw new Error(`${c.repo}#${c.pr} is not a merged pull request by ${USER}.`);
+  for (const { pr } of c.prs) {
+    const found = api(`repos/${c.repo}/pulls/${pr}`);
+    if (!found.merged || found.user.login !== USER) throw new Error(`${c.repo}#${pr} is not a merged pull request by ${USER}.`);
+  }
   // The first part of the address only keeps GitHub from answering with an old copy.
   const card = await fetch(`https://opengraph.githubassets.com/${Date.now()}/${c.repo}`);
   if (!card.ok) throw new Error(`GitHub answered ${card.status} for the picture of ${c.repo}`);
@@ -26,7 +28,7 @@ for (const c of list) {
 
 const query = encodeURIComponent(`author:${USER} is:pr is:merged is:public -user:${USER}`);
 const { items } = api(`search/issues?per_page=100&q=${query}`);
-const shown = new Set(list.map((c) => `https://github.com/${c.repo}/pull/${c.pr}`.toLowerCase()));
+const shown = new Set(list.flatMap((c) => c.prs.map((p) => `https://github.com/${c.repo}/pull/${p.pr}`.toLowerCase())));
 const missing = items.filter((i) => !shown.has(i.html_url.toLowerCase()));
 console.log(missing.length ? "Merged, but not on the site yet:" : "Every merged pull request is on the site.");
 for (const i of missing) console.log(`  ${i.title}  ${i.html_url}`);

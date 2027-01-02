@@ -1,64 +1,87 @@
 [
   {
     "slug": "teledrive",
-    "title": {
-      "en": "Fixed broken links in Bangla text",
-      "bn": "বাংলা লেখার ভুল লিংক ঠিক করেছি"
-    },
     "name": "TeleDrive",
     "repo": "Mahmud0808/TeleDrive",
-    "pr": 302,
     "language": "Kotlin",
     "overview": {
       "en": "An app for Android, Windows, Linux and macOS that turns a private Telegram channel into a personal cloud drive, with automatic backup and optional encryption.",
       "bn": "Android, Windows, Linux আর macOS-এর একটা অ্যাপ। নিজের প্রাইভেট টেলিগ্রাম চ্যানেলকেই ক্লাউড ড্রাইভ বানিয়ে দেয়, সঙ্গে আছে অটোমেটিক ব্যাকআপ আর চাইলে এনক্রিপশন।"
     },
-    "work": {
-      "en": "Links at the end of a Bangla or Hindi sentence opened the wrong address, because the full stop (।) was read as part of them. I fixed that, merged two copies of the same code into one function, and wrote tests for it.",
-      "bn": "বাংলা বা হিন্দি বাক্যের শেষে লিংক থাকলে দাঁড়িটাও (।) লিংকের অংশ হয়ে যেত, ফলে ভুল ঠিকানা খুলত। সেটা ঠিক করেছি, দুই জায়গার একই কোড একটা ফাংশনে এনেছি, আর টেস্ট লিখেছি।"
-    },
-    "example": {
-      "before": "https://example.com/a।",
-      "after": "https://example.com/a"
-    },
     "image": {
       "src": "/images/open-source/teledrive.webp",
       "width": 1200,
       "height": 600
-    }
+    },
+    "prs": [
+      {
+        "pr": 303,
+        "title": {
+          "en": "Fixed notes with long titles not saving",
+          "bn": "লম্বা শিরোনামের নোট সেভ না হওয়ার সমস্যা ঠিক করেছি"
+        },
+        "work": {
+          "en": "Long titles made file names too long for Android and Linux, so notes were not saved. In Bangla, about 85 letters were enough. I made the app shorten such names without mixing up similar notes, and wrote tests.",
+          "bn": "শিরোনাম লম্বা হলে ফাইলের নাম Android আর Linux-এর সীমা ছাড়িয়ে যেত, নোট সেভ হতো না। এখন অ্যাপ নাম ছোট করে নেয়, কাছাকাছি নামের নোটও গুলিয়ে যায় না। টেস্টও লিখেছি।"
+        },
+        "example": {
+          "before": "File name too long",
+          "after": "বাজারের তালিকা…-96734288.md"
+        }
+      },
+      {
+        "pr": 302,
+        "title": {
+          "en": "Fixed broken links in Bangla text",
+          "bn": "বাংলা লেখার ভুল লিংক ঠিক করেছি"
+        },
+        "work": {
+          "en": "Links at the end of a Bangla or Hindi sentence opened the wrong address, because the full stop (।) was read as part of them. I fixed that, merged two copies of the same code into one function, and wrote tests for it.",
+          "bn": "বাংলা বা হিন্দি বাক্যের শেষে লিংক থাকলে দাঁড়িটাও (।) লিংকের অংশ হয়ে যেত, ফলে ভুল ঠিকানা খুলত। সেটা ঠিক করেছি, দুই জায়গার একই কোড একটা ফাংশনে এনেছি, আর টেস্ট লিখেছি।"
+        },
+        "example": {
+          "before": "https://example.com/a।",
+          "after": "https://example.com/a"
+        }
+      }
+    ]
   },
   {
     "slug": "deshi-startup",
-    "title": {
-      "en": "Wrote a co-founder agreement guide",
-      "bn": "কো-ফাউন্ডার চুক্তির গাইড লিখেছি"
-    },
     "name": "Deshi Startup",
     "repo": "Deshi-Startup/deshistartup",
-    "pr": 162,
     "language": "MDX",
     "overview": {
       "en": "An open-source manual for building a startup in Bangladesh, written in Bangla and English by its community.",
       "bn": "বাংলাদেশে স্টার্টআপ গড়ার ওপেন সোর্স ম্যানুয়াল। বাংলা আর ইংরেজিতে সবাই মিলে লেখেন।"
     },
-    "work": {
-      "en": "Wrote the whole guide in both languages: what goes in each clause, an outline to copy, a worked vesting example, and the rules for signing and stamp duty.",
-      "bn": "পুরো গাইডটা দুই ভাষাতেই লিখেছি: কোন ধারায় কী থাকবে, কপি করার মতো খসড়া, হিসাবসহ ভেস্টিংয়ের উদাহরণ, আর সই ও স্ট্যাম্পের নিয়ম।"
-    },
-    "result": {
-      "label": {
-        "en": "Read the guide",
-        "bn": "গাইডটা পড়ুন"
-      },
-      "url": {
-        "en": "https://deshistartup.com/en/cofounders/agreement-structure",
-        "bn": "https://deshistartup.com/cofounders/agreement-structure"
-      }
-    },
     "image": {
       "src": "/images/open-source/deshi-startup.webp",
       "width": 1200,
       "height": 600
-    }
+    },
+    "prs": [
+      {
+        "pr": 162,
+        "title": {
+          "en": "Wrote a co-founder agreement guide",
+          "bn": "কো-ফাউন্ডার চুক্তির গাইড লিখেছি"
+        },
+        "work": {
+          "en": "Wrote the whole guide in both languages: what goes in each clause, an outline to copy, a worked vesting example, and the rules for signing and stamp duty.",
+          "bn": "পুরো গাইডটা দুই ভাষাতেই লিখেছি: কোন ধারায় কী থাকবে, কপি করার মতো খসড়া, হিসাবসহ ভেস্টিংয়ের উদাহরণ, আর সই ও স্ট্যাম্পের নিয়ম।"
+        },
+        "result": {
+          "label": {
+            "en": "Read the guide",
+            "bn": "গাইডটা পড়ুন"
+          },
+          "url": {
+            "en": "https://deshistartup.com/en/cofounders/agreement-structure",
+            "bn": "https://deshistartup.com/cofounders/agreement-structure"
+          }
+        }
+      }
+    ]
   }
 ]

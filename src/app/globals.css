@@ -3650,13 +3650,17 @@ main[data-still] .line {
 .contribution .card-image {
   aspect-ratio: 2; /* the whole GitHub card */
 }
-.contribution-text {
+.contribution-prs {
   display: grid;
-  gap: 10px;
+  gap: 20px 36px;
+  margin-top: 6px;
 }
-.contribution-text strong {
-  color: var(--ink);
-  font-weight: 500;
+.contribution-pr {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
 }
 .contribution-example {
   display: flex;
@@ -3687,17 +3691,34 @@ main[data-still] .line {
   padding-block: 10px;
   margin-block: -10px;
 }
+.contribution-row h3 + h3 {
+  margin-top: 20px; /* the tap areas must not overlap */
+}
 @media (hover: hover) {
   .contribution-row h3 a:hover {
     color: var(--accent);
   }
 }
 @media (min-width: 900px) {
-  .contribution-text {
-    grid-row: 4;
-  }
-  .contribution-links {
+  .contribution-prs {
     grid-row: 5;
+  }
+  /* Several pull requests sit side by side under the picture and the project. */
+  .contribution-group > .contribution-prs.contribution-prs {
+    grid-area: 7 / 1 / auto / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 24px;
+    padding: 0 16px 8px;
+  }
+  .contribution-group .contribution-links {
+    margin-top: auto; /* buttons line up even when one text is longer */
+    padding-top: 6px;
+  }
+  .contribution-group {
+    grid-template-rows: 1fr repeat(3, auto) 1fr;
+  }
+  .contribution-group > .card-image.card-image {
+    grid-row: 1 / 6;
   }
   .contribution-links .button {
     padding-inline: 18px; /* both buttons on one line */
