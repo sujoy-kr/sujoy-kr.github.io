@@ -3209,6 +3209,16 @@ main[data-still] .line {
   animation: none;
   mix-blend-mode: normal;
 }
+/* An invisible dot at the top left of the page, for ThemeToggle to find where the page starts in its picture. */
+:root[data-vt="theme"] .header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  view-transition-name: page-top;
+}
 :root[data-vt="theme"]::view-transition-old(root) {
   z-index: 1;
 }

@@ -73,11 +73,16 @@ export function ThemeToggle() {
         // Circular reveal growing from the toggle.
         const box = event.currentTarget.getBoundingClientRect();
         const x = box.left + box.width / 2;
-        const y = box.top + box.height / 2;
-        const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        const middle = box.top + box.height / 2;
         const transition = startTransition("theme", apply);
         transition.ready.then(
           () => {
+            // On phones the page's picture also covers what is behind the address bar: .header::before, in globals.css,
+            // tells how far down the page starts in it.
+            const top = getComputedStyle(root, "::view-transition-group(page-top)").transform;
+            const y = middle + (top.startsWith("matrix") ? new DOMMatrix(top).f : 0);
+            const height = parseFloat(getComputedStyle(root, "::view-transition-new(root)").height) || innerHeight;
+            const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, height - y));
             // Grows for 650 ms, then stays full until the transition is closed below. Left to run out, Chrome now and then
             // shows the old theme for a frame between the end of the animation and the end of the transition.
             const full = `circle(${radius}px at ${x}px ${y}px)`;
