@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { SHARE, shareSrc, sizedSrc, sizedWidths } from "../src/lib/image-sizes.mjs";
 
-// Smaller copies of every project and design cover, and a JPEG of every article cover for link previews,
+// Smaller copies of every project and design cover and open source picture, and a JPEG of every article cover for link previews,
 // in public/images/sized/ (generated, not in git).
 // The originals are only read.
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -13,6 +13,7 @@ const json = (file) => JSON.parse(readFileSync(path.join(root, "src/data", file)
 const covers = [
   ...Object.values(json("galleries.json")).map((g) => ({ src: g.thumbnail, width: g.thumbnailWidth })),
   ...json("designs.json").map((d) => d.thumbnail),
+  ...json("contributions.json").map((c) => c.image),
 ];
 const time = (file) => {
   const s = statSync(file);

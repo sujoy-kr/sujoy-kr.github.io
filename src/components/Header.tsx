@@ -12,6 +12,7 @@ import { basePath } from "@/lib/locale";
 const links = [
   { href: "/projects/", en: "Work", bn: "কাজ" },
   { href: "/design/", en: "Design", bn: "ডিজাইন" },
+  { href: "/open-source/", en: "Open source", bn: "ওপেন সোর্স" },
   { href: "/articles/", en: "Articles", bn: "লেখা" },
   { href: "/about/", en: "About", bn: "আমার কথা" },
   { href: "/contact/", en: "Contact", bn: "যোগাযোগ" },

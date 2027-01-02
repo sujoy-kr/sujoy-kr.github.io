@@ -38,6 +38,7 @@ Thumbs.db
 /scripts/*
 !/scripts/sync-images.mjs
 !/scripts/size-images.mjs
+!/scripts/contributions.mjs
 !/scripts/content.test.mjs
 !/scripts/fixtures/
 /scripts/fixtures/*

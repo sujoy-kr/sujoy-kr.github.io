@@ -239,10 +239,11 @@ h3 {
 }
 .header nav {
   display: flex;
-  gap: 32px;
+  gap: clamp(14px, 6vw - 34px, 32px);
   margin-inline: auto;
 }
 .header nav a {
+  white-space: nowrap;
   font-size: 0.93rem;
   color: var(--muted);
   padding: 6px 0;
@@ -3641,4 +3642,24 @@ main[data-still] .line {
 }
 .bar-value small {
   color: var(--muted);
+}
+
+/* Open source page: article cards with one more paragraph */
+.contribution-text {
+  display: grid;
+  gap: 10px;
+}
+.contribution-text strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+.contribution .article-facts {
+  grid-template-columns: repeat(2, auto);
+  justify-content: start;
+  column-gap: 36px;
+}
+@media (min-width: 900px) {
+  .contribution-text {
+    grid-row: 4;
+  }
 }

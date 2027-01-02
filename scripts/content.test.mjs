@@ -359,3 +359,16 @@ test("frontend/backend pairs are combined and record both source repos but hide 
     ),
   );
 });
+
+test("open source entries are complete in both languages, have a picture and show no dates", () => {
+  const text = readFileSync(path.join(root, "src/data/contributions.json"), "utf8");
+  assert.doesNotMatch(text, /merged_?at|"date"|20\d\d-\d\d/i);
+  const list = JSON.parse(text);
+  assert.equal(new Set(list.map((c) => c.slug)).size, list.length);
+  for (const c of list) {
+    assert.ok(Number.isInteger(c.pr) && Number.isInteger(c.stars), c.slug);
+    assert.ok(c.overview.en && c.overview.bn, c.slug);
+    assert.ok(c.work.en && c.work.bn, c.slug);
+    assert.ok(existsSync(path.join(root, "public", c.image.src)), c.slug);
+  }
+});

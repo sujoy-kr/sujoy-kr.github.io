@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test scripts/content.test.mjs",
     "images": "node scripts/sync-images.mjs && node scripts/size-images.mjs",
+    "contributions": "node scripts/contributions.mjs",
     "predev": "npm run images",
     "prebuild": "npm run images",
     "pretest": "npm run images"
