@@ -4,9 +4,12 @@ import { usePathname, useRouter } from "next/navigation";
 import { basePath } from "@/lib/locale";
 import { painted, reduced, startTransition } from "@/lib/motion";
 import { originOf, setOrigin } from "@/lib/origin";
+import { smoothWheel } from "@/lib/wheel";
 
 const MAGNETIC = ".button, .theme-toggle, .menu-button, .lang-button";
 const TILT = ".card";
+/** What holds an endless animation. */
+const LOOPS = ".hero, .portrait-backdrop-img, .marquee, .detail-backdrop-gradient";
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 /** A single project, design or article page. */
@@ -78,7 +81,7 @@ function raise(page: HTMLElement, opened: boolean) {
 }
 
 /**
- * Site-wide life, all progressive enhancement over the static HTML: magnetic controls, card tilt,
+ * Site-wide life, all progressive enhancement over the static HTML: gliding mouse wheel, magnetic controls, card tilt,
  * image fade-in and page transitions (a card grows into the project, design or article page it opens).
  */
 export function Alive() {
@@ -99,6 +102,17 @@ export function Alive() {
       stopRising.current?.();
       stopRising.current = null;
     };
+  }, [pathname]);
+
+  useEffect(smoothWheel, []);
+
+  // Endless animations rest while they are off screen, which leaves more of every frame for scrolling.
+  useEffect(() => {
+    const io = new IntersectionObserver((entries) =>
+      entries.forEach(({ target, isIntersecting }) => target.toggleAttribute("data-resting", !isIntersecting)),
+    );
+    document.querySelectorAll(LOOPS).forEach((item) => io.observe(item));
+    return () => io.disconnect();
   }, [pathname]);
 
   // Pointer effects (mouse only): magnetic controls, card tilt.

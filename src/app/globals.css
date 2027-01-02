@@ -409,6 +409,13 @@ h3 {
   .header[data-open="true"] nav {
     animation: menu-in 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
+  /* They leave the way they came. Not into another page or language, which has a transition of its own. */
+  :root:not([data-vt]) .lang-menu[hidden] {
+    opacity: 0;
+    translate: 0 -8px;
+    pointer-events: none;
+    transition: opacity 0.16s ease, translate 0.16s ease, display 0.16s allow-discrete;
+  }
 }
 .lang-menu a {
   display: flex;
@@ -489,12 +496,11 @@ h3 {
   gap: 8px;
   color: var(--muted);
   font-size: 0.95rem;
-  transition: color 0.2s, gap 0.2s;
+  transition: color 0.2s;
 }
 @media (hover: hover) {
   .text-link:hover {
     color: var(--ink);
-    gap: 12px;
   }
 }
 
@@ -517,8 +523,17 @@ h3 {
   width: 8px;
   height: 8px;
   border-radius: 50%;
+  position: relative;
   background: #4e9a78;
   box-shadow: 0 0 0 4px #4e9a7829;
+}
+.availability i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #4e9a7860;
+  opacity: 0;
 }
 .hero h1 {
   font-size: clamp(2.6rem, 7vw, 5rem);
@@ -1837,6 +1852,12 @@ h3 {
   .header[data-open="true"] nav {
     display: flex;
   }
+  :root:not([data-vt]) .header[data-used][data-open="false"] nav {
+    opacity: 0;
+    translate: 0 -8px;
+    pointer-events: none;
+    transition: opacity 0.16s ease, translate 0.16s ease, display 0.16s allow-discrete;
+  }
   .header nav a {
     padding: 14px 0;
     font-size: 1.05rem;
@@ -2347,11 +2368,13 @@ body {
   }
 }
 @keyframes pulse-ring {
-  0% {
-    box-shadow: 0 0 0 0 #4e9a7860;
+  from {
+    opacity: 1;
+    transform: none;
   }
-  100% {
-    box-shadow: 0 0 0 10px #4e9a7800;
+  to {
+    opacity: 0;
+    transform: scale(3.5);
   }
 }
 @keyframes marquee-pop {
@@ -2379,7 +2402,7 @@ main {
 .hero-copy > :nth-child(4) {
   animation-delay: 0.24s;
 }
-.availability i {
+.availability i::after {
   animation: pulse-ring 2s ease-out infinite;
 }
 .page > *,
@@ -2613,7 +2636,7 @@ html[data-disco] {
   }
   main,
   main *,
-  .availability i,
+  .availability i::after,
   .scroll-progress,
   html[data-disco],
   .wordmark[data-wiggle] {
@@ -2841,16 +2864,18 @@ img::selection {
 }
 .card[data-tilt] {
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: border-color 0.3s, box-shadow 0.3s, transform 0.08s linear;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.18s ease-out;
 }
 .button svg,
 .text-link svg {
   transition: translate 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 @media (hover: hover) {
-  .button:hover svg,
-  .text-link:hover svg {
+  .button:hover svg {
     translate: 3px 0;
+  }
+  .text-link:hover svg {
+    translate: 6px 0;
   }
 }
 .icon-moon,
@@ -2878,7 +2903,7 @@ img::selection {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shimmer 7s ease-in-out infinite;
+  animation: shimmer 5s ease-in-out 0.6s backwards; /* once: each frame repaints the text, which takes time from scrolling */
 }
 @keyframes shimmer {
   0%,
@@ -2970,19 +2995,27 @@ img::selection {
   }
 }
 
-/* Below-the-fold images: shimmer while loading, fade in when ready (set by Alive). */
+/* Below-the-fold images: pulse while loading, fade in when ready (set by Alive). */
 img[data-loading] {
-  background: linear-gradient(90deg, var(--surface), color-mix(in srgb, var(--ink) 8%, var(--surface)), var(--surface));
-  background-size: 200% 100%;
-  animation: skeleton 1.3s ease-in-out infinite;
+  background: color-mix(in srgb, var(--ink) 8%, var(--surface));
+  animation: skeleton 0.9s ease-in-out infinite alternate; /* opacity only: moving a background repaints every frame */
 }
 img[data-loaded] {
   animation: fade-in 0.6s ease both;
 }
 @keyframes skeleton {
   to {
-    background-position: -200% 0;
+    opacity: 0.4;
   }
+}
+/* Endless animations that have left the screen (set by Alive). */
+[data-resting],
+[data-resting]::before,
+[data-resting]::after,
+[data-resting] *,
+[data-resting] ::before,
+[data-resting] ::after {
+  animation-play-state: paused !important;
 }
 
 /* Scroll-linked item reveals (a column-based stagger comes from slightly shifted ranges). */

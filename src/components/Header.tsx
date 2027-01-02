@@ -22,6 +22,7 @@ export function Header() {
   const pathname = usePathname();
   const bn = useLang() === "bn";
   const [menu, setMenu] = useState(false);
+  const [used, setUsed] = useState(false); // the menu has been opened, so it may fade out
 
   const menuButton = useRef<HTMLButtonElement>(null);
   const nav = useRef<HTMLElement>(null);
@@ -55,6 +56,7 @@ export function Header() {
     <header
       className="header"
       data-open={menu}
+      data-used={used || undefined}
       onBlur={(event) => {
         // No related target: a press on something that takes no focus (any button in Safari), or another window.
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(false);
@@ -75,7 +77,10 @@ export function Header() {
             aria-expanded={menu}
             aria-controls="site-nav"
             aria-label={menu ? (bn ? "মেনু বন্ধ করুন" : "Close menu") : bn ? "মেনু খুলুন" : "Open menu"}
-            onClick={() => setMenu((v) => !v)}
+            onClick={() => {
+              setUsed(true);
+              setMenu((v) => !v);
+            }}
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
               {menu ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 8h16M4 16h16" />}
