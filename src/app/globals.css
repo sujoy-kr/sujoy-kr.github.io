@@ -3463,12 +3463,13 @@ main[data-still] .line {
   font-weight: 400;
   line-height: 1.2;
 }
-/* Looks like a button; the link that covers the whole card does the work. */
+/* Above the link that covers the whole card, so it lights up only under the pointer itself. */
 .article-more {
   align-self: flex-start;
   justify-self: start;
   margin-top: 6px;
-  pointer-events: none; /* clicks go through to that link */
+  position: relative;
+  z-index: 1;
 }
 @media (max-width: 380px) {
   .article-more {
@@ -3518,13 +3519,6 @@ main[data-still] .line {
   }
   .article-card > .article-more {
     grid-row: 6;
-  }
-}
-@media (hover: hover) {
-  .article-card:hover .article-more {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-ink);
   }
 }
 .article {

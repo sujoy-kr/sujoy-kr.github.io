@@ -44,10 +44,11 @@ export function ArticleCard({
           </li>
         ))}
       </ul>
-      <span className="button primary article-more" aria-hidden="true">
+      {/* The title is the same link, so keyboards and screen readers skip this one. */}
+      <Link href={`/articles/${a.slug}/`} className="button primary article-more" aria-hidden="true" tabIndex={-1}>
         <Tx en="Read the article" bn="পুরোটা পড়ুন" />
         <Arrow />
-      </span>
+      </Link>
     </DirectionalCard>
   );
 }

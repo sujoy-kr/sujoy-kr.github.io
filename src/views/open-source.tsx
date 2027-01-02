@@ -110,11 +110,12 @@ export default function OpenSource({ lang }: { lang: Lang }) {
               )}
             </div>
             <div className="contribution-links">
-              <span className="button primary article-more" aria-hidden="true">
+              {/* The title is the same link, so keyboards and screen readers skip this one. */}
+              <a href={c.prUrl} className="button primary article-more" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabIndex={-1}>
                 <Github size={20} />
                 <Tx en={`See merged PR #${c.pr}`} bn={`মার্জ হওয়া PR #${c.pr} দেখুন`} />
                 <Arrow diagonal />
-              </span>
+              </a>
               {c.result && (
                 <a className="button" href={c.result.url[lang]} target="_blank" rel="noopener noreferrer">
                   <Tx en={c.result.label.en} bn={c.result.label.bn} />
