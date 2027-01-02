@@ -1,0 +1,48 @@
+name: Refresh open source pictures
+
+# Once a month: downloads the GitHub cards on the open source page again, so their star and
+# contributor counts stay recent. Commits and publishes only when a picture has changed.
+on:
+  schedule:
+    - cron: "17 3 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: contributions
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run contributions
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add public/images/open-source
+          if git diff --cached --quiet; then
+            echo "No picture changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh open source pictures"
+          git push origin HEAD:main
+          # Cloudflare Pages builds every push by itself. A push made with this token does not
+          # start other workflows, so the GitHub Pages copy is started here.
+          gh workflow run deploy.yml --ref main
