@@ -3463,13 +3463,19 @@ main[data-still] .line {
   font-weight: 400;
   line-height: 1.2;
 }
+/* Looks like a button; the link that covers the whole card does the work. */
 .article-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  align-self: flex-start;
+  justify-self: start;
   margin-top: 6px;
-  font-weight: 500;
-  transition: gap 0.2s;
+  pointer-events: none; /* clicks go through to that link */
+}
+@media (max-width: 380px) {
+  .article-more {
+    gap: 8px;
+    padding-inline: 14px;
+    font-size: 0.88rem;
+  }
 }
 .article .article-cover {
   width: 100%;
@@ -3516,7 +3522,9 @@ main[data-still] .line {
 }
 @media (hover: hover) {
   .article-card:hover .article-more {
-    gap: 14px;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
   }
 }
 .article {
@@ -3653,13 +3661,24 @@ main[data-still] .line {
   color: var(--ink);
   font-weight: 500;
 }
-.contribution .article-facts {
-  grid-template-columns: repeat(2, auto);
-  justify-content: start;
-  column-gap: 36px;
+.contribution-stars {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 @media (min-width: 900px) {
   .contribution-text {
     grid-row: 4;
+  }
+  /* Zigzag: every second card has its picture on the right. */
+  .contribution:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    padding-left: 32px;
+  }
+  .contribution:nth-child(even) > * {
+    grid-column: 1;
+  }
+  .contribution:nth-child(even) > .card-image {
+    grid-column: 2;
   }
 }

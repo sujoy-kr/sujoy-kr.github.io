@@ -44,7 +44,7 @@ export function ArticleCard({
           </li>
         ))}
       </ul>
-      <span className="article-more" aria-hidden="true">
+      <span className="button primary article-more" aria-hidden="true">
         <Tx en="Read the article" bn="পুরোটা পড়ুন" />
         <Arrow />
       </span>

@@ -36,3 +36,11 @@ export function Github({ size = 16 }: { size?: number }) {
     </svg>
   );
 }
+/** The outlined star GitHub shows beside a repository's star count. */
+export function Star() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" aria-hidden="true">
+      <path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9Z" />
+    </svg>
+  );
+}

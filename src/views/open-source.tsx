@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DirectionalCard } from "@/components/DirectionalCard";
 import { GradientBackdrop } from "@/components/GradientBackdrop";
 import { Headline } from "@/components/Headline";
-import { Arrow } from "@/components/Icons";
+import { Arrow, Github, Star } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { Thumb } from "@/components/Thumb";
 import { Tx } from "@/components/Tx";
@@ -18,6 +18,13 @@ export const metadata = (lang: Lang): Metadata => pageMetadata({
   path: "/open-source/",
   keywords: ["Sujoy Karmakar open source", "sujoy-kr GitHub", "merged pull requests", ...contributions.map((c) => c.name)],
 });
+
+/** Star counts the way GitHub shortens them: 45, 1.5k, 12k. */
+const shortCount = (n: number, lang: Lang) => {
+  const thousands = n >= 1000;
+  const value = thousands ? Math.round(n / 100) / 10 : n;
+  return `${lang === "bn" ? bnNum(value) : value}${thousands ? "k" : ""}`;
+};
 
 export default function OpenSource({ lang }: { lang: Lang }) {
   return (
@@ -58,9 +65,8 @@ export default function OpenSource({ lang }: { lang: Lang }) {
       />
       <header className="page-head">
         <Headline
-          topic={{ en: "Open source", bn: "ওপেন সোর্স" }}
-          en={[<>Merged into <em>other people’s projects.</em></>]}
-          bn={[<>অন্যের প্রজেক্টে <em>আমার কাজ</em></>]}
+          en={[<>My work in <em>open source.</em></>]}
+          bn={[<>ওপেন সোর্সে <em>আমার কাজ</em></>]}
         />
         <p className="lead">
           <Tx
@@ -91,6 +97,10 @@ export default function OpenSource({ lang }: { lang: Lang }) {
               </a>
             </h2>
             <div className="contribution-text">
+              <p className="contribution-stars">
+                <Star />
+                <Tx en={<><strong>{shortCount(c.stars, lang)}</strong> stars</>} bn={<><strong>{shortCount(c.stars, lang)}</strong> স্টার</>} />
+              </p>
               <p>
                 <Tx en={c.overview.en} bn={c.overview.bn} />
               </p>
@@ -101,19 +111,9 @@ export default function OpenSource({ lang }: { lang: Lang }) {
                 <Tx en={c.work.en} bn={c.work.bn} />
               </p>
             </div>
-            <ul className="article-facts">
-              <li>
-                <strong>
-                  <Tx en={c.stars.toLocaleString("en-US")} bn={bnNum(c.stars)} />
-                </strong>{" "}
-                <Tx en="stars on GitHub" bn="GitHub স্টার" />
-              </li>
-              <li>
-                <strong>#{c.pr}</strong> <Tx en="merged pull request" bn="মার্জ হওয়া পুল রিকোয়েস্ট" />
-              </li>
-            </ul>
-            <span className="article-more" aria-hidden="true">
-              <Tx en="See it on GitHub" bn="GitHub-এ দেখুন" />
+            <span className="button primary article-more" aria-hidden="true">
+              <Github size={20} />
+              <Tx en={`See merged PR #${c.pr}`} bn={`মার্জ হওয়া PR #${c.pr} দেখুন`} />
               <Arrow diagonal />
             </span>
           </DirectionalCard>
