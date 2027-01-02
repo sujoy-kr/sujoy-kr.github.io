@@ -57,6 +57,7 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   margin: 0;
+  padding-top: 69px; /* the fixed header's height */
   overflow-x: clip; /* full-bleed backdrops use 100vw */
   background: var(--bg);
   color: var(--ink);
@@ -193,11 +194,18 @@ h3 {
 }
 
 /* Header */
+/* Fixed, not sticky: during a view transition on a scrolled page, Chrome on Android pictures a sticky header behind the
+   address bar, so it would vanish until the transition ends. */
 .header {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 0 auto;
   z-index: 50;
   border-bottom: 1px solid transparent; /* room for the line, which .header-glass draws */
+}
+@media print {
+  .header {
+    position: absolute; /* on the first page only */
+  }
 }
 /* Blur lives on an element of its own so the mobile menu can blur the page itself (nested backdrop-filters don't), and
    so that it goes on through view transitions. */
